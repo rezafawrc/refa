@@ -198,14 +198,6 @@
       gap: 8px;
     }
 
-    @media (min-width: 560px) {
-      .row.horizontal {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-    }
-
     .item-add-sub {
       display: grid;
       grid-template-columns: 96px 1fr;
@@ -407,8 +399,17 @@
             <input type="number" id="svc-interval" value="6" min="1" max="24" />
           </div>
           <div>
-            <label>اجرت پایه (تومان)</label>
-            <input type="number" id="svc-labor" value="450000" step="10000" oninput="renderCalc()" />
+            <label>نوع سرویس (انتخاب سریع اجرت)</label>
+            <select id="svc-labor-preset" onchange="applyLaborPreset()">
+              <option value="550000">تعویض فیلتر مرحله ۱ تا ۳ (۵۵۰٬۰۰۰ ت)</option>
+              <option value="750000">تعویض کامل ۶ مرحله (۷۵۰٬۰۰۰ ت)</option>
+              <option value="500000">تعویض ممبران RO + تست TDS (۵۰۰٬۰۰۰ ت)</option>
+              <option value="custom">اجرت دلخواه...</option>
+            </select>
+          </div>
+          <div>
+            <label>اجرت نهایی پایه (تومان)</label>
+            <input type="number" id="svc-labor" value="550000" step="10000" oninput="renderCalc()" />
           </div>
           <div>
             <label>TDS ورودی (ppm)</label>
@@ -473,8 +474,8 @@
           <div><label>نام آیتم</label><input id="inv-name" placeholder="مثلاً فیلتر جامبو PP" /></div>
           <div><label>دسته</label><input id="inv-cat" placeholder="پیش‌تصفیه / کافه / قطعه" /></div>
           <div><label>موجودی</label><input type="number" id="inv-qty" value="5" min="0" /></div>
-          <div><label>قیمت خرید (تومان)</label><input type="number" id="inv-buy" value="120000" /></div>
-          <div><label>قیمت فروش (تومان)</label><input type="number" id="inv-sell" value="220000" /></div>
+          <div><label>قیمت خرید (تومان)</label><input type="number" id="inv-buy" value="0" /></div>
+          <div><label>قیمت فروش (تومان)</label><input type="number" id="inv-sell" value="0" /></div>
         </div>
         <button type="button" style="margin-top:12px; width:100%;" onclick="addInventoryItem()">ذخیره در انبار</button>
       </div>
@@ -533,19 +534,48 @@
   </nav>
 
   <script>
-    const DB_KEY = 'service_yar_ro_v1';
+    const DB_KEY = 'service_yar_ro_v2_invoice';
+    const DEFAULT_INVENTORY = [
+      { name: 'پک ۳ عددی ۱۲۳ فیلتر CCK (JW-F3)', cat: 'پیش‌تصفیه', qty: 5, buy: 318481, sell: 420000 },
+      { name: 'فیلتر دوتایی ۵ و ۶ اینچی (مجموعه ۲ عددی)', cat: 'مراحل بالا', qty: 2, buy: 460750, sell: 610000 },
+      { name: 'فیلتر ممبران RO جوی واتر (JW-Ro)', cat: 'ممبران', qty: 2, buy: 2677879, sell: 3350000 },
+      { name: 'ترانس ۲۴ ولت ۱.۸ آمپر الکترونیکی', cat: 'برقی', qty: 1, buy: 1119380, sell: 1450000 },
+      { name: 'سوئیچ فشار بالا رزوه‌ای', cat: 'برقی', qty: 1, buy: 194000, sell: 260000 },
+      { name: 'سوئیچ فشار پایین رزوه‌ای', cat: 'برقی', qty: 1, buy: 194000, sell: 260000 },
+      { name: 'سیم‌کشی کامل دستگاه خانگی', cat: 'برقی', qty: 2, buy: 163930, sell: 230000 },
+      { name: 'شیر برقی ۲۴ ولت خانگی', cat: 'برقی', qty: 1, buy: 521860, sell: 690000 },
+      { name: 'تبدیل اتصال رزوه به فیتینگ ۱/۴', cat: 'اتصالات', qty: 5, buy: 12901, sell: 25000 },
+      { name: 'خار نگهدارنده اتصالات B (بسته ۵۰ عددی)', cat: 'اتصالات', qty: 1, buy: 148410, sell: 220000 },
+      { name: 'زانو سوپاپ‌دار Shitong', cat: 'اتصالات', qty: 2, buy: 126100, sell: 180000 },
+      { name: 'زانویی ساده / هوزینگ ممبران', cat: 'اتصالات', qty: 2, buy: 14550, sell: 30000 },
+      { name: 'سه‌راهی بغل رزوه Shitong (بسته ۵ عددی)', cat: 'اتصالات', qty: 1, buy: 148410, sell: 220000 },
+      { name: 'سه‌راهی سه‌سر فیتینگ Y', cat: 'اتصالات', qty: 5, buy: 35017, sell: 55000 },
+      { name: 'کپسول پساب فاضلاب فلو ۳۰۰ ORG', cat: 'قطعات', qty: 1, buy: 230860, sell: 320000 },
+      { name: 'شیلنگ رابط ۱/۴ آبی (۱۰ متری)', cat: 'لوازم', qty: 1, buy: 87300, sell: 140000 },
+      { name: 'شیر بین‌راهی Shitong (بسته ۵ عددی)', cat: 'اتصالات', qty: 1, buy: 372480, sell: 490000 },
+      { name: 'شیلنگ رابط ۱/۴ سفید (۱۰ متری)', cat: 'لوازم', qty: 1, buy: 87300, sell: 140000 }
+    ];
     const state = loadState();
     let usedItems = [];
 
     function loadState() {
       try {
         const raw = localStorage.getItem(DB_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const hasSavedInv = Array.isArray(parsed.inventory) && parsed.inventory.length > 0;
+          return {
+            mode: parsed.mode || 'home',
+            profile: parsed.profile || { brand: 'سرویس‌یار RO', tech: '', phone: '', city: '' },
+            inventory: hasSavedInv ? parsed.inventory : [...DEFAULT_INVENTORY],
+            services: Array.isArray(parsed.services) ? parsed.services : []
+          };
+        }
       } catch {}
       return {
         mode: 'home',
         profile: { brand: 'سرویس‌یار RO', tech: '', phone: '', city: '' },
-        inventory: [],
+        inventory: [...DEFAULT_INVENTORY],
         services: []
       };
     }
@@ -574,6 +604,14 @@
       renderCalc();
     }
 
+    function applyLaborPreset() {
+      const val = document.getElementById('svc-labor-preset').value;
+      if (val !== 'custom') {
+        document.getElementById('svc-labor').value = val;
+        renderCalc();
+      }
+    }
+
     function initShamsiInputs() {
       const jy = document.getElementById('svc-jy');
       const jm = document.getElementById('svc-jm');
@@ -582,214 +620,4 @@
       for (let m = 1; m <= 12; m++) jm.add(new Option(m, m));
       for (let d = 1; d <= 31; d++) jd.add(new Option(d, d));
       const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
-      const toNum = t => Number((parts.find(p => p.type === t)?.value || '1').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
-      jy.value = toNum('year') || 1405;
-      jm.value = toNum('month') || 9;
-      jd.value = toNum('day') || 28;
-    }
-
-    function syncFromShamsiInputs() {}
-
-    function renderDiag() {
-      const out = Number(document.getElementById('svc-tds-out').value);
-      const el = document.getElementById('diag-status');
-      if (!out) { el.textContent = 'وضعیت فنی: منتظر ثبت اعداد'; el.className = 'pill'; return; }
-      const [min, max] = state.mode === 'cafe' ? [70, 120] : [30, 70];
-      if (out >= min && out <= max) {
-        el.textContent = `وضعیت فنی: نرمال (${out} ppm)`;
-        el.className = 'pill ok';
-      } else {
-        el.textContent = `وضعیت فنی: خارج از بازه ${min}–${max} (${out} ppm)`;
-        el.className = 'pill warn';
-      }
-    }
-
-    function renderInventorySelect() {
-      const sel = document.getElementById('svc-item-select');
-      sel.innerHTML = state.inventory.length
-        ? state.inventory.map((it, i) => `<option value="${i}">${it.name} (موجودی: ${it.qty} | ${Number(it.sell).toLocaleString('fa-IR')} ت)</option>`).join('')
-        : '<option value="">ابتدا از تب انبار قطعه اضافه کنید</option>';
-    }
-
-    function addUsedItem() {
-      const idx = Number(document.getElementById('svc-item-select').value);
-      const qty = Math.max(1, Number(document.getElementById('svc-item-qty').value) || 1);
-      const item = state.inventory[idx];
-      if (!item) return;
-      usedItems.push({ name: item.name, qty, buy: Number(item.buy) || 0, sell: Number(item.sell) || 0 });
-      renderUsedItems();
-      renderCalc();
-    }
-
-    function renderUsedItems() {
-      const box = document.getElementById('used-items-list');
-      box.innerHTML = usedItems.length
-        ? usedItems.map((u, i) => `
-          <div class="item-row">
-            <div>${u.name} × ${u.qty}</div>
-            <button type="button" class="danger small" onclick="usedItems.splice(${i},1);renderUsedItems();renderCalc();">حذف</button>
-          </div>`).join('')
-        : '<div class="pill" style="margin-top:8px; width:100%;">هنوز موردی انتخاب نشده است.</div>';
-    }
-
-    function renderCalc() {
-      const laborBase = Number(document.getElementById('svc-labor').value) || 0;
-      const mult = state.mode === 'cafe' ? 1.35 : 1;
-      const partsSell = usedItems.reduce((s, u) => s + u.sell * u.qty, 0);
-      const partsBuy = usedItems.reduce((s, u) => s + u.buy * u.qty, 0);
-      const total = Math.round((laborBase + partsSell) * mult);
-      const profit = Math.round(total - partsBuy);
-      const fmt = n => n.toLocaleString('fa-IR') + ' تومان';
-      document.getElementById('calc-parts').textContent = fmt(Math.round(partsSell * mult));
-      document.getElementById('calc-total').textContent = fmt(total);
-      document.getElementById('calc-profit').textContent = fmt(profit);
-    }
-
-    function saveService() {
-      const name = document.getElementById('svc-name').value.trim();
-      if (!name) return alert('نام مشتری را وارد کنید.');
-      const labor = Number(document.getElementById('svc-labor').value) || 0;
-      const mult = state.mode === 'cafe' ? 1.35 : 1;
-      const partsSell = usedItems.reduce((s, u) => s + u.sell * u.qty, 0);
-      const rec = {
-        id: Date.now(),
-        honorific: document.getElementById('svc-honorific').value,
-        name,
-        phone: document.getElementById('svc-phone').value.trim(),
-        date: `${document.getElementById('svc-jy').value}/${document.getElementById('svc-jm').value}/${document.getElementById('svc-jd').value}`,
-        interval: Number(document.getElementById('svc-interval').value) || 6,
-        mode: state.mode,
-        items: [...usedItems],
-        notes: document.getElementById('svc-notes').value.trim(),
-        total: Math.round((labor + partsSell) * mult)
-      };
-      state.services.unshift(rec);
-      saveState();
-      clearServiceForm();
-      switchTab('invoice', document.querySelectorAll('nav.bottom button')[4]);
-    }
-
-    function clearServiceForm() {
-      document.getElementById('svc-name').value = '';
-      document.getElementById('svc-phone').value = '';
-      document.getElementById('svc-tds-in').value = '';
-      document.getElementById('svc-tds-out').value = '';
-      document.getElementById('svc-tank').value = '';
-      document.getElementById('svc-pump').value = '';
-      document.getElementById('svc-notes').value = '';
-      usedItems = [];
-      renderDiag();
-      renderUsedItems();
-      renderCalc();
-    }
-
-    function addInventoryItem() {
-      const name = document.getElementById('inv-name').value.trim();
-      if (!name) return alert('نام آیتم را وارد کنید.');
-      state.inventory.push({
-        name,
-        cat: document.getElementById('inv-cat').value.trim() || 'عمومی',
-        qty: Number(document.getElementById('inv-qty').value) || 0,
-        buy: Number(document.getElementById('inv-buy').value) || 0,
-        sell: Number(document.getElementById('inv-sell').value) || 0
-      });
-      saveState();
-      document.getElementById('inv-name').value = '';
-      renderInventory();
-      renderInventorySelect();
-    }
-
-    function renderInventory() {
-      document.getElementById('inventory-list').innerHTML = state.inventory.length
-        ? state.inventory.map((it, i) => `
-          <div class="item-row">
-            <div><strong>${it.name}</strong> <span class="pill" style="padding:2px 8px; font-size:0.76rem;">${it.cat}</span><br><small style="color:var(--muted);">موجودی: ${it.qty} | فروش: ${Number(it.sell).toLocaleString('fa-IR')} تومان</small></div>
-            <button type="button" class="danger small" onclick="state.inventory.splice(${i},1);saveState();renderInventory();renderInventorySelect();">حذف</button>
-          </div>`).join('')
-        : '<div class="pill" style="width:100%;">انبار خالی است.</div>';
-    }
-
-    function renderReminders() {
-      document.getElementById('reminders-list').innerHTML = state.services.length
-        ? state.services.map(s => `
-          <div class="item-row">
-            <div><strong>${s.honorific} ${s.name}</strong> (${s.phone || 'بدون شماره'})<br><small style="color:var(--muted);">آخرین سرویس: ${s.date} | دوره: ${s.interval} ماه</small></div>
-          </div>`).join('')
-        : '<div class="pill" style="width:100%;">هنوز سرویسی ثبت نشده است.</div>';
-    }
-
-    function saveProfile() {
-      state.profile = {
-        brand: document.getElementById('prof-brand').value,
-        tech: document.getElementById('prof-tech').value,
-        phone: document.getElementById('prof-phone').value,
-        city: document.getElementById('prof-city').value
-      };
-      document.getElementById('hdr-brand').textContent = state.profile.brand || 'سرویس‌یار RO';
-      saveState();
-    }
-
-    function renderInvoiceSelect() {
-      const sel = document.getElementById('invoice-select');
-      sel.innerHTML = state.services.length
-        ? state.services.map((s, i) => `<option value="${i}">${s.date} - ${s.honorific} ${s.name}</option>`).join('')
-        : '<option value="">فاکتوری ثبت نشده است</option>';
-    }
-
-    function renderInvoice() {
-      const box = document.getElementById('invoice-preview');
-      const idx = Number(document.getElementById('invoice-select').value) || 0;
-      const s = state.services[idx];
-      if (!s) { box.innerHTML = 'فاکتوری برای نمایش وجود ندارد.'; return; }
-      const rows = s.items.map(it => `<tr><td>${it.name}</td><td>${it.qty}</td><td>${(it.sell * it.qty).toLocaleString('fa-IR')}</td></tr>`).join('');
-      box.innerHTML = `
-        <strong>${state.profile.brand || 'سرویس‌یار RO'}</strong> — ${state.profile.city || ''}<br>
-        مشتری: ${s.honorific} ${s.name} | تاریخ: ${s.date} | حالت: ${s.mode === 'cafe' ? 'کافه' : 'خانگی'}
-        <table><thead><tr><th>شرح</th><th>تعداد</th><th>مبلغ (تومان)</th></tr></thead><tbody>${rows || '<tr><td colspan="3">بدون قطعه</td></tr>'}</tbody></table>
-        <p style="margin-top:10px;"><strong>جمع کل: ${s.total.toLocaleString('fa-IR')} تومان</strong></p>
-        ${s.notes ? `<p><small>${s.notes}</small></p>` : ''}
-      `;
-    }
-
-    function exportJSON() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
-      a.download = 'service-yar-backup.json';
-      a.click();
-    }
-
-    function exportCSV() {
-      const csv = '\uFEFFتاریخ,مشتری,تماس,حالت,جمع\n' + state.services.map(s => `"${s.date}","${s.honorific} ${s.name}","${s.phone}",${s.mode},${s.total}`).join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      a.download = 'services.csv';
-      a.click();
-    }
-
-    function importJSON(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          Object.assign(state, JSON.parse(r.result));
-          saveState();
-          location.reload();
-        } catch { alert('فایل JSON معتبر نیست.'); }
-      };
-      r.readAsText(f);
-    }
-
-    initShamsiInputs();
-    document.getElementById('prof-brand').value = state.profile.brand || '';
-    document.getElementById('prof-tech').value = state.profile.tech || '';
-    document.getElementById('prof-phone').value = state.profile.phone || '';
-    document.getElementById('prof-city').value = state.profile.city || '';
-    setMode(state.mode || 'home');
-    renderInventorySelect();
-    renderInventory();
-    renderUsedItems();
-    renderCalc();
-  </script>
-</body>
-</html>
+      const toNum = t => Number((parts.find(p => p.type === t
