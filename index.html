@@ -15,16 +15,12 @@
       --accent: #06b6d4;
       --accent-2: #14b8a6;
       --ok: #22c55e;
-      --warn: #f59e0b;
-      --bad: #ef4444;
       --border: #27354f;
     }
-
     *, *::before, *::after {
       box-sizing: border-box;
       font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
     }
-
     html, body {
       margin: 0;
       padding: 0;
@@ -33,19 +29,16 @@
       overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
     }
-
     body {
       padding-bottom: calc(86px + env(safe-area-inset-bottom));
       font-size: 16px;
       line-height: 1.5;
     }
-
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(8px);
+      background: #0f172a;
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
       display: flex;
@@ -53,19 +46,8 @@
       align-items: center;
       gap: 10px;
     }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.08rem;
-      color: #fff;
-    }
-
-    header small {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
+    header h1 { margin: 0; font-size: 1.08rem; color: #fff; }
+    header small { display: block; font-size: 0.75rem; color: var(--muted); }
     .cafe-toggle {
       display: inline-flex;
       align-items: center;
@@ -73,29 +55,19 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 7px 12px;
       font-size: 0.82rem;
       color: var(--muted);
       cursor: pointer;
-      user-select: none;
       white-space: nowrap;
     }
-
     .cafe-toggle.active {
       background: rgba(20, 184, 166, 0.2);
       border-color: var(--accent-2);
       color: #5eead4;
       font-weight: 700;
     }
-
-    .container {
-      width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 12px;
-    }
-
-    /* باکس بزرگ قیمت برای نمایش راحت جلوی مشتری */
+    .container { width: 100%; max-width: 680px; margin: 0 auto; padding: 12px; }
     .quote-banner {
       background: linear-gradient(135deg, #0e293b, #132238);
       border: 1px solid rgba(6, 182, 212, 0.45);
@@ -104,20 +76,8 @@
       margin-bottom: 12px;
       text-align: center;
     }
-
-    .quote-label {
-      font-size: 0.84rem;
-      color: #94a3b8;
-    }
-
-    .quote-total {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: #67e8f9;
-      margin: 4px 0;
-      letter-spacing: -0.3px;
-    }
-
+    .quote-label { font-size: 0.84rem; color: #94a3b8; }
+    .quote-total { font-size: 1.65rem; font-weight: 800; color: #67e8f9; margin: 4px 0; }
     .quote-sub {
       font-size: 0.82rem;
       color: #cbd5e1;
@@ -126,7 +86,6 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-
     .profit-peek {
       margin-top: 8px;
       padding-top: 8px;
@@ -134,7 +93,6 @@
       font-size: 0.82rem;
       color: var(--ok);
     }
-
     .peek-btn {
       background: transparent;
       border: none;
@@ -145,7 +103,6 @@
       cursor: pointer;
       margin-top: 4px;
     }
-
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -153,7 +110,6 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-
     .card h2 {
       margin: 0 0 10px;
       font-size: 0.98rem;
@@ -162,13 +118,7 @@
       justify-content: space-between;
       align-items: center;
     }
-
-    .chips {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
+    .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .chip {
       background: var(--panel-2);
       color: var(--text);
@@ -185,32 +135,11 @@
       justify-content: center;
       align-items: center;
       gap: 2px;
-      touch-action: manipulation;
     }
-
-    .chip small {
-      font-size: 0.74rem;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .chip.active {
-      background: rgba(6, 182, 212, 0.18);
-      border-color: var(--accent);
-      color: #67e8f9;
-    }
-
-    .chip.active small {
-      color: #a5f3fc;
-    }
-
-    .quick-parts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-
+    .chip small { font-size: 0.74rem; color: var(--muted); font-weight: 400; }
+    .chip.active { background: rgba(6, 182, 212, 0.18); border-color: var(--accent); color: #67e8f9; }
+    .chip.active small { color: #a5f3fc; }
+    .quick-parts { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
     .qpart {
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -221,19 +150,7 @@
       min-height: 38px;
       cursor: pointer;
     }
-
-    .qpart:active {
-      background: rgba(6, 182, 212, 0.25);
-      border-color: var(--accent);
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: 10px 0 5px;
-    }
-
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 5px; }
     input, select, textarea {
       width: 100%;
       min-width: 0;
@@ -245,12 +162,7 @@
       font-size: 16px;
       min-height: 46px;
     }
-
-    textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
-
+    textarea { min-height: 76px; resize: vertical; }
     button.btn {
       width: 100%;
       background: var(--accent);
@@ -262,38 +174,11 @@
       font-size: 0.94rem;
       min-height: 48px;
       cursor: pointer;
-      touch-action: manipulation;
     }
-
-    button.btn.secondary {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    button.btn.ok {
-      background: var(--accent-2);
-      color: #042f2e;
-    }
-
-    button.btn.danger {
-      background: #7f1d1d;
-      color: #fecaca;
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .add-line {
-      display: grid;
-      grid-template-columns: 1fr 78px;
-      gap: 8px;
-    }
-
+    button.btn.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    button.btn.ok { background: var(--accent-2); color: #042f2e; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .add-line { display: grid; grid-template-columns: 1fr 82px; gap: 8px; }
     .item-row {
       display: flex;
       justify-content: space-between;
@@ -305,28 +190,9 @@
       border-radius: 12px;
       margin-top: 8px;
     }
-
-    .item-info {
-      min-width: 0;
-      flex: 1;
-      overflow-wrap: anywhere;
-      font-size: 0.88rem;
-    }
-
-    .item-info small {
-      display: block;
-      color: var(--muted);
-      font-size: 0.78rem;
-      margin-top: 2px;
-    }
-
-    .qty-ctrl {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
+    .item-info { min-width: 0; flex: 1; overflow-wrap: anywhere; font-size: 0.88rem; }
+    .item-info small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .mini-btn {
       background: var(--panel);
       color: var(--text);
@@ -335,17 +201,11 @@
       min-width: 34px;
       height: 34px;
       padding: 0 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .mini-btn.del {
-      background: #7f1d1d;
-      border-color: #991b1b;
-      color: #fecaca;
-    }
-
+    .mini-btn.del { background: #7f1d1d; border-color: #991b1b; color: #fecaca; }
     .empty-note {
       text-align: center;
       color: var(--muted);
@@ -355,16 +215,9 @@
       border-radius: 10px;
       margin-top: 8px;
     }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .tab { display: none; }
     .tab.active { display: block; }
-
     nav.bottom {
       position: fixed;
       bottom: 0;
@@ -377,7 +230,6 @@
       grid-template-columns: repeat(3, 1fr);
       padding-bottom: env(safe-area-inset-bottom);
     }
-
     nav.bottom button {
       background: transparent;
       color: var(--muted);
@@ -388,12 +240,7 @@
       min-height: 56px;
       cursor: pointer;
     }
-
-    nav.bottom button.active {
-      color: #67e8f9;
-      border-top: 3px solid var(--accent);
-    }
-
+    nav.bottom button.active { color: #67e8f9; border-top: 3px solid var(--accent); }
     .toast {
       position: fixed;
       bottom: 76px;
@@ -409,7 +256,6 @@
       display: none;
       white-space: nowrap;
     }
-
     .invoice-sheet {
       background: #ffffff;
       color: #0f172a;
@@ -417,20 +263,8 @@
       padding: 16px;
       margin-top: 10px;
     }
-
-    .invoice-sheet table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.84rem;
-    }
-
-    .invoice-sheet th, .invoice-sheet td {
-      border: 1px solid #cbd5e1;
-      padding: 7px;
-      text-align: right;
-    }
-
+    .invoice-sheet table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.84rem; }
+    .invoice-sheet th, .invoice-sheet td { border: 1px solid #cbd5e1; padding: 7px; text-align: right; }
     @media print {
       header, nav.bottom, .no-print { display: none !important; }
       body { background: #fff; color: #000; padding: 0; }
@@ -447,13 +281,10 @@
       <h1 id="hdr-title">سرویس‌یار RO</h1>
       <small>قیمت‌دهی سریع، انبار و فاکتور</small>
     </div>
-    <button type="button" id="cafe-btn" class="cafe-toggle" onclick="toggleCafe()">
-      کافه (+۳۵٪)
-    </button>
+    <button type="button" id="cafe-btn" class="cafe-toggle" onclick="toggleCafe()">کافه (+۳۵٪)</button>
   </header>
 
   <main class="container">
-    <!-- تب ۱: قیمت‌دهی و ثبت سرویس -->
     <section id="tab-quote" class="tab active">
       <div class="quote-banner">
         <div class="quote-label">مبلغ قابل پرداخت مشتری</div>
@@ -467,7 +298,6 @@
         <button type="button" class="peek-btn" id="peek-btn" onclick="toggleProfit()">نمایش سود (مخفی)</button>
       </div>
 
-      <!-- ۱. انتخاب سریع اجرت -->
       <div class="card">
         <h2>۱. نوع سرویس (اجرت)</h2>
         <div class="chips">
@@ -492,7 +322,6 @@
         <input type="number" id="svc-labor" value="550000" step="10000" oninput="onManualLabor()" />
       </div>
 
-      <!-- ۲. انتخاب سریع قطعات -->
       <div class="card">
         <h2>۲. قطعات مصرفی</h2>
         <div class="quick-parts" id="quick-parts-bar"></div>
@@ -503,7 +332,6 @@
         <div id="cart-list"></div>
       </div>
 
-      <!-- ۳. مشخصات مشتری و ثبت -->
       <div class="card">
         <h2>۳. ثبت و ارسال فاکتور</h2>
         <div class="grid-2">
@@ -537,7 +365,6 @@
       </div>
     </section>
 
-    <!-- تب ۲: انبار -->
     <section id="tab-inventory" class="tab">
       <div class="card">
         <h2>موجودی انبار <button type="button" class="mini-btn" onclick="toggleAddInv()">+ کالای جدید</button></h2>
@@ -557,7 +384,6 @@
       </div>
     </section>
 
-    <!-- تب ۳: سوابق، یادآوری و بکاپ -->
     <section id="tab-history" class="tab">
       <div class="card no-print">
         <h2>سوابق و یادآوری مشتریان</h2>
@@ -594,18 +420,17 @@
   <div id="toast" class="toast"></div>
 
   <nav class="bottom no-print">
-    <button type="button" class="active" onclick="goTab('quote', this)">قیمت و فاکتور</button>
-    <button type="button" onclick="goTab('inventory', this)">انبار</button>
-    <button type="button" onclick="goTab('history', this)">سوابق</button>
+    <button type="button" id="nav-quote" class="active" onclick="goTab('quote', this)">قیمت و فاکتور</button>
+    <button type="button" id="nav-inventory" onclick="goTab('inventory', this)">انبار</button>
+    <button type="button" id="nav-history" onclick="goTab('history', this)">سوابق</button>
   </nav>
 
   <script>
-    const DB_KEY = 'service_yar_ro_v3_simple';
-
-    const DEFAULT_INVENTORY = [
-      { id: 1, name: 'پک ۳ عددی ۱۲۳ فیلتر CCK (JW-F3)', qty: 5, buy: 318441, sell: 420000, quick: true },
-      { id: 2, name: 'پک دوتایی فیلتر ۵ و ۶ اینچی', qty: 2, buy: 460750, sell: 610000, quick: true },
-      { id: 3, name: 'فیلتر ممبران جوی واتر (JW-Ro)', qty: 2, buy: 2677879, sell: 3350000, quick: true },
+    var DB_KEY = 'service_yar_ro_v4';
+    var DEFAULT_INVENTORY = [
+      { id: 1, name: 'پک ۳ عددی ۱۲۳ فیلتر CCK (JW-F3)', qty: 5, buy: 318441, sell: 420000 },
+      { id: 2, name: 'پک دوتایی فیلتر ۵ و ۶ اینچی', qty: 2, buy: 460750, sell: 610000 },
+      { id: 3, name: 'فیلتر ممبران جوی واتر (JW-Ro)', qty: 2, buy: 2677879, sell: 3350000 },
       { id: 4, name: 'ترانس ۲۴ ولت ۱.۸ آمپر الکترونیکی', qty: 1, buy: 1119380, sell: 1450000 },
       { id: 5, name: 'سوئیچ فشار بالا رزوه‌ای', qty: 1, buy: 194000, sell: 260000 },
       { id: 6, name: 'سوئیچ فشار پایین رزوه‌ای', qty: 1, buy: 194000, sell: 260000 },
@@ -622,68 +447,93 @@
       { id: 17, name: 'شیر بین‌راهی Shitong (بسته ۵ عددی)', qty: 1, buy: 372480, sell: 490000 },
       { id: 18, name: 'شیلنگ رابط ۱/۴ سفید (۱۰ متری)', qty: 1, buy: 87300, sell: 140000 }
     ];
-
-    let state = loadState();
-    let cart = [];
-    let isCafe = false;
-    let showProfit = false;
-
+    var state = loadState();
+    var cart = [];
+    var isCafe = false;
+    var showProfit = false;
+    function cloneDefaultInv() {
+      return DEFAULT_INVENTORY.map(function (x) {
+        return { id: x.id, name: x.name, qty: x.qty, buy: x.buy, sell: x.sell };
+      });
+    }
     function loadState() {
       try {
-        const raw = localStorage.getItem(DB_KEY);
+        var raw = localStorage.getItem(DB_KEY);
         if (raw) {
-          const d = JSON.parse(raw);
+          var d = JSON.parse(raw);
           return {
             profile: d.profile || { brand: 'سرویس‌یار RO', phone: '' },
-            inventory: Array.isArray(d.inventory) && d.inventory.length ? d.inventory : DEFAULT_INVENTORY.map(x => ({ ...x })),
+            inventory: Array.isArray(d.inventory) && d.inventory.length ? d.inventory : cloneDefaultInv(),
             services: Array.isArray(d.services) ? d.services : []
           };
         }
-      } catch {}
+      } catch (e) {}
       return {
         profile: { brand: 'سرویس‌یار RO', phone: '' },
-        inventory: DEFAULT_INVENTORY.map(x => ({ ...x })),
+        inventory: cloneDefaultInv(),
         services: []
       };
     }
-
     function saveState() {
-      localStorage.setItem(DB_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
-
     function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      var str = (s === null || s === undefined) ? '' : String(s);
+      return str.replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
     }
-
     function fmt(n) {
-      return Math.round(Number(n) || 0).toLocaleString('fa-IR');
+      var num = Math.round(Number(n) || 0);
+      try { return num.toLocaleString('fa-IR'); } catch (e) { return String(num); }
     }
-
     function toast(msg) {
-      const t = document.getElementById('toast');
+      var t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
       clearTimeout(t._tm);
-      t._tm = setTimeout(() => { t.style.display = 'none'; }, 2200);
+      t._tm = setTimeout(function () { t.style.display = 'none'; }, 2200);
     }
-
+    function toEnDigits(v) {
+      return String(v || '').replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+    }
     function todayShamsi() {
       try {
-        const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-        const toEn = v => String(v || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-        const y = toEn(parts.find(p => p.type === 'year')?.value);
-        const m = toEn(parts.find(p => p.type === 'month')?.value);
-        const d = toEn(parts.find(p => p.type === 'day')?.value);
-        if (y && m && d) return `${y}/${m}/${d}`;
-      } catch {}
+        var parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+        var y = '', m = '', d = '';
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'year') y = toEnDigits(parts[i].value);
+          if (parts[i].type === 'month') m = toEnDigits(parts[i].value);
+          if (parts[i].type === 'day') d = toEnDigits(parts[i].value);
+        }
+        if (y && m && d) return y + '/' + m + '/' + d;
+      } catch (e) {}
       return '1405/09/28';
     }
-
     function nextDateShamsi(dateStr, addMonths) {
-      const clean = String(dateStr || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-      const p = clean.split('/').map(Number);
-      if (p.length !== 3 || p.some(isNaN)) return '';
-      let [y, m, d] = p;
-      const totalM = (m - 1) + (Number(addMonths) || 6);
+      var p = toEnDigits(dateStr).split('/').map(Number);
+      if (p.length !== 3 || isNaN(p[0]) || isNaN(p[1]) || isNaN(p[2])) return '';
+      var y = p[0], m = p[1], d = p[2];
+      var totalM = (m - 1) + (Number(addMonths) || 6);
       y += Math.floor(totalM / 12);
-      m = (totalM 
+      m = (totalM % 12) + 1;
+      if (m > 6 && d > 30) d = 30;
+      return y + '/' + (m < 10 ? '0' + m : m) + '/' + (d < 10 ? '0' + d : d);
+    }
+    function goTab(name, btn) {
+      var tabs = document.querySelectorAll('.tab');
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+      var btns = document.querySelectorAll('nav.bottom button');
+      for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+      var target = document.getElementById('tab-' + name);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (name === 'inventory') renderInventory();
+      if (name === 'history') renderHistory();
+      window.scrollTo(0, 0);
+    }
+    function toggleCafe() {
+      isCafe = !isCafe;
+      document.getElementById('cafe-btn').classList.toggle(
