@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>سرویس‌یار RO</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #131c2e;
+      --panel-2: #19253d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #06b6d4;
+      --accent-2: #14b8a6;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --border: #27354f;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hdr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #f8fafc;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    header small {
+      color: var(--muted);
+      display: block;
+      font-size: 0.78rem;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .mode-switch button {
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      min-height: 40px;
+    }
+
+    .mode-switch button.active {
+      background: var(--accent-2);
+      color: #042f2e;
+      font-weight: 700;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      color: #67e8f9;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-width: 0;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 16px;
+      min-height: 44px;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    button {
+      background: var(--accent);
+      color: #042f2e;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+
+    button.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.danger {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    button.small {
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      min-height: 36px;
+    }
+
+    .row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .row.horizontal {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    .item-add-sub {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .ok { color: var(--ok); border-color: rgba(34, 197, 94, 0.45); }
+    .warn { color: var(--warn); border-color: rgba(245, 158, 11, 0.45); }
+    .bad { color: var(--bad); border-color: rgba(239, 68, 68, 0.45); }
+
+    .item-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 12px;
+      background: var(--panel-2);
+      border-radius: 12px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 540px) {
+      .item-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .item-row > div:first-child {
+      min-width: 0;
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    @media (min-width: 560px) {
+      .stat {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .stat strong {
+      color: #67e8f9;
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    nav.bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    nav.bottom button {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 0;
+      padding: 10px 2px;
+      font-size: 0.72rem;
+      min-height: 54px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    nav.bottom button.active {
+      color: #67e8f9;
+      border-top: 3px solid var(--accent);
+    }
+
+    .tab { display: none; }
+    .tab.active { display: block; }
+
+    .invoice-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+
+    .invoice-box table {
+      width: 100%;
+      min-width: 420px;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .invoice-box th, .invoice-box td {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: right;
+    }
+
+    @media print {
+      header, nav.bottom, .no-print { display: none !important; }
+      body { background: #fff; color: #000; padding: 0; }
+      .container { max-width: 100%; padding: 0; }
+      .card { border: none; padding: 0; background: #fff; }
+      .invoice-box table { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr-top">
+      <div style="min-width:0;">
+        <h1 id="hdr-brand">سرویس‌یار RO</h1>
+        <small id="hdr-meta">مدیریت سرویس، انبار و فاکتور</small>
+      </div>
+    </div>
+    <div class="mode-switch no-print">
+      <button type="button" id="btn-home" class="active" onclick="setMode('home')">خانگی</button>
+      <button type="button" id="btn-cafe" onclick="setMode('cafe')">کافه (+۳۵٪)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. ثبت سرویس -->
+    <section id="tab-service" class="tab active">
+      <div class="card">
+        <h2>ثبت سرویس جدید</h2>
+        <div class="grid">
+          <div>
+            <label>عنوان احترام</label>
+            <select id="svc-honorific">
+              <option value="آقای">آقای</option>
+              <option value="خانم">خانم</option>
+              <option value="مدیریت محترم">مدیریت محترم</option>
+              <option value="">بدون عنوان</option>
+            </select>
+          </div>
+          <div>
+            <label>نام مشتری / کافه</label>
+            <input id="svc-name" placeholder="مثلاً کافه آوا یا رضایی" />
+          </div>
+          <div>
+            <label>شماره تماس</label>
+            <input id="svc-phone" type="tel" placeholder="09..." />
+          </div>
+          <div>
+            <label>تاریخ سرویس (شمسی)</label>
+            <div class="grid-3">
+              <select id="svc-jy" onchange="syncFromShamsiInputs()"></select>
+              <select id="svc-jm" onchange="syncFromShamsiInputs()"></select>
+              <select id="svc-jd" onchange="syncFromShamsiInputs()"></select>
+            </div>
+          </div>
+          <div>
+            <label>دوره یادآوری بعدی (ماه)</label>
+            <input type="number" id="svc-interval" value="6" min="1" max="24" />
+          </div>
+          <div>
+            <label>اجرت پایه (تومان)</label>
+            <input type="number" id="svc-labor" value="450000" step="10000" oninput="renderCalc()" />
+          </div>
+          <div>
+            <label>TDS ورودی (ppm)</label>
+            <input type="number" id="svc-tds-in" oninput="renderDiag()" />
+          </div>
+          <div>
+            <label>TDS خروجی (ppm)</label>
+            <input type="number" id="svc-tds-out" oninput="renderDiag()" />
+          </div>
+          <div>
+            <label>فشار باد مخزن (psi)</label>
+            <input type="number" id="svc-tank" step="0.5" oninput="renderDiag()" />
+          </div>
+          <div>
+            <label>فشار پمپ (psi)</label>
+            <input type="number" id="svc-pump" oninput="renderDiag()" />
+          </div>
+        </div>
+        <div id="diag-status" class="pill" style="margin-top:10px; width:100%;">وضعیت فنی: منتظر ثبت اعداد</div>
+      </div>
+
+      <div class="card">
+        <h2>اقلام مصرفی انبار</h2>
+        <div class="row no-print">
+          <select id="svc-item-select"></select>
+          <div class="item-add-sub">
+            <input type="number" id="svc-item-qty" value="1" min="1" />
+            <button type="button" onclick="addUsedItem()">افزودن</button>
+          </div>
+        </div>
+        <div id="used-items-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>توضیحات فنی و جمع‌بندی</h2>
+        <textarea id="svc-notes" placeholder="توضیحات شیر میکس، کربن‌گیری، وضعیت بویلر یا یادداشت تحویل..."></textarea>
+        <div class="stats">
+          <div class="stat"><span>هزینه قطعات</span><strong id="calc-parts">0</strong></div>
+          <div class="stat"><span>جمع فاکتور</span><strong id="calc-total">0</strong></div>
+          <div class="stat"><span>سود تخمینی</span><strong id="calc-profit">0</strong></div>
+        </div>
+        <div class="row no-print" style="margin-top:12px;">
+          <button type="button" onclick="saveService()">ثبت سرویس و صدور فاکتور</button>
+          <button type="button" class="secondary" onclick="clearServiceForm()">پاک کردن فرم</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. یادآوری -->
+    <section id="tab-reminders" class="tab">
+      <div class="card">
+        <h2>یادآوری سرویس مشتریان</h2>
+        <div id="reminders-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. انبار -->
+    <section id="tab-inventory" class="tab">
+      <div class="card">
+        <h2>افزودن آیتم جدید به انبار</h2>
+        <div class="grid">
+          <div><label>نام آیتم</label><input id="inv-name" placeholder="مثلاً فیلتر جامبو PP" /></div>
+          <div><label>دسته</label><input id="inv-cat" placeholder="پیش‌تصفیه / کافه / قطعه" /></div>
+          <div><label>موجودی</label><input type="number" id="inv-qty" value="5" min="0" /></div>
+          <div><label>قیمت خرید (تومان)</label><input type="number" id="inv-buy" value="120000" /></div>
+          <div><label>قیمت فروش (تومان)</label><input type="number" id="inv-sell" value="220000" /></div>
+        </div>
+        <button type="button" style="margin-top:12px; width:100%;" onclick="addInventoryItem()">ذخیره در انبار</button>
+      </div>
+      <div class="card">
+        <h2>موجودی فعلی انبار</h2>
+        <div id="inventory-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. عیب‌یابی -->
+    <section id="tab-troubleshoot" class="tab">
+      <div class="card">
+        <h2>استانداردها و عیب‌یابی سریع</h2>
+        <div class="item-row"><div><strong>TDS خانگی:</strong> ۳۰–۷۰ ppm | <strong>کافه:</strong> ۷۰–۱۲۰ ppm (بهینه ۹۰–۱۰۰)</div></div>
+        <div class="item-row"><div><strong>باد مخزن (خالی):</strong> ۵–۷ psi | <strong>فشار پمپ:</strong> ۷۰–۱۰۰ psi</div></div>
+        <div class="item-row"><div><strong>TDS بالا:</strong> چک شیر میکس، اورینگ هوزینگ ممبران یا تعویض ممبران</div></div>
+        <div class="item-row"><div><strong>پمپ قطع نمی‌شود:</strong> چک سوئیچ فشار بالا، شیر یک‌طرفه یا چهارراهی</div></div>
+      </div>
+    </section>
+
+    <!-- 5. فاکتور و بکاپ -->
+    <section id="tab-invoice" class="tab">
+      <div class="card no-print">
+        <h2>مشخصات کسب‌وکار من</h2>
+        <div class="grid">
+          <div><label>نام برند</label><input id="prof-brand" oninput="saveProfile()" /></div>
+          <div><label>نام تکنسین</label><input id="prof-tech" oninput="saveProfile()" /></div>
+          <div><label>شماره تماس</label><input id="prof-phone" type="tel" oninput="saveProfile()" /></div>
+          <div><label>شهر</label><input id="prof-city" oninput="saveProfile()" /></div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h2>سوابق و بکاپ</h2>
+        <div class="row">
+          <select id="invoice-select" onchange="renderInvoice()"></select>
+          <button type="button" onclick="window.print()">چاپ / PDF</button>
+          <button type="button" class="secondary" onclick="exportCSV()">خروجی CSV</button>
+          <button type="button" class="secondary" onclick="exportJSON()">بکاپ JSON</button>
+          <label class="pill" style="cursor:pointer;">
+            بازیابی JSON <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+          </label>
+        </div>
+      </div>
+
+      <div id="invoice-preview" class="invoice-box"></div>
+    </section>
+  </main>
+
+  <nav class="bottom no-print">
+    <button type="button" class="active" onclick="switchTab('service', this)">ثبت سرویس</button>
+    <button type="button" onclick="switchTab('reminders', this)">یادآوری</button>
+    <button type="button" onclick="switchTab('inventory', this)">انبار</button>
+    <button type="button" onclick="switchTab('troubleshoot', this)">عیب‌یابی</button>
+    <button type="button" onclick="switchTab('invoice', this)">فاکتور</button>
+  </nav>
+
+  <script>
+    const DB_KEY = 'service_yar_ro_v1';
+    const state = loadState();
+    let usedItems = [];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return {
+        mode: 'home',
+        profile: { brand: 'سرویس‌یار RO', tech: '', phone: '', city: '' },
+        inventory: [],
+        services: []
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(DB_KEY, JSON.stringify(state));
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (name === 'reminders') renderReminders();
+      if (name === 'inventory') renderInventory();
+      if (name === 'invoice') { renderInvoiceSelect(); renderInvoice(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      document.getElementById('btn-home').classList.toggle('active', mode === 'home');
+      document.getElementById('btn-cafe').classList.toggle('active', mode === 'cafe');
+      saveState();
+      renderDiag();
+      renderCalc();
+    }
+
+    function initShamsiInputs() {
+      const jy = document.getElementById('svc-jy');
+      const jm = document.getElementById('svc-jm');
+      const jd = document.getElementById('svc-jd');
+      for (let y = 1403; y <= 1410; y++) jy.add(new Option(y, y));
+      for (let m = 1; m <= 12; m++) jm.add(new Option(m, m));
+      for (let d = 1; d <= 31; d++) jd.add(new Option(d, d));
+      const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+      const toNum = t => Number((parts.find(p => p.type === t)?.value || '1').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+      jy.value = toNum('year') || 1405;
+      jm.value = toNum('month') || 9;
+      jd.value = toNum('day') || 28;
+    }
+
+    function syncFromShamsiInputs() {}
+
+    function renderDiag() {
+      const out = Number(document.getElementById('svc-tds-out').value);
+      const el = document.getElementById('diag-status');
+      if (!out) { el.textContent = 'وضعیت فنی: منتظر ثبت اعداد'; el.className = 'pill'; return; }
+      const [min, max] = state.mode === 'cafe' ? [70, 120] : [30, 70];
+      if (out >= min && out <= max) {
+        el.textContent = `وضعیت فنی: نرمال (${out} ppm)`;
+        el.className = 'pill ok';
+      } else {
+        el.textContent = `وضعیت فنی: خارج از بازه ${min}–${max} (${out} ppm)`;
+        el.className = 'pill warn';
+      }
+    }
+
+    function renderInventorySelect() {
+      const sel = document.getElementById('svc-item-select');
+      sel.innerHTML = state.inventory.length
+        ? state.inventory.map((it, i) => `<option value="${i}">${it.name} (موجودی: ${it.qty} | ${Number(it.sell).toLocaleString('fa-IR')} ت)</option>`).join('')
+        : '<option value="">ابتدا از تب انبار قطعه اضافه کنید</option>';
+    }
+
+    function addUsedItem() {
+      const idx = Number(document.getElementById('svc-item-select').value);
+      const qty = Math.max(1, Number(document.getElementById('svc-item-qty').value) || 1);
+      const item = state.inventory[idx];
+      if (!item) return;
+      usedItems.push({ name: item.name, qty, buy: Number(item.buy) || 0, sell: Number(item.sell) || 0 });
+      renderUsedItems();
+      renderCalc();
+    }
+
+    function renderUsedItems() {
+      const box = document.getElementById('used-items-list');
+      box.innerHTML = usedItems.length
+        ? usedItems.map((u, i) => `
+          <div class="item-row">
+            <div>${u.name} × ${u.qty}</div>
+            <button type="button" class="danger small" onclick="usedItems.splice(${i},1);renderUsedItems();renderCalc();">حذف</button>
+          </div>`).join('')
+        : '<div class="pill" style="margin-top:8px; width:100%;">هنوز موردی انتخاب نشده است.</div>';
+    }
+
+    function renderCalc() {
+      const laborBase = Number(document.getElementById('svc-labor').value) || 0;
+      const mult = state.mode === 'cafe' ? 1.35 : 1;
+      const partsSell = usedItems.reduce((s, u) => s + u.sell * u.qty, 0);
+      const partsBuy = usedItems.reduce((s, u) => s + u.buy * u.qty, 0);
+      const total = Math.round((laborBase + partsSell) * mult);
+      const profit = Math.round(total - partsBuy);
+      const fmt = n => n.toLocaleString('fa-IR') + ' تومان';
+      document.getElementById('calc-parts').textContent = fmt(Math.round(partsSell * mult));
+      document.getElementById('calc-total').textContent = fmt(total);
+      document.getElementById('calc-profit').textContent = fmt(profit);
+    }
+
+    function saveService() {
+      const name = document.getElementById('svc-name').value.trim();
+      if (!name) return alert('نام مشتری را وارد کنید.');
+      const labor = Number(document.getElementById('svc-labor').value) || 0;
+      const mult = state.mode === 'cafe' ? 1.35 : 1;
+      const partsSell = usedItems.reduce((s, u) => s + u.sell * u.qty, 0);
+      const rec = {
+        id: Date.now(),
+        honorific: document.getElementById('svc-honorific').value,
+        name,
+        phone: document.getElementById('svc-phone').value.trim(),
+        date: `${document.getElementById('svc-jy').value}/${document.getElementById('svc-jm').value}/${document.getElementById('svc-jd').value}`,
+        interval: Number(document.getElementById('svc-interval').value) || 6,
+        mode: state.mode,
+        items: [...usedItems],
+        notes: document.getElementById('svc-notes').value.trim(),
+        total: Math.round((labor + partsSell) * mult)
+      };
+      state.services.unshift(rec);
+      saveState();
+      clearServiceForm();
+      switchTab('invoice', document.querySelectorAll('nav.bottom button')[4]);
+    }
+
+    function clearServiceForm() {
+      document.getElementById('svc-name').value = '';
+      document.getElementById('svc-phone').value = '';
+      document.getElementById('svc-tds-in').value = '';
+      document.getElementById('svc-tds-out').value = '';
+      document.getElementById('svc-tank').value = '';
+      document.getElementById('svc-pump').value = '';
+      document.getElementById('svc-notes').value = '';
+      usedItems = [];
+      renderDiag();
+      renderUsedItems();
+      renderCalc();
+    }
+
+    function addInventoryItem() {
+      const name = document.getElementById('inv-name').value.trim();
+      if (!name) return alert('نام آیتم را وارد کنید.');
+      state.inventory.push({
+        name,
+        cat: document.getElementById('inv-cat').value.trim() || 'عمومی',
+        qty: Number(document.getElementById('inv-qty').value) || 0,
+        buy: Number(document.getElementById('inv-buy').value) || 0,
+        sell: Number(document.getElementById('inv-sell').value) || 0
+      });
+      saveState();
+      document.getElementById('inv-name').value = '';
+      renderInventory();
+      renderInventorySelect();
+    }
+
+    function renderInventory() {
+      document.getElementById('inventory-list').innerHTML = state.inventory.length
+        ? state.inventory.map((it, i) => `
+          <div class="item-row">
+            <div><strong>${it.name}</strong> <span class="pill" style="padding:2px 8px; font-size:0.76rem;">${it.cat}</span><br><small style="color:var(--muted);">موجودی: ${it.qty} | فروش: ${Number(it.sell).toLocaleString('fa-IR')} تومان</small></div>
+            <button type="button" class="danger small" onclick="state.inventory.splice(${i},1);saveState();renderInventory();renderInventorySelect();">حذف</button>
+          </div>`).join('')
+        : '<div class="pill" style="width:100%;">انبار خالی است.</div>';
+    }
+
+    function renderReminders() {
+      document.getElementById('reminders-list').innerHTML = state.services.length
+        ? state.services.map(s => `
+          <div class="item-row">
+            <div><strong>${s.honorific} ${s.name}</strong> (${s.phone || 'بدون شماره'})<br><small style="color:var(--muted);">آخرین سرویس: ${s.date} | دوره: ${s.interval} ماه</small></div>
+          </div>`).join('')
+        : '<div class="pill" style="width:100%;">هنوز سرویسی ثبت نشده است.</div>';
+    }
+
+    function saveProfile() {
+      state.profile = {
+        brand: document.getElementById('prof-brand').value,
+        tech: document.getElementById('prof-tech').value,
+        phone: document.getElementById('prof-phone').value,
+        city: document.getElementById('prof-city').value
+      };
+      document.getElementById('hdr-brand').textContent = state.profile.brand || 'سرویس‌یار RO';
+      saveState();
+    }
+
+    function renderInvoiceSelect() {
+      const sel = document.getElementById('invoice-select');
+      sel.innerHTML = state.services.length
+        ? state.services.map((s, i) => `<option value="${i}">${s.date} - ${s.honorific} ${s.name}</option>`).join('')
+        : '<option value="">فاکتوری ثبت نشده است</option>';
+    }
+
+    function renderInvoice() {
+      const box = document.getElementById('invoice-preview');
+      const idx = Number(document.getElementById('invoice-select').value) || 0;
+      const s = state.services[idx];
+      if (!s) { box.innerHTML = 'فاکتوری برای نمایش وجود ندارد.'; return; }
+      const rows = s.items.map(it => `<tr><td>${it.name}</td><td>${it.qty}</td><td>${(it.sell * it.qty).toLocaleString('fa-IR')}</td></tr>`).join('');
+      box.innerHTML = `
+        <strong>${state.profile.brand || 'سرویس‌یار RO'}</strong> — ${state.profile.city || ''}<br>
+        مشتری: ${s.honorific} ${s.name} | تاریخ: ${s.date} | حالت: ${s.mode === 'cafe' ? 'کافه' : 'خانگی'}
+        <table><thead><tr><th>شرح</th><th>تعداد</th><th>مبلغ (تومان)</th></tr></thead><tbody>${rows || '<tr><td colspan="3">بدون قطعه</td></tr>'}</tbody></table>
+        <p style="margin-top:10px;"><strong>جمع کل: ${s.total.toLocaleString('fa-IR')} تومان</strong></p>
+        ${s.notes ? `<p><small>${s.notes}</small></p>` : ''}
+      `;
+    }
+
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'service-yar-backup.json';
+      a.click();
+    }
+
+    function exportCSV() {
+      const csv = '\uFEFFتاریخ,مشتری,تماس,حالت,جمع\n' + state.services.map(s => `"${s.date}","${s.honorific} ${s.name}","${s.phone}",${s.mode},${s.total}`).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'services.csv';
+      a.click();
+    }
+
+    function importJSON(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          Object.assign(state, JSON.parse(r.result));
+          saveState();
+          location.reload();
+        } catch { alert('فایل JSON معتبر نیست.'); }
+      };
+      r.readAsText(f);
+    }
+
+    initShamsiInputs();
+    document.getElementById('prof-brand').value = state.profile.brand || '';
+    document.getElementById('prof-tech').value = state.profile.tech || '';
+    document.getElementById('prof-phone').value = state.profile.phone || '';
+    document.getElementById('prof-city').value = state.profile.city || '';
+    setMode(state.mode || 'home');
+    renderInventorySelect();
+    renderInventory();
+    renderUsedItems();
+    renderCalc();
+  </script>
+</body>
+</html>
