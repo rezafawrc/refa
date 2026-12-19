@@ -9,8 +9,8 @@
     :root {
       --bg: #0b1220;
       --panel: #131c2e;
-      --panel-2: #19253d;
-      --text: #e2e8f0;
+      --panel-2: #1a2640;
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #06b6d4;
       --accent-2: #14b8a6;
@@ -35,77 +35,115 @@
     }
 
     body {
-      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      padding-bottom: calc(86px + env(safe-area-inset-bottom));
       font-size: 16px;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 23, 42, 0.97);
+      background: rgba(15, 23, 42, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hdr-top {
-      display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      min-width: 0;
+      gap: 10px;
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.12rem;
-      color: #f8fafc;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 1.08rem;
+      color: #fff;
     }
 
     header small {
-      color: var(--muted);
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
+      color: var(--muted);
     }
 
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .cafe-toggle {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-    }
-
-    .mode-switch button {
-      background: transparent;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
       color: var(--muted);
-      padding: 9px 10px;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      min-height: 40px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
     }
 
-    .mode-switch button.active {
-      background: var(--accent-2);
-      color: #042f2e;
+    .cafe-toggle.active {
+      background: rgba(20, 184, 166, 0.2);
+      border-color: var(--accent-2);
+      color: #5eead4;
       font-weight: 700;
     }
 
     .container {
       width: 100%;
-      max-width: 760px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 12px;
+    }
+
+    /* باکس بزرگ قیمت برای نمایش راحت جلوی مشتری */
+    .quote-banner {
+      background: linear-gradient(135deg, #0e293b, #132238);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .quote-label {
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    .quote-total {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #67e8f9;
+      margin: 4px 0;
+      letter-spacing: -0.3px;
+    }
+
+    .quote-sub {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .profit-peek {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--ok);
+    }
+
+    .peek-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.76rem;
+      padding: 4px 8px;
+      min-height: 28px;
+      cursor: pointer;
+      margin-top: 4px;
     }
 
     .card {
@@ -117,32 +155,83 @@
     }
 
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.02rem;
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      color: #67e8f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+      touch-action: manipulation;
+    }
+
+    .chip small {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .chip.active {
+      background: rgba(6, 182, 212, 0.18);
+      border-color: var(--accent);
       color: #67e8f9;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 11px;
+    .chip.active small {
+      color: #a5f3fc;
     }
 
-    @media (min-width: 640px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quick-parts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr;
-      gap: 8px;
+    .qpart {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      min-height: 38px;
+      cursor: pointer;
+    }
+
+    .qpart:active {
+      background: rgba(6, 182, 212, 0.25);
+      border-color: var(--accent);
     }
 
     label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin: 10px 0 5px;
     }
 
     input, select, textarea {
@@ -154,135 +243,127 @@
       border-radius: 12px;
       padding: 11px 12px;
       font-size: 16px;
-      min-height: 44px;
+      min-height: 46px;
     }
 
     textarea {
-      min-height: 88px;
+      min-height: 76px;
       resize: vertical;
     }
 
-    button {
+    button.btn {
+      width: 100%;
       background: var(--accent);
       color: #042f2e;
       border: none;
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-weight: 700;
+      font-size: 0.94rem;
+      min-height: 48px;
       cursor: pointer;
-      font-size: 0.92rem;
-      min-height: 44px;
       touch-action: manipulation;
     }
 
-    button.secondary {
+    button.btn.secondary {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
-    button.danger {
+    button.btn.ok {
+      background: var(--accent-2);
+      color: #042f2e;
+    }
+
+    button.btn.danger {
       background: #7f1d1d;
       color: #fecaca;
     }
 
-    button.small {
-      padding: 7px 11px;
-      font-size: 0.82rem;
-      min-height: 36px;
-    }
-
-    .row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .item-add-sub {
+    .btn-row {
       display: grid;
-      grid-template-columns: 96px 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .add-line {
+      display: grid;
+      grid-template-columns: 1fr 78px;
       gap: 8px;
     }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      max-width: 100%;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .ok { color: var(--ok); border-color: rgba(34, 197, 94, 0.45); }
-    .warn { color: var(--warn); border-color: rgba(245, 158, 11, 0.45); }
-    .bad { color: var(--bad); border-color: rgba(239, 68, 68, 0.45); }
 
     .item-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 11px 12px;
-      background: var(--panel-2);
-      border-radius: 12px;
-      margin-top: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-
-    @media (min-width: 540px) {
-      .item-row {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-      }
-    }
-
-    .item-row > div:first-child {
-      min-width: 0;
-      flex: 1;
-      overflow-wrap: anywhere;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    @media (min-width: 560px) {
-      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    .stat {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.86rem;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 8px;
     }
 
-    @media (min-width: 560px) {
-      .stat {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-
-    .stat strong {
-      color: #67e8f9;
-      font-size: 1rem;
+    .item-info {
+      min-width: 0;
+      flex: 1;
       overflow-wrap: anywhere;
+      font-size: 0.88rem;
     }
+
+    .item-info small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.del {
+      background: #7f1d1d;
+      border-color: #991b1b;
+      color: #fecaca;
+    }
+
+    .empty-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 10px;
+      background: var(--panel-2);
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tab { display: none; }
+    .tab.active { display: block; }
 
     nav.bottom {
       position: fixed;
@@ -293,20 +374,19 @@
       background: #0f172a;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       padding-bottom: env(safe-area-inset-bottom);
     }
 
     nav.bottom button {
       background: transparent;
       color: var(--muted);
-      border-radius: 0;
-      padding: 10px 2px;
-      font-size: 0.72rem;
-      min-height: 54px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      border: none;
+      padding: 12px 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 56px;
+      cursor: pointer;
     }
 
     nav.bottom button.active {
@@ -314,29 +394,40 @@
       border-top: 3px solid var(--accent);
     }
 
-    .tab { display: none; }
-    .tab.active { display: block; }
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #67e8f9;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      z-index: 50;
+      display: none;
+      white-space: nowrap;
+    }
 
-    .invoice-box {
+    .invoice-sheet {
       background: #ffffff;
       color: #0f172a;
       border-radius: 14px;
       padding: 16px;
-      margin-top: 12px;
-      overflow-x: auto;
+      margin-top: 10px;
     }
 
-    .invoice-box table {
+    .invoice-sheet table {
       width: 100%;
-      min-width: 420px;
       border-collapse: collapse;
       margin-top: 10px;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
     }
 
-    .invoice-box th, .invoice-box td {
+    .invoice-sheet th, .invoice-sheet td {
       border: 1px solid #cbd5e1;
-      padding: 8px;
+      padding: 7px;
       text-align: right;
     }
 
@@ -344,238 +435,214 @@
       header, nav.bottom, .no-print { display: none !important; }
       body { background: #fff; color: #000; padding: 0; }
       .container { max-width: 100%; padding: 0; }
-      .card { border: none; padding: 0; background: #fff; }
-      .invoice-box table { min-width: 0; }
+      .tab { display: none !important; }
+      #tab-history { display: block !important; }
+      .card { border: none; background: #fff; padding: 0; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="hdr-top">
-      <div style="min-width:0;">
-        <h1 id="hdr-brand">سرویس‌یار RO</h1>
-        <small id="hdr-meta">مدیریت سرویس، انبار و فاکتور</small>
-      </div>
+  <header class="no-print">
+    <div>
+      <h1 id="hdr-title">سرویس‌یار RO</h1>
+      <small>قیمت‌دهی سریع، انبار و فاکتور</small>
     </div>
-    <div class="mode-switch no-print">
-      <button type="button" id="btn-home" class="active" onclick="setMode('home')">خانگی</button>
-      <button type="button" id="btn-cafe" onclick="setMode('cafe')">کافه (+۳۵٪)</button>
-    </div>
+    <button type="button" id="cafe-btn" class="cafe-toggle" onclick="toggleCafe()">
+      کافه (+۳۵٪)
+    </button>
   </header>
 
   <main class="container">
-    <!-- 1. ثبت سرویس -->
-    <section id="tab-service" class="tab active">
-      <div class="card">
-        <h2>ثبت سرویس جدید</h2>
-        <div class="grid">
-          <div>
-            <label>عنوان احترام</label>
-            <select id="svc-honorific">
-              <option value="آقای">آقای</option>
-              <option value="خانم">خانم</option>
-              <option value="مدیریت محترم">مدیریت محترم</option>
-              <option value="">بدون عنوان</option>
-            </select>
-          </div>
-          <div>
-            <label>نام مشتری / کافه</label>
-            <input id="svc-name" placeholder="مثلاً کافه آوا یا رضایی" />
-          </div>
-          <div>
-            <label>شماره تماس</label>
-            <input id="svc-phone" type="tel" placeholder="09..." />
-          </div>
-          <div>
-            <label>تاریخ سرویس (شمسی)</label>
-            <div class="grid-3">
-              <select id="svc-jy" onchange="syncFromShamsiInputs()"></select>
-              <select id="svc-jm" onchange="syncFromShamsiInputs()"></select>
-              <select id="svc-jd" onchange="syncFromShamsiInputs()"></select>
-            </div>
-          </div>
-          <div>
-            <label>دوره یادآوری بعدی (ماه)</label>
-            <input type="number" id="svc-interval" value="6" min="1" max="24" />
-          </div>
-          <div>
-            <label>نوع سرویس (انتخاب سریع اجرت)</label>
-            <select id="svc-labor-preset" onchange="applyLaborPreset()">
-              <option value="550000">تعویض فیلتر مرحله ۱ تا ۳ (۵۵۰٬۰۰۰ ت)</option>
-              <option value="750000">تعویض کامل ۶ مرحله (۷۵۰٬۰۰۰ ت)</option>
-              <option value="500000">تعویض ممبران RO + تست TDS (۵۰۰٬۰۰۰ ت)</option>
-              <option value="custom">اجرت دلخواه...</option>
-            </select>
-          </div>
-          <div>
-            <label>اجرت نهایی پایه (تومان)</label>
-            <input type="number" id="svc-labor" value="550000" step="10000" oninput="renderCalc()" />
-          </div>
-          <div>
-            <label>TDS ورودی (ppm)</label>
-            <input type="number" id="svc-tds-in" oninput="renderDiag()" />
-          </div>
-          <div>
-            <label>TDS خروجی (ppm)</label>
-            <input type="number" id="svc-tds-out" oninput="renderDiag()" />
-          </div>
-          <div>
-            <label>فشار باد مخزن (psi)</label>
-            <input type="number" id="svc-tank" step="0.5" oninput="renderDiag()" />
-          </div>
-          <div>
-            <label>فشار پمپ (psi)</label>
-            <input type="number" id="svc-pump" oninput="renderDiag()" />
-          </div>
+    <!-- تب ۱: قیمت‌دهی و ثبت سرویس -->
+    <section id="tab-quote" class="tab active">
+      <div class="quote-banner">
+        <div class="quote-label">مبلغ قابل پرداخت مشتری</div>
+        <div id="q-total" class="quote-total">۵۵۰٬۰۰۰ تومان</div>
+        <div class="quote-sub">
+          <span id="q-labor-txt">اجرت: ۵۵۰٬۰۰۰ ت</span>
+          <span>•</span>
+          <span id="q-parts-txt">قطعات: ۰ ت</span>
         </div>
-        <div id="diag-status" class="pill" style="margin-top:10px; width:100%;">وضعیت فنی: منتظر ثبت اعداد</div>
+        <div id="profit-box" class="profit-peek" style="display:none;"></div>
+        <button type="button" class="peek-btn" id="peek-btn" onclick="toggleProfit()">نمایش سود (مخفی)</button>
       </div>
 
+      <!-- ۱. انتخاب سریع اجرت -->
       <div class="card">
-        <h2>اقلام مصرفی انبار</h2>
-        <div class="row no-print">
-          <select id="svc-item-select"></select>
-          <div class="item-add-sub">
-            <input type="number" id="svc-item-qty" value="1" min="1" />
-            <button type="button" onclick="addUsedItem()">افزودن</button>
-          </div>
+        <h2>۱. نوع سرویس (اجرت)</h2>
+        <div class="chips">
+          <button type="button" class="chip active" data-labor="550000" onclick="pickLabor(550000, this)">
+            تعویض ۱ تا ۳
+            <small>۵۵۰٬۰۰۰ تومان</small>
+          </button>
+          <button type="button" class="chip" data-labor="750000" onclick="pickLabor(750000, this)">
+            سرویس کامل ۶ مرحله
+            <small>۷۵۰٬۰۰۰ تومان</small>
+          </button>
+          <button type="button" class="chip" data-labor="500000" onclick="pickLabor(500000, this)">
+            ممبران + تست TDS
+            <small>۵۰۰٬۰۰۰ تومان</small>
+          </button>
+          <button type="button" class="chip" data-labor="0" onclick="pickLabor(0, this)">
+            فروش قطعه / دلخواه
+            <small>اجرت دستی</small>
+          </button>
         </div>
-        <div id="used-items-list"></div>
+        <label for="svc-labor">اجرت پایه (تومان)</label>
+        <input type="number" id="svc-labor" value="550000" step="10000" oninput="onManualLabor()" />
       </div>
 
+      <!-- ۲. انتخاب سریع قطعات -->
       <div class="card">
-        <h2>توضیحات فنی و جمع‌بندی</h2>
-        <textarea id="svc-notes" placeholder="توضیحات شیر میکس، کربن‌گیری، وضعیت بویلر یا یادداشت تحویل..."></textarea>
-        <div class="stats">
-          <div class="stat"><span>هزینه قطعات</span><strong id="calc-parts">0</strong></div>
-          <div class="stat"><span>جمع فاکتور</span><strong id="calc-total">0</strong></div>
-          <div class="stat"><span>سود تخمینی</span><strong id="calc-profit">0</strong></div>
+        <h2>۲. قطعات مصرفی</h2>
+        <div class="quick-parts" id="quick-parts-bar"></div>
+        <div class="add-line">
+          <select id="part-select"></select>
+          <button type="button" class="btn" onclick="addSelectedPart()">افزودن</button>
         </div>
-        <div class="row no-print" style="margin-top:12px;">
-          <button type="button" onclick="saveService()">ثبت سرویس و صدور فاکتور</button>
-          <button type="button" class="secondary" onclick="clearServiceForm()">پاک کردن فرم</button>
+        <div id="cart-list"></div>
+      </div>
+
+      <!-- ۳. مشخصات مشتری و ثبت -->
+      <div class="card">
+        <h2>۳. ثبت و ارسال فاکتور</h2>
+        <div class="grid-2">
+          <div>
+            <label for="c-name">نام مشتری</label>
+            <input id="c-name" placeholder="مثلاً آقای رضایی" />
+          </div>
+          <div>
+            <label for="c-phone">شماره تماس</label>
+            <input id="c-phone" type="tel" placeholder="09..." />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="c-date">تاریخ (شمسی)</label>
+            <input id="c-date" />
+          </div>
+          <div>
+            <label for="c-months">یادآوری بعدی (ماه)</label>
+            <input id="c-months" type="number" value="6" min="1" max="24" />
+          </div>
+        </div>
+        <label for="c-notes">یادداشت (TDS، فشار، توضیحات)</label>
+        <textarea id="c-notes" placeholder="مثلاً TDS خروجی ۴۵، باد مخزن ۶ psi..."></textarea>
+
+        <button type="button" class="btn ok" style="margin-top:12px;" onclick="saveService()">ثبت سرویس و کسر از انبار</button>
+        <div class="btn-row">
+          <button type="button" class="btn secondary" onclick="copyCurrentQuote()">کپی متن فاکتور</button>
+          <button type="button" class="btn secondary" onclick="resetForm()">پاک کردن فرم</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. یادآوری -->
-    <section id="tab-reminders" class="tab">
-      <div class="card">
-        <h2>یادآوری سرویس مشتریان</h2>
-        <div id="reminders-list"></div>
-      </div>
-    </section>
-
-    <!-- 3. انبار -->
+    <!-- تب ۲: انبار -->
     <section id="tab-inventory" class="tab">
       <div class="card">
-        <h2>افزودن آیتم جدید به انبار</h2>
-        <div class="grid">
-          <div><label>نام آیتم</label><input id="inv-name" placeholder="مثلاً فیلتر جامبو PP" /></div>
-          <div><label>دسته</label><input id="inv-cat" placeholder="پیش‌تصفیه / کافه / قطعه" /></div>
-          <div><label>موجودی</label><input type="number" id="inv-qty" value="5" min="0" /></div>
-          <div><label>قیمت خرید (تومان)</label><input type="number" id="inv-buy" value="0" /></div>
-          <div><label>قیمت فروش (تومان)</label><input type="number" id="inv-sell" value="0" /></div>
+        <h2>موجودی انبار <button type="button" class="mini-btn" onclick="toggleAddInv()">+ کالای جدید</button></h2>
+        <div id="add-inv-box" style="display:none; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <label>نام قطعه</label>
+          <input id="new-name" placeholder="مثلاً فیلتر مینرال" />
+          <div class="grid-2">
+            <div><label>موجودی</label><input id="new-qty" type="number" value="1" min="0" /></div>
+            <div><label>قیمت خرید (تومان)</label><input id="new-buy" type="number" value="0" /></div>
+          </div>
+          <label>قیمت فروش به مشتری (تومان)</label>
+          <input id="new-sell" type="number" value="0" />
+          <button type="button" class="btn" style="margin-top:10px;" onclick="addNewInv()">ذخیره در انبار</button>
         </div>
-        <button type="button" style="margin-top:12px; width:100%;" onclick="addInventoryItem()">ذخیره در انبار</button>
-      </div>
-      <div class="card">
-        <h2>موجودی فعلی انبار</h2>
+        <input id="inv-search" placeholder="جست‌وجو در انبار..." oninput="renderInventory()" />
         <div id="inventory-list"></div>
       </div>
     </section>
 
-    <!-- 4. عیب‌یابی -->
-    <section id="tab-troubleshoot" class="tab">
-      <div class="card">
-        <h2>استانداردها و عیب‌یابی سریع</h2>
-        <div class="item-row"><div><strong>TDS خانگی:</strong> ۳۰–۷۰ ppm | <strong>کافه:</strong> ۷۰–۱۲۰ ppm (بهینه ۹۰–۱۰۰)</div></div>
-        <div class="item-row"><div><strong>باد مخزن (خالی):</strong> ۵–۷ psi | <strong>فشار پمپ:</strong> ۷۰–۱۰۰ psi</div></div>
-        <div class="item-row"><div><strong>TDS بالا:</strong> چک شیر میکس، اورینگ هوزینگ ممبران یا تعویض ممبران</div></div>
-        <div class="item-row"><div><strong>پمپ قطع نمی‌شود:</strong> چک سوئیچ فشار بالا، شیر یک‌طرفه یا چهارراهی</div></div>
-      </div>
-    </section>
-
-    <!-- 5. فاکتور و بکاپ -->
-    <section id="tab-invoice" class="tab">
+    <!-- تب ۳: سوابق، یادآوری و بکاپ -->
+    <section id="tab-history" class="tab">
       <div class="card no-print">
-        <h2>مشخصات کسب‌وکار من</h2>
-        <div class="grid">
-          <div><label>نام برند</label><input id="prof-brand" oninput="saveProfile()" /></div>
-          <div><label>نام تکنسین</label><input id="prof-tech" oninput="saveProfile()" /></div>
-          <div><label>شماره تماس</label><input id="prof-phone" type="tel" oninput="saveProfile()" /></div>
-          <div><label>شهر</label><input id="prof-city" oninput="saveProfile()" /></div>
+        <h2>سوابق و یادآوری مشتریان</h2>
+        <div id="history-list"></div>
+      </div>
+
+      <div id="print-area" style="display:none;">
+        <div class="card">
+          <div class="btn-row no-print" style="margin-top:0; margin-bottom:10px;">
+            <button type="button" class="btn" onclick="window.print()">چاپ / PDF</button>
+            <button type="button" class="btn secondary" onclick="closeInvoiceView()">بستن</button>
+          </div>
+          <div id="invoice-sheet" class="invoice-sheet"></div>
         </div>
       </div>
 
       <div class="card no-print">
-        <h2>سوابق و بکاپ</h2>
-        <div class="row">
-          <select id="invoice-select" onchange="renderInvoice()"></select>
-          <button type="button" onclick="window.print()">چاپ / PDF</button>
-          <button type="button" class="secondary" onclick="exportCSV()">خروجی CSV</button>
-          <button type="button" class="secondary" onclick="exportJSON()">بکاپ JSON</button>
-          <label class="pill" style="cursor:pointer;">
-            بازیابی JSON <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+        <h2>تنظیمات فاکتور و بکاپ</h2>
+        <div class="grid-2">
+          <div><label>نام برند / فروشگاه</label><input id="p-brand" oninput="saveProfile()" /></div>
+          <div><label>شماره تماس من</label><input id="p-phone" type="tel" oninput="saveProfile()" /></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn secondary" onclick="exportBackup()">دانلود بکاپ</button>
+          <label class="btn secondary" style="margin:0; display:flex; align-items:center; justify-content:center; cursor:pointer; border-radius:12px; font-weight:700; font-size:0.94rem;">
+            بازیابی بکاپ
+            <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
           </label>
         </div>
       </div>
-
-      <div id="invoice-preview" class="invoice-box"></div>
     </section>
   </main>
 
+  <div id="toast" class="toast"></div>
+
   <nav class="bottom no-print">
-    <button type="button" class="active" onclick="switchTab('service', this)">ثبت سرویس</button>
-    <button type="button" onclick="switchTab('reminders', this)">یادآوری</button>
-    <button type="button" onclick="switchTab('inventory', this)">انبار</button>
-    <button type="button" onclick="switchTab('troubleshoot', this)">عیب‌یابی</button>
-    <button type="button" onclick="switchTab('invoice', this)">فاکتور</button>
+    <button type="button" class="active" onclick="goTab('quote', this)">قیمت و فاکتور</button>
+    <button type="button" onclick="goTab('inventory', this)">انبار</button>
+    <button type="button" onclick="goTab('history', this)">سوابق</button>
   </nav>
 
   <script>
-    const DB_KEY = 'service_yar_ro_v2_invoice';
+    const DB_KEY = 'service_yar_ro_v3_simple';
+
     const DEFAULT_INVENTORY = [
-      { name: 'پک ۳ عددی ۱۲۳ فیلتر CCK (JW-F3)', cat: 'پیش‌تصفیه', qty: 5, buy: 318481, sell: 420000 },
-      { name: 'فیلتر دوتایی ۵ و ۶ اینچی (مجموعه ۲ عددی)', cat: 'مراحل بالا', qty: 2, buy: 460750, sell: 610000 },
-      { name: 'فیلتر ممبران RO جوی واتر (JW-Ro)', cat: 'ممبران', qty: 2, buy: 2677879, sell: 3350000 },
-      { name: 'ترانس ۲۴ ولت ۱.۸ آمپر الکترونیکی', cat: 'برقی', qty: 1, buy: 1119380, sell: 1450000 },
-      { name: 'سوئیچ فشار بالا رزوه‌ای', cat: 'برقی', qty: 1, buy: 194000, sell: 260000 },
-      { name: 'سوئیچ فشار پایین رزوه‌ای', cat: 'برقی', qty: 1, buy: 194000, sell: 260000 },
-      { name: 'سیم‌کشی کامل دستگاه خانگی', cat: 'برقی', qty: 2, buy: 163930, sell: 230000 },
-      { name: 'شیر برقی ۲۴ ولت خانگی', cat: 'برقی', qty: 1, buy: 521860, sell: 690000 },
-      { name: 'تبدیل اتصال رزوه به فیتینگ ۱/۴', cat: 'اتصالات', qty: 5, buy: 12901, sell: 25000 },
-      { name: 'خار نگهدارنده اتصالات B (بسته ۵۰ عددی)', cat: 'اتصالات', qty: 1, buy: 148410, sell: 220000 },
-      { name: 'زانو سوپاپ‌دار Shitong', cat: 'اتصالات', qty: 2, buy: 126100, sell: 180000 },
-      { name: 'زانویی ساده / هوزینگ ممبران', cat: 'اتصالات', qty: 2, buy: 14550, sell: 30000 },
-      { name: 'سه‌راهی بغل رزوه Shitong (بسته ۵ عددی)', cat: 'اتصالات', qty: 1, buy: 148410, sell: 220000 },
-      { name: 'سه‌راهی سه‌سر فیتینگ Y', cat: 'اتصالات', qty: 5, buy: 35017, sell: 55000 },
-      { name: 'کپسول پساب فاضلاب فلو ۳۰۰ ORG', cat: 'قطعات', qty: 1, buy: 230860, sell: 320000 },
-      { name: 'شیلنگ رابط ۱/۴ آبی (۱۰ متری)', cat: 'لوازم', qty: 1, buy: 87300, sell: 140000 },
-      { name: 'شیر بین‌راهی Shitong (بسته ۵ عددی)', cat: 'اتصالات', qty: 1, buy: 372480, sell: 490000 },
-      { name: 'شیلنگ رابط ۱/۴ سفید (۱۰ متری)', cat: 'لوازم', qty: 1, buy: 87300, sell: 140000 }
+      { id: 1, name: 'پک ۳ عددی ۱۲۳ فیلتر CCK (JW-F3)', qty: 5, buy: 318441, sell: 420000, quick: true },
+      { id: 2, name: 'پک دوتایی فیلتر ۵ و ۶ اینچی', qty: 2, buy: 460750, sell: 610000, quick: true },
+      { id: 3, name: 'فیلتر ممبران جوی واتر (JW-Ro)', qty: 2, buy: 2677879, sell: 3350000, quick: true },
+      { id: 4, name: 'ترانس ۲۴ ولت ۱.۸ آمپر الکترونیکی', qty: 1, buy: 1119380, sell: 1450000 },
+      { id: 5, name: 'سوئیچ فشار بالا رزوه‌ای', qty: 1, buy: 194000, sell: 260000 },
+      { id: 6, name: 'سوئیچ فشار پایین رزوه‌ای', qty: 1, buy: 194000, sell: 260000 },
+      { id: 7, name: 'سیم‌کشی کامل دستگاه خانگی', qty: 2, buy: 163930, sell: 230000 },
+      { id: 8, name: 'شیر برقی ۲۴ ولت خانگی', qty: 1, buy: 521860, sell: 690000 },
+      { id: 9, name: 'تبدیل اتصال رزوه به فیتینگ ۱/۴', qty: 5, buy: 12901, sell: 25000 },
+      { id: 10, name: 'خار نگهدارنده اتصالات B (بسته ۵۰ عددی)', qty: 1, buy: 148410, sell: 220000 },
+      { id: 11, name: 'زانو سوپاپ‌دار Shitong', qty: 2, buy: 126100, sell: 180000 },
+      { id: 12, name: 'زانویی ساده هوزینگ ممبران', qty: 2, buy: 14550, sell: 30000 },
+      { id: 13, name: 'سه‌راهی بغل رزوه Shitong (بسته ۵ عددی)', qty: 1, buy: 148410, sell: 220000 },
+      { id: 14, name: 'سه‌راهی سه‌سر فیتینگ Y', qty: 5, buy: 35017, sell: 55000 },
+      { id: 15, name: 'کپسول پساب فاضلاب فلو ۳۰۰ ORG', qty: 1, buy: 230860, sell: 320000 },
+      { id: 16, name: 'شیلنگ رابط ۱/۴ آبی (۱۰ متری)', qty: 1, buy: 87300, sell: 140000 },
+      { id: 17, name: 'شیر بین‌راهی Shitong (بسته ۵ عددی)', qty: 1, buy: 372480, sell: 490000 },
+      { id: 18, name: 'شیلنگ رابط ۱/۴ سفید (۱۰ متری)', qty: 1, buy: 87300, sell: 140000 }
     ];
-    const state = loadState();
-    let usedItems = [];
+
+    let state = loadState();
+    let cart = [];
+    let isCafe = false;
+    let showProfit = false;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(DB_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          const hasSavedInv = Array.isArray(parsed.inventory) && parsed.inventory.length > 0;
+          const d = JSON.parse(raw);
           return {
-            mode: parsed.mode || 'home',
-            profile: parsed.profile || { brand: 'سرویس‌یار RO', tech: '', phone: '', city: '' },
-            inventory: hasSavedInv ? parsed.inventory : [...DEFAULT_INVENTORY],
-            services: Array.isArray(parsed.services) ? parsed.services : []
+            profile: d.profile || { brand: 'سرویس‌یار RO', phone: '' },
+            inventory: Array.isArray(d.inventory) && d.inventory.length ? d.inventory : DEFAULT_INVENTORY.map(x => ({ ...x })),
+            services: Array.isArray(d.services) ? d.services : []
           };
         }
       } catch {}
       return {
-        mode: 'home',
-        profile: { brand: 'سرویس‌یار RO', tech: '', phone: '', city: '' },
-        inventory: [...DEFAULT_INVENTORY],
+        profile: { brand: 'سرویس‌یار RO', phone: '' },
+        inventory: DEFAULT_INVENTORY.map(x => ({ ...x })),
         services: []
       };
     }
@@ -584,40 +651,39 @@
       localStorage.setItem(DB_KEY, JSON.stringify(state));
     }
 
-    function switchTab(name, btn) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + name).classList.add('active');
-      if (btn) btn.classList.add('active');
-      if (name === 'reminders') renderReminders();
-      if (name === 'inventory') renderInventory();
-      if (name === 'invoice') { renderInvoiceSelect(); renderInvoice(); }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    function setMode(mode) {
-      state.mode = mode;
-      document.getElementById('btn-home').classList.toggle('active', mode === 'home');
-      document.getElementById('btn-cafe').classList.toggle('active', mode === 'cafe');
-      saveState();
-      renderDiag();
-      renderCalc();
+    function fmt(n) {
+      return Math.round(Number(n) || 0).toLocaleString('fa-IR');
     }
 
-    function applyLaborPreset() {
-      const val = document.getElementById('svc-labor-preset').value;
-      if (val !== 'custom') {
-        document.getElementById('svc-labor').value = val;
-        renderCalc();
-      }
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => { t.style.display = 'none'; }, 2200);
     }
 
-    function initShamsiInputs() {
-      const jy = document.getElementById('svc-jy');
-      const jm = document.getElementById('svc-jm');
-      const jd = document.getElementById('svc-jd');
-      for (let y = 1403; y <= 1410; y++) jy.add(new Option(y, y));
-      for (let m = 1; m <= 12; m++) jm.add(new Option(m, m));
-      for (let d = 1; d <= 31; d++) jd.add(new Option(d, d));
-      const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
-      const toNum = t => Number((parts.find(p => p.type === t
+    function todayShamsi() {
+      try {
+        const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+        const toEn = v => String(v || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+        const y = toEn(parts.find(p => p.type === 'year')?.value);
+        const m = toEn(parts.find(p => p.type === 'month')?.value);
+        const d = toEn(parts.find(p => p.type === 'day')?.value);
+        if (y && m && d) return `${y}/${m}/${d}`;
+      } catch {}
+      return '1405/09/28';
+    }
+
+    function nextDateShamsi(dateStr, addMonths) {
+      const clean = String(dateStr || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+      const p = clean.split('/').map(Number);
+      if (p.length !== 3 || p.some(isNaN)) return '';
+      let [y, m, d] = p;
+      const totalM = (m - 1) + (Number(addMonths) || 6);
+      y += Math.floor(totalM / 12);
+      m = (totalM 
