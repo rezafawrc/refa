@@ -1,10 +1,15 @@
 <!DOCTYPE html>
+<!-- ServisYar PWA Build 5.1 (Manifest + SW Verified) -->
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f3c75" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="سرویس‌یار" />
   <title>سرویس‌یار | مدیریت سرویس فیلتر، تعمیرات، انبار و فاکتور</title>
@@ -96,6 +101,27 @@
       align-items: center;
       gap: 5px;
     }
+
+
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .header-chip.install-chip {
+      background: #38bdf8;
+      color: #0b2d59;
+      border-color: #7dd3fc;
+      font-weight: 800;
+      display: none;
+    }
+    .offline-banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-bottom: 1px solid #fcd34d;
+    }
+    .offline-banner.show { display: block; }
 
     .container { max-width: 720px; margin: 0 auto; padding: 14px 12px; }
 
@@ -752,8 +778,12 @@
         <p class="brand-sub" id="headerBrandSub">سرویس فیلتر • تعمیرات تخصصی • انبار</p>
       </div>
     </div>
-    <button class="header-chip" onclick="openQuickPriceModal()">📞 نرخ سریع</button>
+    <div class="header-actions">
+      <button class="header-chip install-chip" id="pwaInstallBtn" onclick="triggerPwaInstall()">📲 نصب اپ</button>
+      <button class="header-chip" onclick="openQuickPriceModal()">📞 نرخ سریع</button>
+    </div>
   </header>
+  <div class="offline-banner no-print" id="offlineBanner">📡 حالت آفلاین فعال است — اطلاعات در حافظه گوشی ذخیره می‌شود</div>
 
   <main class="container no-print">
 
@@ -1297,6 +1327,18 @@
           </div>
         </div>
         <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="saveSettings()">ذخیره تنظیمات سربرگ</button>
+      </div>
+
+      <!-- PWA Status & Install Card -->
+      <div class="card" id="pwaStatusCard">
+        <div class="card-header">
+          <h2 class="card-title">📲 وضعیت نصب اپلیکیشن (PWA)</h2>
+          <span class="badge badge-info" id="pwaStatusBadge">در حال بررسی</span>
+        </div>
+        <p style="margin:0 0 10px; font-size:12px; color:var(--muted);" id="pwaStatusDesc">
+          پس از نصب روی صفحه اصلی گوشی، برنامه بدون نوار مرورگر و به صورت کاملاً آفلاین کار می‌کند.
+        </p>
+        <button class="btn btn-accent btn-sm btn-block" id="pwaDashInstallBtn" onclick="triggerPwaInstall()" style="display:none;">📲 نصب سرویس‌یار روی گوشی</button>
       </div>
 
       <!-- Backup & Export -->
@@ -3300,6 +3342,98 @@
     });
 
     initUI();
+
+    // ==================== PWA: INSTALL PROMPT, OFFLINE STATUS & SERVICE WORKER ====================
+    let deferredPwaPrompt = null;
+
+    function updateOnlineStatus() {
+      const banner = document.getElementById('offlineBanner');
+      if (banner) banner.classList.toggle('show', !navigator.onLine);
+    }
+
+    function updatePwaStatusUI() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const badge = document.getElementById('pwaStatusBadge');
+      const desc = document.getElementById('pwaStatusDesc');
+      const hdrBtn = document.getElementById('pwaInstallBtn');
+      const dashBtn = document.getElementById('pwaDashInstallBtn');
+
+      if (isStandalone) {
+        if (badge) { badge.className = 'badge badge-success'; badge.textContent = 'نصب‌شده (آفلاین آماده)'; }
+        if (desc) desc.textContent = 'برنامه به صورت اپلیکیشن مستقل روی گوشی نصب شده و حتی بدون اینترنت هم کار می‌کند.';
+        if (hdrBtn) hdrBtn.style.display = 'none';
+        if (dashBtn) dashBtn.style.display = 'none';
+      } else if (deferredPwaPrompt) {
+        if (badge) { badge.className = 'badge badge-warning'; badge.textContent = 'آماده نصب'; }
+        if (hdrBtn) hdrBtn.style.display = 'inline-flex';
+        if (dashBtn) dashBtn.style.display = 'inline-flex';
+      } else {
+        if (badge) { badge.className = 'badge badge-info'; badge.textContent = 'نسخه وب'; }
+        if (desc) desc.textContent = 'برای نصب در کروم اندروید از منوی سه‌نقطه گزینه «نصب برنامه / Install app» و در سافاری آیفون دکمه Share و «Add to Home Screen» را بزنید.';
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      updatePwaStatusUI();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPwaPrompt = null;
+      updatePwaStatusUI();
+      showToast('اپلیکیشن سرویس‌یار با موفقیت نصب شد');
+    });
+
+    function triggerPwaInstall() {
+      if (!deferredPwaPrompt) {
+        showToast('از منوی مرورگر گزینه Install app / افزودن به صفحه اصلی را بزنید');
+        return;
+      }
+      deferredPwaPrompt.prompt();
+      deferredPwaPrompt.userChoice.then(choice => {
+        if (choice.outcome === 'accepted') {
+          showToast('در حال نصب سرویس‌یار...');
+        }
+        deferredPwaPrompt = null;
+        updatePwaStatusUI();
+      });
+    }
+
+    window.addEventListener('online', () => { updateOnlineStatus(); showToast('اتصال اینترنت برقرار شد'); });
+    window.addEventListener('offline', () => { updateOnlineStatus(); showToast('حالت آفلاین فعال شد'); });
+
+    function applyHashShortcut() {
+      const h = (window.location.hash || '').replace('#', '');
+      if (h === 'repair') switchTab('repair');
+      else if (h === 'filter') switchTab('filter');
+      else if (h === 'history') switchTab('history');
+    }
+    window.addEventListener('hashchange', applyHashShortcut);
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .then(reg => {
+            reg.addEventListener('updatefound', () => {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  nw.postMessage({ type: 'SKIP_WAITING' });
+                  showToast('نسخه جدید برنامه دریافت شد — برای اعمال صفحه را رفرش کنید');
+                }
+              });
+            });
+          })
+          .catch(() => {});
+      });
+    }
+
+    updateOnlineStatus();
+    updatePwaStatusUI();
+    applyHashShortcut();
+
   </script>
 </body>
 </html>
