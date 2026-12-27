@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ServisYar PWA Build 5.1 (Manifest + SW Verified) -->
+<!-- ServisYar PWA Build 7.0 (Enhanced Invoice Header: Date/Time, Card Number, Warranty, Technician + Easy Custody Receipt) -->
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -122,6 +122,51 @@
       border-bottom: 1px solid #fcd34d;
     }
     .offline-banner.show { display: block; }
+
+    .header-chip.sync-chip {
+      padding: 6px 10px;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+    .header-chip.sync-chip.synced { background: rgba(16, 185, 129, 0.25); border-color: rgba(110, 231, 183, 0.6); }
+    .header-chip.sync-chip.syncing { background: rgba(251, 191, 36, 0.28); border-color: rgba(252, 211, 77, 0.7); }
+    .header-chip.sync-chip.pending { background: rgba(245, 158, 11, 0.32); border-color: rgba(253, 186, 116, 0.8); }
+    .header-chip.sync-chip.error { background: rgba(239, 68, 68, 0.35); border-color: rgba(252, 165, 165, 0.8); }
+    .sync-card {
+      border: 1.5px solid #93c5fd;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 32%);
+    }
+    .sync-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .sync-toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .sync-meta-line {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
 
     .container { max-width: 720px; margin: 0 auto; padding: 14px 12px; }
 
@@ -775,10 +820,11 @@
       <div class="brand-icon">💧</div>
       <div>
         <h1 class="brand-title" id="headerBrandName">سرویس‌یار</h1>
-        <p class="brand-sub" id="headerBrandSub">سرویس فیلتر • تعمیرات تخصصی • انبار</p>
+        <p class="brand-sub" id="headerBrandSub">در حال بارگذاری...</p>
       </div>
     </div>
     <div class="header-actions">
+      <button class="header-chip sync-chip" id="headerSyncBtn" onclick="onHeaderSyncClick()" title="همگام‌سازی ابری گوگل شیت">☁️</button>
       <button class="header-chip install-chip" id="pwaInstallBtn" onclick="triggerPwaInstall()">📲 نصب اپ</button>
       <button class="header-chip" onclick="openQuickPriceModal()">📞 نرخ سریع</button>
     </div>
@@ -923,6 +969,10 @@
           <div class="form-group">
             <label for="fServiceDate">تاریخ (شمسی)</label>
             <input type="text" id="fServiceDate" dir="ltr" style="text-align:center;" />
+          </div>
+          <div class="form-group">
+            <label for="fServiceTime">ساعت ثبت</label>
+            <input type="text" id="fServiceTime" dir="ltr" style="text-align:center;" placeholder="14:30" />
           </div>
           <div class="form-group full">
             <label for="fTechNote">توضیحات فنی روی فاکتور</label>
@@ -1161,6 +1211,10 @@
             <label for="rServiceDate">تاریخ (شمسی)</label>
             <input type="text" id="rServiceDate" dir="ltr" style="text-align:center;" />
           </div>
+          <div class="form-group">
+            <label for="rServiceTime">ساعت ثبت</label>
+            <input type="text" id="rServiceTime" dir="ltr" style="text-align:center;" placeholder="14:30" />
+          </div>
           <div class="form-group full">
             <label for="rTechNote">توضیحات فنی (نمایش در فاکتور)</label>
             <textarea id="rTechNote" placeholder="مثلاً: عیب‌یابی تخصصی سیستم برقی، تعمیر پمپ و تست فشار کامل انجام شد."></textarea>
@@ -1310,23 +1364,70 @@
       <!-- Brand Settings -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">⚙️ تنظیمات سربرگ فاکتور و رسید</h2>
+          <h2 class="card-title">⚙️ تنظیمات سربرگ فاکتور، کارت و ضمانت</h2>
         </div>
         <div class="form-grid">
           <div class="form-group">
             <label for="setBrandName">نام مجموعه</label>
-            <input type="text" id="setBrandName" />
+            <input type="text" id="setBrandName" placeholder="سرویس‌یار" />
           </div>
           <div class="form-group">
-            <label for="setBrandPhone">شماره تماس</label>
+            <label for="setBrandPhone">شماره تماس پشتیبانی</label>
             <input type="tel" id="setBrandPhone" dir="ltr" style="text-align:right;" />
           </div>
+          <div class="form-group">
+            <label for="setTechName">نام کارشناس (اختیاری)</label>
+            <input type="text" id="setTechName" placeholder="مثلاً: مهندس رضا ..." />
+          </div>
+          <div class="form-group">
+            <label for="setCardOwner">نام صاحب کارت (اختیاری)</label>
+            <input type="text" id="setCardOwner" placeholder="جهت نمایش روی فاکتور" />
+          </div>
           <div class="form-group full">
-            <label for="setBrandArea">محدوده خدمت‌رسانی</label>
-            <input type="text" id="setBrandArea" />
+            <label for="setCardNumber">شماره کارت جهت واریز کارت به کارت (اختیاری)</label>
+            <input type="text" id="setCardNumber" dir="ltr" placeholder="6037-xxxx-xxxx-xxxx" style="text-align:center; letter-spacing:1px;" />
+          </div>
+          <div class="form-group full">
+            <label for="setWarrantyText">متن ضمانت و تعهد خدمات (نمایش پایین فاکتور)</label>
+            <input type="text" id="setWarrantyText" placeholder="دارای ضمانت آب‌بندی، اصالت قطعات و تست عملکرد در محل" />
           </div>
         </div>
-        <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="saveSettings()">ذخیره تنظیمات سربرگ</button>
+        <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="saveSettings()">💾 ذخیره تنظیمات فاکتور</button>
+      </div>
+
+      <!-- Google Sheets Cloud Auto-Sync Card -->
+      <div class="card sync-card" id="cloudSyncCard">
+        <div class="card-header">
+          <h2 class="card-title">☁️ همگام‌سازی خودکار دو گوشی (گوگل شیت)</h2>
+          <span class="badge badge-info" id="cloudSyncBadge">تنظیم نشده</span>
+        </div>
+        <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">
+          با وارد کردن لینک وب‌اپ Google Apps Script در هر دو گوشی، تمام فاکتورها، سوابق، انبار و نرخ‌ها به‌صورت خودکار بین دو گوشی همگام می‌شوند و در گوگل شیت هم ذخیره می‌گردند.
+        </p>
+        <div class="sync-meta-line">
+          <span id="cloudLastSyncText">آخرین همگام‌سازی: انجام نشده</span>
+          <span id="cloudPendingText" style="font-weight:700; color:var(--primary);"></span>
+        </div>
+        <div class="form-group">
+          <label for="syncUrlInput">لینک وب‌اپ گوگل شیت (Web app URL منتهی به /exec)</label>
+          <input type="text" id="syncUrlInput" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:12px;" />
+        </div>
+        <div class="form-group" style="margin-bottom:6px;">
+          <label for="syncKeyInput">رمز همگام‌سازی (مطابق SYNC_KEY در کد اسکریپت)</label>
+          <input type="text" id="syncKeyInput" dir="ltr" placeholder="servisyar1405" style="text-align:left;" />
+        </div>
+        <label class="sync-toggle-row">
+          <input type="checkbox" id="syncAutoCheck" checked onchange="toggleAutoSyncSetting()" />
+          <span>همگام‌سازی خودکار پس از هر تغییر و هنگام باز کردن برنامه</span>
+        </label>
+        <div class="action-row" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveAndTestCloudSync()">💾 ذخیره و تست اتصال</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="manualCloudSync()">🔄 همگام‌سازی الان</button>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn btn-outline btn-sm" onclick="forcePushToCloud()">⬆️ ارسال این گوشی به ابر</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="forcePullFromCloud()">⬇️ دریافت کامل از ابر</button>
+        </div>
       </div>
 
       <!-- PWA Status & Install Card -->
@@ -1514,7 +1615,10 @@
     const DEFAULT_SETTINGS = {
       brandName: 'سرویس‌یار',
       brandPhone: '09910331889',
-      brandArea: 'غرب مشهد (الهیه، قاسم‌آباد، معلم، آزادشهر، امامت، صیاد شیرازی، هاشمیه)'
+      techName: '',
+      cardNumber: '',
+      cardOwner: '',
+      warrantyText: 'دارای ضمانت آب‌بندی، اصالت قطعات و تست عملکرد در محل'
     };
 
     const NEIGHBORHOODS = [
@@ -1676,6 +1780,8 @@
           const parsed = JSON.parse(raw);
           const state = {
             schemaVersion: parsed.schemaVersion || 2,
+            lastUpdated: Number(parsed.lastUpdated) || 0,
+            deletedIds: Array.isArray(parsed.deletedIds) ? parsed.deletedIds : [],
             settings: Object.assign(clone(DEFAULT_SETTINGS), parsed.settings || {}),
             inventory: Array.isArray(parsed.inventory) && parsed.inventory.length ? parsed.inventory : clone(DEFAULT_INVENTORY),
             services: Array.isArray(parsed.services) && parsed.services.length ? parsed.services : clone(DEFAULT_SERVICES),
@@ -1707,6 +1813,8 @@
 
       const fresh = {
         schemaVersion: SCHEMA_VERSION,
+        lastUpdated: 0,
+        deletedIds: [],
         settings: clone(DEFAULT_SETTINGS),
         inventory: clone(DEFAULT_INVENTORY),
         services: clone(DEFAULT_SERVICES),
@@ -1717,7 +1825,15 @@
       return fresh;
     }
 
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
+    function saveState(skipCloudMark) {
+      if (!skipCloudMark) {
+        appState.lastUpdated = Date.now();
+        if (typeof markLocalChangeForSync === 'function') {
+          markLocalChangeForSync();
+        }
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
 
     // ==================== HELPERS ====================
     function toFaDigits(str) {
@@ -1748,6 +1864,17 @@
     function dateToJalaliStr(dateObj) {
       const [jy, jm, jd] = gregorianToJalali(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate());
       return `${jy}/${pad2(jm)}/${pad2(jd)}`;
+    }
+
+    function timeToStr(dateObj) {
+      return `${pad2(dateObj.getHours())}:${pad2(dateObj.getMinutes())}`;
+    }
+
+    function updateHeaderClock() {
+      const el = document.getElementById('headerBrandSub');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = toFaDigits(`${dateToJalaliStr(now)}  •  ساعت ${timeToStr(now)}`);
     }
 
     function addMonthsDate(baseDate, months) {
@@ -2029,6 +2156,7 @@
       document.getElementById('fExtraFee').value = 0;
       document.getElementById('fTechNote').value = '';
       document.getElementById('fServiceDate').value = dateToJalaliStr(new Date());
+      document.getElementById('fServiceTime').value = timeToStr(new Date());
       fParts = [];
       fServices = [];
       toggleFilterExtraDrawer(false);
@@ -2045,6 +2173,7 @@
       const c = calcFilterNumbers();
       const now = new Date();
       const serviceDate = document.getElementById('fServiceDate').value.trim() || dateToJalaliStr(now);
+      const serviceTime = document.getElementById('fServiceTime').value.trim() || timeToStr(now);
       const nextMonths = Number(document.getElementById('fNextMonths').value) || 0;
       let nextDueIso = '', nextDueJalali = '';
       if (nextMonths > 0) {
@@ -2066,7 +2195,9 @@
         status: 'completed',
         stockDeducted: true,
         createdAt: existing ? existing.createdAt : now.toISOString(),
+        updatedAt: now.toISOString(),
         dateJalali: serviceDate,
+        timeStr: serviceTime,
         nextDueIso,
         nextDueJalali,
         customerName: custName,
@@ -2385,6 +2516,7 @@
       document.getElementById('rNextMonths').value = '0';
       document.getElementById('rTechNote').value = '';
       document.getElementById('rServiceDate').value = dateToJalaliStr(new Date());
+      document.getElementById('rServiceTime').value = timeToStr(new Date());
       rParts = [];
       rServices = [];
       rWorkshop = [];
@@ -2414,6 +2546,7 @@
       const c = calcRepairNumbers();
       const now = new Date();
       const serviceDate = document.getElementById('rServiceDate').value.trim() || dateToJalaliStr(now);
+      const serviceTime = document.getElementById('rServiceTime').value.trim() || timeToStr(now);
       const nextMonths = Number(document.getElementById('rNextMonths').value) || 0;
       let nextDueIso = '', nextDueJalali = '';
       if (rMode === 'completed' && nextMonths > 0) {
@@ -2440,7 +2573,9 @@
         status: rMode,
         stockDeducted,
         createdAt: existing ? existing.createdAt : now.toISOString(),
+        updatedAt: now.toISOString(),
         dateJalali: serviceDate,
+        timeStr: serviceTime,
         nextDueIso,
         nextDueJalali,
         customerName: custName,
@@ -2510,6 +2645,7 @@
         document.getElementById('fExtraFee').value = inv.extraFee || 0;
         document.getElementById('fTechNote').value = inv.techNote || '';
         document.getElementById('fServiceDate').value = inv.dateJalali || dateToJalaliStr(new Date());
+        document.getElementById('fServiceTime').value = inv.timeStr || timeToStr(new Date());
         fParts = clone(inv.parts || []);
         fServices = clone(inv.services || []);
         document.getElementById('filterEditBannerText').textContent = `ویرایش فاکتور سرویس #${toFaDigits(inv.number)} (${inv.customerName})`;
@@ -2541,6 +2677,8 @@
         document.getElementById('rPayStatus').value = targetMode === 'completed' ? 'پرداخت شده' : (inv.payStatus || 'در انتظار پرداخت');
         document.getElementById('rTechNote').value = inv.techNote || '';
         document.getElementById('rServiceDate').value = dateToJalaliStr(new Date());
+        document.getElementById('rServiceTime').value = timeToStr(new Date());
+      document.getElementById('rServiceTime').value = timeToStr(new Date());
         rParts = clone(inv.parts || []);
         rServices = clone(inv.services || []);
         rWorkshop = clone(inv.repairs || []);
@@ -2574,6 +2712,15 @@
       const paperEl = document.getElementById('invoicePrintArea');
       const fullAddress = [inv.neighborhood, inv.address].filter(Boolean).join(' — ');
 
+      const invTime = inv.timeStr || (inv.createdAt ? timeToStr(new Date(inv.createdAt)) : '');
+      const techRowHtml = s.techName ? `<div><strong>کارشناس:</strong> ${escapeHtml(s.techName)}</div>` : '';
+      const cardBoxHtml = s.cardNumber ? `
+        <div style="margin-top:9px; background:#eff6ff; border:1px dashed #60a5fa; border-radius:9px; padding:8px 10px; font-size:12px; color:#1e3a8a; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+          <span>💳 شماره کارت واریز${s.cardOwner ? ' (' + escapeHtml(s.cardOwner) + ')' : ''}:</span>
+          <strong dir="ltr" style="font-size:13px; letter-spacing:0.8px;">${toFaDigits(s.cardNumber)}</strong>
+        </div>
+      ` : '';
+
       if (inv.status === 'repair') {
         document.getElementById('invoiceModalTitle').textContent = '🏷️ رسید تحویل قطعه جهت تعمیر';
         paperEl.className = 'invoice-paper receipt-paper';
@@ -2583,9 +2730,10 @@
               <h2>${escapeHtml(s.brandName)}</h2>
               <p>رسید رسمی تحویل قطعه جهت بررسی و تعمیر کارگاهی</p>
             </div>
-            <div style="text-align:left; font-size:12px;">
+            <div style="text-align:left; font-size:11.5px; line-height:1.55;">
               <div><strong>رسید #${toFaDigits(inv.number)}</strong></div>
-              <div>تاریخ: ${toFaDigits(inv.dateJalali)}</div>
+              <div>📅 ${toFaDigits(inv.dateJalali)}</div>
+              ${invTime ? `<div>🕐 ساعت ${toFaDigits(invTime)}</div>` : ''}
             </div>
           </div>
           <div class="invoice-body">
@@ -2593,7 +2741,8 @@
               <div><strong>مشتری:</strong> ${escapeHtml(inv.customerName)}</div>
               <div><strong>تماس:</strong> ${toFaDigits(inv.customerPhone || '—')}</div>
               <div style="grid-column:1/-1;"><strong>آدرس:</strong> ${escapeHtml(fullAddress || '—')}</div>
-              <div style="grid-column:1/-1;"><strong>دستگاه:</strong> ${escapeHtml(inv.deviceModel)}</div>
+              <div><strong>دستگاه:</strong> ${escapeHtml(inv.deviceModel)}</div>
+              ${techRowHtml}
             </div>
             <div class="receipt-box">
               <div style="margin-bottom:6px;"><strong>📦 قطعه تحویل‌گرفته‌شده:</strong> ${escapeHtml(inv.custodyItem)}</div>
@@ -2606,7 +2755,7 @@
             </div>
             <div class="inv-footer">
               <div>پشتیبانی و پیگیری <strong>${escapeHtml(s.brandName)}</strong>: <strong dir="ltr">${toFaDigits(s.brandPhone)}</strong></div>
-              <div>${escapeHtml(s.brandArea)}</div>
+              ${s.warrantyText ? `<div style="margin-top:2px; color:#0f3c75; font-weight:600;">🛡️ ${escapeHtml(s.warrantyText)}</div>` : ''}
             </div>
           </div>
         `;
@@ -2643,11 +2792,12 @@
           <div class="invoice-head">
             <div>
               <h2>${escapeHtml(s.brandName)}</h2>
-              <p>خدمات تخصصی سرویس و تعمیر تصفیه آب خانگی</p>
+              <p>فاکتور رسمی سرویس و تعمیرات تصفیه آب</p>
             </div>
-            <div style="text-align:left; font-size:12px;">
+            <div style="text-align:left; font-size:11.5px; line-height:1.55;">
               <div><strong>فاکتور #${toFaDigits(inv.number)}</strong></div>
-              <div>تاریخ: ${toFaDigits(inv.dateJalali)}</div>
+              <div>📅 ${toFaDigits(inv.dateJalali)}</div>
+              ${invTime ? `<div>🕐 ساعت ${toFaDigits(invTime)}</div>` : ''}
             </div>
           </div>
           <div class="invoice-body">
@@ -2657,6 +2807,7 @@
               <div style="grid-column:1/-1;"><strong>آدرس:</strong> ${escapeHtml(fullAddress || '—')}</div>
               <div><strong>دستگاه:</strong> ${escapeHtml(inv.deviceModel)}</div>
               <div><strong>وضعیت فنی:</strong> ${escapeHtml(inv.pumpTankStatus)}</div>
+              ${s.techName ? `<div style="grid-column:1/-1;"><strong>کارشناس مجری:</strong> ${escapeHtml(s.techName)}</div>` : ''}
             </div>
             ${tdsHtml}
             <table class="inv-table">
@@ -2667,11 +2818,12 @@
               <span>مبلغ قابل پرداخت (${escapeHtml(inv.payStatus)}):</span>
               <span>${formatMoney(inv.grandTotal)}</span>
             </div>
+            ${cardBoxHtml}
             ${inv.techNote ? `<div style="margin-top:9px; font-size:12px; color:#334155;"><strong>توضیحات کارشناس:</strong> ${escapeHtml(inv.techNote)}</div>` : ''}
             ${inv.nextDueJalali ? `<div style="margin-top:6px; font-size:12px; color:#0f3c75; font-weight:700;">📅 موعد پیشنهادی سرویس دوره‌ای بعدی: ${toFaDigits(inv.nextDueJalali)}</div>` : ''}
             <div class="inv-footer">
               <div>پشتیبانی و هماهنگی <strong>${escapeHtml(s.brandName)}</strong>: <strong dir="ltr">${toFaDigits(s.brandPhone)}</strong></div>
-              <div>${escapeHtml(s.brandArea)}</div>
+              ${s.warrantyText ? `<div style="margin-top:2px; color:#0f3c75; font-weight:600;">🛡️ ${escapeHtml(s.warrantyText)}</div>` : ''}
             </div>
           </div>
         `;
@@ -2681,11 +2833,14 @@
 
     function buildInvoicePlainText(inv) {
       const s = appState.settings;
+      const tStr = inv.timeStr || (inv.createdAt ? timeToStr(new Date(inv.createdAt)) : '');
+      const dtLine = tStr ? `${toFaDigits(inv.dateJalali)} — ساعت ${toFaDigits(tStr)}` : toFaDigits(inv.dateJalali);
       const lines = [];
       if (inv.status === 'repair') {
         lines.push(`🏷️ رسید تحویل قطعه جهت تعمیر — ${s.brandName}`);
-        lines.push(`شماره رسید: ${toFaDigits(inv.number)} | تاریخ: ${toFaDigits(inv.dateJalali)}`);
+        lines.push(`شماره رسید: ${toFaDigits(inv.number)} | ${dtLine}`);
         lines.push(`مشترک گرامی: ${inv.customerName}`);
+        if (s.techName) lines.push(`کارشناس: ${s.techName}`);
         lines.push('────────────────');
         lines.push(`📦 قطعه تحویلی: ${inv.custodyItem}`);
         if (inv.custodyFault) lines.push(`🔍 شرح ایراد: ${inv.custodyFault}`);
@@ -2698,9 +2853,10 @@
       }
 
       lines.push(`💧 فاکتور خدمات ${s.brandName}`);
-      lines.push(`شماره فاکتور: ${toFaDigits(inv.number)} | تاریخ: ${toFaDigits(inv.dateJalali)}`);
+      lines.push(`شماره فاکتور: ${toFaDigits(inv.number)} | ${dtLine}`);
       lines.push(`مشترک گرامی: ${inv.customerName}`);
       if (inv.neighborhood || inv.address) lines.push(`آدرس: ${[inv.neighborhood, inv.address].filter(Boolean).join(' - ')}`);
+      if (s.techName) lines.push(`کارشناس مجری: ${s.techName}`);
       lines.push('────────────────');
       lines.push('شرح اقلام و خدمات:');
       (inv.parts || []).forEach(p => {
@@ -2714,9 +2870,11 @@
       lines.push('────────────────');
       lines.push(`✅ جمع کل فاکتور: ${formatMoney(inv.grandTotal)}`);
       lines.push(`وضعیت: ${inv.payStatus} (${inv.payMethod})`);
+      if (s.cardNumber) lines.push(`💳 شماره کارت${s.cardOwner ? ' (' + s.cardOwner + ')' : ''}: ${s.cardNumber}`);
       if (inv.tdsIn || inv.tdsOut) lines.push(`📊 تست سختی آب (TDS): قبل ${inv.tdsIn ? toFaDigits(inv.tdsIn) : '-'} ← بعد ${inv.tdsOut ? toFaDigits(inv.tdsOut) : '-'} ppm`);
       if (inv.nextDueJalali) lines.push(`📅 موعد سرویس دوره‌ای بعدی: ${toFaDigits(inv.nextDueJalali)}`);
       if (inv.techNote) lines.push(`📝 توضیح فنی: ${inv.techNote}`);
+      if (s.warrantyText) lines.push(`🛡️ ${s.warrantyText}`);
       lines.push('');
       lines.push(`با تشکر از اعتماد شما — ${s.brandName}`);
       lines.push(`📞 ${s.brandPhone}`);
@@ -2798,6 +2956,7 @@
       const inv = appState.invoices.find(i => i.id === invId);
       if (!inv) return;
       inv.payStatus = inv.payStatus === 'پرداخت شده' ? 'در انتظار پرداخت' : 'پرداخت شده';
+      inv.updatedAt = new Date().toISOString();
       saveState();
       renderHistory();
       showToast(`وضعیت به «${inv.payStatus}» تغییر کرد`);
@@ -2811,6 +2970,9 @@
       if (inv.stockDeducted && inv.parts && inv.parts.length && confirm('آیا قطعات مصرف‌شده این فاکتور به موجودی انبار برگردد؟')) {
         inv.parts.forEach(p => { const it = getInvItem(p.code); if (it) it.qty = (Number(it.qty) || 0) + (Number(p.qty) || 1); });
       }
+      if (!Array.isArray(appState.deletedIds)) appState.deletedIds = [];
+      if (!appState.deletedIds.includes(inv.id)) appState.deletedIds.push(inv.id);
+      if (appState.deletedIds.length > 300) appState.deletedIds = appState.deletedIds.slice(-300);
       appState.invoices.splice(idx, 1);
       saveState();
       populateAllPickers();
@@ -3229,18 +3391,24 @@
       document.getElementById('kpiPendingRevenue').textContent = formatMoney(pendingRev);
       document.getElementById('kpiActiveRepairs').textContent = toFaDigits(activeRepairs) + ' پرونده';
       document.getElementById('dashboardQuickPrices').innerHTML = buildQuickPriceTableHtml();
-      document.getElementById('setBrandName').value = appState.settings.brandName;
-      document.getElementById('setBrandPhone').value = appState.settings.brandPhone;
-      document.getElementById('setBrandArea').value = appState.settings.brandArea;
+      document.getElementById('setBrandName').value = appState.settings.brandName || '';
+      document.getElementById('setBrandPhone').value = appState.settings.brandPhone || '';
+      document.getElementById('setTechName').value = appState.settings.techName || '';
+      document.getElementById('setCardOwner').value = appState.settings.cardOwner || '';
+      document.getElementById('setCardNumber').value = appState.settings.cardNumber || '';
+      document.getElementById('setWarrantyText').value = appState.settings.warrantyText || '';
     }
 
     function saveSettings() {
       appState.settings.brandName = document.getElementById('setBrandName').value.trim() || DEFAULT_SETTINGS.brandName;
       appState.settings.brandPhone = document.getElementById('setBrandPhone').value.trim() || DEFAULT_SETTINGS.brandPhone;
-      appState.settings.brandArea = document.getElementById('setBrandArea').value.trim() || DEFAULT_SETTINGS.brandArea;
+      appState.settings.techName = document.getElementById('setTechName').value.trim();
+      appState.settings.cardOwner = document.getElementById('setCardOwner').value.trim();
+      appState.settings.cardNumber = document.getElementById('setCardNumber').value.trim();
+      appState.settings.warrantyText = document.getElementById('setWarrantyText').value.trim();
       saveState();
       document.getElementById('headerBrandName').textContent = appState.settings.brandName;
-      showToast('تنظیمات سربرگ ذخیره شد');
+      showToast('تنظیمات سربرگ و فاکتور ذخیره شد');
     }
 
     function exportBackupJSON() {
@@ -3316,11 +3484,19 @@
     // ==================== INIT ====================
     function initUI() {
       document.getElementById('headerBrandName').textContent = appState.settings.brandName;
-      const todayJalali = dateToJalaliStr(new Date());
-      document.getElementById('filterTodayBadge').textContent = 'امروز: ' + toFaDigits(todayJalali);
-      document.getElementById('repairTodayBadge').textContent = 'امروز: ' + toFaDigits(todayJalali);
+      const nowObj = new Date();
+      const todayJalali = dateToJalaliStr(nowObj);
+      const nowTime = timeToStr(nowObj);
+      updateHeaderClock();
+      if (!window._clockInterval) {
+        window._clockInterval = setInterval(updateHeaderClock, 30000);
+      }
+      document.getElementById('filterTodayBadge').textContent = toFaDigits(`${todayJalali} • ${nowTime}`);
+      document.getElementById('repairTodayBadge').textContent = toFaDigits(`${todayJalali} • ${nowTime}`);
       document.getElementById('fServiceDate').value = todayJalali;
       document.getElementById('rServiceDate').value = todayJalali;
+      document.getElementById('fServiceTime').value = nowTime;
+      document.getElementById('rServiceTime').value = nowTime;
 
       renderFilterNeighborhoods();
       renderRepairNeighborhoods();
@@ -3400,7 +3576,7 @@
       });
     }
 
-    window.addEventListener('online', () => { updateOnlineStatus(); showToast('اتصال اینترنت برقرار شد'); });
+    window.addEventListener('online', () => { updateOnlineStatus(); showToast('اتصال اینترنت برقرار شد'); if (typeof syncWithCloud === 'function' && syncConfig.url && syncConfig.autoSync) syncWithCloud({ silent: true }); });
     window.addEventListener('offline', () => { updateOnlineStatus(); showToast('حالت آفلاین فعال شد'); });
 
     function applyHashShortcut() {
@@ -3433,6 +3609,433 @@
     updateOnlineStatus();
     updatePwaStatusUI();
     applyHashShortcut();
+
+    // ==================== GOOGLE SHEETS TWO-DEVICE AUTO-SYNC ENGINE ====================
+    const SYNC_CONFIG_KEY = 'servisyar_cloud_sync_v1';
+    let syncConfig = loadSyncConfig();
+    let isSyncRunning = false;
+    let autoPushTimer = null;
+    let lastAutoCheckAt = 0;
+
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            url: String(p.url || '').trim(),
+            key: p.key !== undefined ? String(p.key) : 'servisyar1405',
+            autoSync: p.autoSync !== false,
+            deviceId: p.deviceId || ('DEV-' + Math.random().toString(36).slice(2, 10)),
+            pendingPush: Boolean(p.pendingPush),
+            lastSyncedAt: Number(p.lastSyncedAt) || 0,
+            lastError: ''
+          };
+        }
+      } catch (e) {}
+      const cfg = {
+        url: '',
+        key: 'servisyar1405',
+        autoSync: true,
+        deviceId: 'DEV-' + Math.random().toString(36).slice(2, 10),
+        pendingPush: false,
+        lastSyncedAt: 0,
+        lastError: ''
+      };
+      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
+      return cfg;
+    }
+
+    function saveSyncConfig() {
+      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+    }
+
+    function formatSyncClock(ts) {
+      if (!ts) return 'انجام نشده';
+      try {
+        const d = new Date(ts);
+        return toFaDigits(`${dateToJalaliStr(d)} — ${pad2(d.getHours())}:${pad2(d.getMinutes())}`);
+      } catch (e) {
+        return 'ثبت‌شده';
+      }
+    }
+
+    function updateSyncUI(visualState) {
+      const hdrBtn = document.getElementById('headerSyncBtn');
+      const badge = document.getElementById('cloudSyncBadge');
+      const lastEl = document.getElementById('cloudLastSyncText');
+      const pendEl = document.getElementById('cloudPendingText');
+
+      if (lastEl) lastEl.textContent = 'آخرین همگام‌سازی: ' + formatSyncClock(syncConfig.lastSyncedAt);
+      if (pendEl) {
+        if (!syncConfig.url) pendEl.textContent = '';
+        else if (syncConfig.pendingPush) pendEl.textContent = '● تغییرات در انتظار ارسال';
+        else pendEl.textContent = '✓ همه‌چیز ذخیره شده';
+      }
+
+      const mode = visualState || (
+        !syncConfig.url ? 'unconfigured' :
+        isSyncRunning ? 'syncing' :
+        syncConfig.lastError ? 'error' :
+        (!navigator.onLine || syncConfig.pendingPush) ? 'pending' : 'synced'
+      );
+
+      if (hdrBtn) {
+        hdrBtn.className = 'header-chip sync-chip ' + (mode === 'unconfigured' ? '' : mode);
+        if (mode === 'unconfigured') hdrBtn.textContent = '☁️';
+        else if (mode === 'syncing') hdrBtn.textContent = '⏳';
+        else if (mode === 'synced') hdrBtn.textContent = '☁️✓';
+        else if (mode === 'pending') hdrBtn.textContent = '☁️↑';
+        else if (mode === 'error') hdrBtn.textContent = '☁️!';
+      }
+
+      if (badge) {
+        if (mode === 'unconfigured') { badge.className = 'badge badge-info'; badge.textContent = 'تنظیم نشده'; }
+        else if (mode === 'syncing') { badge.className = 'badge badge-warning'; badge.textContent = 'در حال همگام‌سازی...'; }
+        else if (mode === 'synced') { badge.className = 'badge badge-success'; badge.textContent = 'متصل و همگام'; }
+        else if (mode === 'pending') { badge.className = 'badge badge-warning'; badge.textContent = navigator.onLine ? 'در انتظار ارسال' : 'آفلاین (ذخیره محلی)'; }
+        else if (mode === 'error') { badge.className = 'badge badge-danger'; badge.textContent = 'خطا در اتصال'; }
+      }
+    }
+
+    function populateSyncInputs() {
+      const u = document.getElementById('syncUrlInput');
+      const k = document.getElementById('syncKeyInput');
+      const a = document.getElementById('syncAutoCheck');
+      if (u) u.value = syncConfig.url || '';
+      if (k) k.value = syncConfig.key || '';
+      if (a) a.checked = syncConfig.autoSync !== false;
+      updateSyncUI();
+    }
+
+    function markLocalChangeForSync() {
+      syncConfig.pendingPush = true;
+      saveSyncConfig();
+      updateSyncUI();
+      if (syncConfig.url && syncConfig.autoSync && navigator.onLine) {
+        clearTimeout(autoPushTimer);
+        autoPushTimer = setTimeout(() => {
+          syncWithCloud({ silent: true });
+        }, 1400);
+      }
+    }
+
+    function onHeaderSyncClick() {
+      if (!syncConfig.url) {
+        switchTab('dashboard');
+        setTimeout(() => {
+          const card = document.getElementById('cloudSyncCard');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+        showToast('ابتدا لینک وب‌اپ گوگل شیت را در این بخش وارد کنید');
+        return;
+      }
+      manualCloudSync();
+    }
+
+    function toggleAutoSyncSetting() {
+      syncConfig.autoSync = Boolean(document.getElementById('syncAutoCheck').checked);
+      saveSyncConfig();
+      showToast(syncConfig.autoSync ? 'همگام‌سازی خودکار فعال شد' : 'همگام‌سازی خودکار غیرفعال شد');
+    }
+
+    async function cloudGet(action) {
+      const sep = syncConfig.url.includes('?') ? '&' : '?';
+      const url = `${syncConfig.url}${sep}action=${encodeURIComponent(action)}&key=${encodeURIComponent(syncConfig.key || '')}&_t=${Date.now()}`;
+      const res = await fetch(url, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch (e) { throw new Error('پاسخ گوگل شیت نامعتبر است — دسترسی وب‌اپ را روی Anyone بگذارید'); }
+      if (!data.ok) throw new Error(data.message || 'خطا در ارتباط با گوگل شیت');
+      return data;
+    }
+
+    async function cloudPostState(stateObj) {
+      // IMPORTANT: Use text/plain to avoid CORS preflight OPTIONS (which Google Apps Script does not handle)
+      const payload = {
+        key: syncConfig.key || '',
+        action: 'push',
+        deviceId: syncConfig.deviceId,
+        lastUpdated: Number(stateObj.lastUpdated) || Date.now(),
+        state: stateObj
+      };
+      const res = await fetch(syncConfig.url, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch (e) { throw new Error('پاسخ ارسال نامعتبر است — مجوزهای اسکریپت را بررسی کنید'); }
+      if (!data.ok) throw new Error(data.message || 'خطا در ذخیره روی گوگل شیت');
+      return data;
+    }
+
+    // Conflict-free merge when both phones were edited offline simultaneously
+    function mergeStates(localSt, cloudSt) {
+      const deletedSet = new Set([...(localSt.deletedIds || []), ...(cloudSt.deletedIds || [])]);
+      const invMap = new Map();
+
+      (cloudSt.invoices || []).forEach(inv => {
+        if (!deletedSet.has(inv.id)) invMap.set(inv.id, clone(inv));
+      });
+      (localSt.invoices || []).forEach(inv => {
+        if (deletedSet.has(inv.id)) return;
+        const prev = invMap.get(inv.id);
+        if (!prev) {
+          invMap.set(inv.id, clone(inv));
+        } else {
+          const tLocal = Date.parse(inv.updatedAt || inv.createdAt || '') || 0;
+          const tCloud = Date.parse(prev.updatedAt || prev.createdAt || '') || 0;
+          if (tLocal >= tCloud) invMap.set(inv.id, clone(inv));
+        }
+      });
+
+      const mergedInvoices = Array.from(invMap.values()).sort((a, b) => (Number(b.number) || 0) - (Number(a.number) || 0));
+      const maxNum = mergedInvoices.reduce((m, i) => Math.max(m, Number(i.number) || 0), 1000);
+      const newerIsLocal = (Number(localSt.lastUpdated) || 0) >= (Number(cloudSt.lastUpdated) || 0);
+
+      const primaryInv = newerIsLocal ? localSt.inventory : cloudSt.inventory;
+      const secondaryInv = newerIsLocal ? cloudSt.inventory : localSt.inventory;
+      const mergedInventory = clone(primaryInv || DEFAULT_INVENTORY);
+      (secondaryInv || []).forEach(item => {
+        if (!mergedInventory.find(x => x.code === item.code)) mergedInventory.push(clone(item));
+      });
+
+      const primarySrv = newerIsLocal ? localSt.services : cloudSt.services;
+      const secondarySrv = newerIsLocal ? cloudSt.services : localSt.services;
+      const mergedServices = clone(primarySrv || DEFAULT_SERVICES);
+      (secondarySrv || []).forEach(item => {
+        if (!mergedServices.find(x => x.code === item.code)) mergedServices.push(clone(item));
+      });
+
+      return {
+        schemaVersion: Math.max(SCHEMA_VERSION, Number(localSt.schemaVersion) || 0, Number(cloudSt.schemaVersion) || 0),
+        lastUpdated: Date.now(),
+        deletedIds: Array.from(deletedSet).slice(-300),
+        settings: Object.assign(clone(DEFAULT_SETTINGS), newerIsLocal ? localSt.settings : cloudSt.settings),
+        inventory: mergedInventory,
+        services: mergedServices,
+        invoices: mergedInvoices,
+        nextInvoiceNumber: Math.max(Number(localSt.nextInvoiceNumber) || 1001, Number(cloudSt.nextInvoiceNumber) || 1001, maxNum + 1)
+      };
+    }
+
+    function applyCloudStateLocally(cloudState, cloudUpdated) {
+      appState = {
+        schemaVersion: Math.max(SCHEMA_VERSION, Number(cloudState.schemaVersion) || SCHEMA_VERSION),
+        lastUpdated: Number(cloudUpdated) || Number(cloudState.lastUpdated) || Date.now(),
+        deletedIds: Array.isArray(cloudState.deletedIds) ? cloudState.deletedIds : [],
+        settings: Object.assign(clone(DEFAULT_SETTINGS), cloudState.settings || {}),
+        inventory: Array.isArray(cloudState.inventory) && cloudState.inventory.length ? cloudState.inventory : clone(DEFAULT_INVENTORY),
+        services: Array.isArray(cloudState.services) && cloudState.services.length ? cloudState.services : clone(DEFAULT_SERVICES),
+        invoices: Array.isArray(cloudState.invoices) ? cloudState.invoices : [],
+        nextInvoiceNumber: Number(cloudState.nextInvoiceNumber) || 1001
+      };
+      saveState(true);
+      initUI();
+      if (document.getElementById('tab-history').classList.contains('active')) renderHistory();
+      if (document.getElementById('tab-catalog').classList.contains('active')) { renderInventory(); renderServicesTab(); }
+    }
+
+    async function syncWithCloud(opts) {
+      const silent = Boolean(opts && opts.silent);
+      if (!syncConfig.url) return;
+      if (!navigator.onLine) {
+        updateSyncUI('pending');
+        if (!silent) showToast('اینترنت قطع است — پس از اتصال خودکار همگام می‌شود');
+        return;
+      }
+      if (isSyncRunning) return;
+
+      isSyncRunning = true;
+      syncConfig.lastError = '';
+      updateSyncUI('syncing');
+
+      try {
+        const remote = await cloudGet('pull');
+        const cloudUpdated = Number(remote.lastUpdated) || 0;
+        const localUpdated = Number(appState.lastUpdated) || 0;
+
+        // Case 1: Cloud is empty -> push local state up
+        if (!remote.state || cloudUpdated === 0) {
+          if (!appState.lastUpdated) appState.lastUpdated = Date.now();
+          await cloudPostState(appState);
+          saveState(true);
+          syncConfig.pendingPush = false;
+          syncConfig.lastSyncedAt = Date.now();
+          saveSyncConfig();
+          updateSyncUI('synced');
+          if (!silent) showToast('اطلاعات اولیه با موفقیت در گوگل شیت ذخیره شد');
+          return;
+        }
+
+        // Case 2: Both phones changed offline -> Smart Merge & Push
+        if (syncConfig.pendingPush && cloudUpdated > localUpdated) {
+          appState = mergeStates(appState, remote.state);
+          await cloudPostState(appState);
+          saveState(true);
+          initUI();
+          syncConfig.pendingPush = false;
+          syncConfig.lastSyncedAt = Date.now();
+          saveSyncConfig();
+          updateSyncUI('synced');
+          showToast('تغییرات هر دو گوشی با هم ادغام و همگام شد');
+          return;
+        }
+
+        // Case 3: Local is newer or has pending edits -> Push to cloud
+        if (syncConfig.pendingPush || localUpdated > cloudUpdated) {
+          if (!appState.lastUpdated) appState.lastUpdated = Date.now();
+          await cloudPostState(appState);
+          saveState(true);
+          syncConfig.pendingPush = false;
+          syncConfig.lastSyncedAt = Date.now();
+          saveSyncConfig();
+          updateSyncUI('synced');
+          if (!silent) showToast('تغییرات روی گوگل شیت ذخیره شد');
+          return;
+        }
+
+        // Case 4: Cloud is newer -> Pull into this phone
+        if (cloudUpdated > localUpdated) {
+          applyCloudStateLocally(remote.state, cloudUpdated);
+          syncConfig.pendingPush = false;
+          syncConfig.lastSyncedAt = Date.now();
+          saveSyncConfig();
+          updateSyncUI('synced');
+          showToast('اطلاعات جدید از گوشی دیگر دریافت و به‌روزرسانی شد');
+          return;
+        }
+
+        // Case 5: Already identical
+        syncConfig.pendingPush = false;
+        syncConfig.lastSyncedAt = Date.now();
+        saveSyncConfig();
+        updateSyncUI('synced');
+        if (!silent) showToast('اطلاعات این گوشی کاملاً به‌روز است');
+      } catch (err) {
+        syncConfig.lastError = String(err.message || err);
+        saveSyncConfig();
+        updateSyncUI('error');
+        if (!silent) showToast('خطای همگام‌سازی: ' + syncConfig.lastError);
+      } finally {
+        isSyncRunning = false;
+        lastAutoCheckAt = Date.now();
+        updateSyncUI();
+      }
+    }
+
+    async function saveAndTestCloudSync() {
+      const urlVal = (document.getElementById('syncUrlInput').value || '').trim();
+      const keyVal = (document.getElementById('syncKeyInput').value || '').trim();
+      const autoVal = Boolean(document.getElementById('syncAutoCheck').checked);
+
+      if (!urlVal) {
+        syncConfig.url = '';
+        syncConfig.pendingPush = false;
+        syncConfig.lastError = '';
+        saveSyncConfig();
+        updateSyncUI('unconfigured');
+        showToast('اتصال ابری غیرفعال شد');
+        return;
+      }
+
+      if (!urlVal.startsWith('https://script.google.com/')) {
+        showToast('لینک باید با https://script.google.com/ شروع شود');
+        return;
+      }
+
+      syncConfig.url = urlVal;
+      syncConfig.key = keyVal;
+      syncConfig.autoSync = autoVal;
+      syncConfig.lastError = '';
+      saveSyncConfig();
+
+      updateSyncUI('syncing');
+      try {
+        const ping = await cloudGet('ping');
+        showToast(`اتصال موفق! (${toFaDigits(ping.invoiceCount || 0)} فاکتور در ابر)`);
+        await syncWithCloud({ silent: false });
+      } catch (err) {
+        syncConfig.lastError = String(err.message || err);
+        saveSyncConfig();
+        updateSyncUI('error');
+        showToast(syncConfig.lastError);
+      }
+    }
+
+    function manualCloudSync() {
+      if (!syncConfig.url) { showToast('ابتدا لینک گوگل شیت را ذخیره کنید'); return; }
+      syncWithCloud({ silent: false });
+    }
+
+    async function forcePushToCloud() {
+      if (!syncConfig.url) { showToast('ابتدا لینک گوگل شیت را ذخیره کنید'); return; }
+      if (!confirm('آیا تمام اطلاعات فعلی این گوشی به عنوان نسخه اصلی روی گوگل شیت جایگزین شود؟')) return;
+      isSyncRunning = true;
+      updateSyncUI('syncing');
+      try {
+        appState.lastUpdated = Date.now();
+        await cloudPostState(appState);
+        saveState(true);
+        syncConfig.pendingPush = false;
+        syncConfig.lastSyncedAt = Date.now();
+        syncConfig.lastError = '';
+        saveSyncConfig();
+        updateSyncUI('synced');
+        showToast('اطلاعات این گوشی با موفقیت به گوگل شیت ارسال شد');
+      } catch (err) {
+        syncConfig.lastError = String(err.message || err);
+        updateSyncUI('error');
+        showToast(syncConfig.lastError);
+      } finally {
+        isSyncRunning = false;
+        updateSyncUI();
+      }
+    }
+
+    async function forcePullFromCloud() {
+      if (!syncConfig.url) { showToast('ابتدا لینک گوگل شیت را ذخیره کنید'); return; }
+      if (!confirm('آیا اطلاعات فعلی این گوشی با نسخه ذخیره‌شده در گوگل شیت جایگزین شود؟')) return;
+      isSyncRunning = true;
+      updateSyncUI('syncing');
+      try {
+        const remote = await cloudGet('pull');
+        if (!remote.state) {
+          showToast('هنوز اطلاعاتی در گوگل شیت ذخیره نشده است');
+          return;
+        }
+        applyCloudStateLocally(remote.state, remote.lastUpdated);
+        syncConfig.pendingPush = false;
+        syncConfig.lastSyncedAt = Date.now();
+        syncConfig.lastError = '';
+        saveSyncConfig();
+        updateSyncUI('synced');
+        showToast('کل اطلاعات با موفقیت از گوگل شیت دریافت شد');
+      } catch (err) {
+        syncConfig.lastError = String(err.message || err);
+        updateSyncUI('error');
+        showToast(syncConfig.lastError);
+      } finally {
+        isSyncRunning = false;
+        updateSyncUI();
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && syncConfig.url && syncConfig.autoSync && navigator.onLine) {
+        if (Date.now() - lastAutoCheckAt > 15000) {
+          syncWithCloud({ silent: true });
+        }
+      }
+    });
+
+    populateSyncInputs();
+    if (syncConfig.url && syncConfig.autoSync && navigator.onLine) {
+      setTimeout(() => syncWithCloud({ silent: true }), 900);
+    }
 
   </script>
 </body>
