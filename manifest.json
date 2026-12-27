@@ -1,0 +1,71 @@
+{
+  "id": "./",
+  "name": "سرویس‌یار | مدیریت تصفیه آب، تعمیرات و فاکتور",
+  "short_name": "سرویس‌یار",
+  "description": "اپلیکیشن مدیریت سرویس فیلتر، تعمیرات کارگاهی، انبار قطعات و صدور فاکتور تصفیه آب خانگی",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#0f3c75",
+  "theme_color": "#0f3c75",
+  "categories": [
+    "business",
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "سرویس فیلتر جدید",
+      "short_name": "سرویس فیلتر",
+      "description": "ثبت سریع سرویس دوره‌ای و تعویض فیلتر",
+      "url": "./index.html#filter",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "ثبت تعمیر / رسید امانت",
+      "short_name": "تعمیرات",
+      "description": "ثبت تعمیرات تخصصی و رسید تحویل قطعه",
+      "url": "./index.html#repair",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

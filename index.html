@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="سرویس‌یار" />
-  <title>سرویس‌یار | مدیریت تصفیه آب، انبار و صدور فاکتور</title>
+  <title>سرویس‌یار | مدیریت سرویس فیلتر، تعمیرات، انبار و فاکتور</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f3c75'/%3E%3Cpath d='M32 10C32 10 16 28 16 40a16 16 0 0 0 32 0C48 28 32 10 32 10z' fill='%2338bdf8'/%3E%3Cpath d='M26 42a6 6 0 0 0 6 6' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,8 @@
       --success-soft: #d1fae5;
       --warning: #d97706;
       --warning-soft: #fef3c7;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
       --bg: #f1f5f9;
@@ -34,10 +36,7 @@
       --nav-height: 68px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -50,14 +49,9 @@
       min-height: 100vh;
     }
 
-    body {
-      padding-bottom: calc(var(--nav-height) + 24px);
-    }
+    body { padding-bottom: calc(var(--nav-height) + 26px); }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: 14px;
-    }
+    button, input, select, textarea { font-family: inherit; font-size: 14px; }
 
     /* Header */
     .app-header {
@@ -73,11 +67,7 @@
       box-shadow: 0 3px 12px rgba(15, 60, 117, 0.22);
     }
 
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
 
     .brand-icon {
       width: 36px;
@@ -90,56 +80,53 @@
       font-size: 20px;
     }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 800;
-      margin: 0;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      opacity: 0.85;
-      margin: 0;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-title { font-size: 17px; font-weight: 800; margin: 0; line-height: 1.2; }
+    .brand-sub { font-size: 11px; opacity: 0.86; margin: 0; }
 
     .header-chip {
       background: rgba(255, 255, 255, 0.16);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 6px 12px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px 12px;
-    }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px 12px; }
 
-    .tab-section {
-      display: none;
-    }
-    .tab-section.active {
-      display: block;
-      animation: fadeIn 0.18s ease-out;
-    }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; animation: fadeIn 0.16s ease-out; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Editing Banner */
+    .editing-banner {
+      display: none;
+      background: var(--purple-soft);
+      border: 1.5px solid var(--purple);
+      color: #4c1d95;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .editing-banner.show { display: flex; }
+    .editing-banner.filter-edit {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #075985;
     }
 
     /* Cards */
@@ -152,22 +139,63 @@
       border: 1px solid var(--border);
     }
 
+    .card.workshop-card {
+      border: 1.5px solid #c4b5fd;
+      background: linear-gradient(180deg, #faf5ff 0%, #ffffff 42%);
+    }
+
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       gap: 8px;
     }
 
     .card-title {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
       color: var(--primary);
       margin: 0;
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    /* Segmented Switch */
+    .seg-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 9px 8px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #475569;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+
+    .seg-btn.active-purple {
+      background: #fff;
+      color: var(--purple);
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.15);
     }
 
     /* Quick Presets */
@@ -181,7 +209,7 @@
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
-      padding: 9px 10px;
+      padding: 10px;
       text-align: right;
       cursor: pointer;
       transition: all 0.15s;
@@ -190,67 +218,87 @@
       gap: 2px;
     }
 
-    .preset-btn:active, .preset-btn.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      transform: scale(0.985);
-    }
+    .preset-btn:active { transform: scale(0.98); }
 
     .preset-btn.highlight {
       background: #eff6ff;
       border-color: #93c5fd;
     }
 
-    .preset-name {
-      font-size: 12.5px;
+    .preset-btn.selected {
+      background: #dbeafe;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(15, 60, 117, 0.14);
+    }
+
+    .preset-btn.repair-preset {
+      background: #faf5ff;
+      border-color: #d8b4fe;
+    }
+    .preset-btn.repair-preset.selected {
+      background: #ede9fe;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15);
+    }
+
+    .preset-btn.install-preset {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    .preset-btn.install-preset.selected {
+      background: #dcfce7;
+      border-color: var(--success);
+    }
+
+    .preset-name { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.35; }
+    .preset-price { font-size: 12.5px; font-weight: 800; color: var(--accent); }
+    .preset-btn.repair-preset .preset-price { color: var(--purple); }
+    .preset-btn.install-preset .preset-price { color: var(--success); }
+    .preset-sub { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+
+    /* Collapsible Drawer (keeps Filter tab super clean) */
+    .drawer-toggle {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--primary);
       font-weight: 700;
-      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 12px;
     }
-
-    .preset-price {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
+    .drawer-toggle.open {
+      background: #eff6ff;
+      border-color: var(--accent);
+      border-style: solid;
+      margin-bottom: 0;
+      border-radius: 12px 12px 0 0;
     }
-
-    .preset-sub {
-      font-size: 10.5px;
-      color: var(--muted);
+    .drawer-body {
+      display: none;
+      background: #fff;
+      border: 1.5px solid var(--accent);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
+    .drawer-body.open { display: block; }
 
     /* Forms */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .form-grid .form-group { margin-bottom: 0; }
+    .form-group.full { grid-column: 1 / -1; }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
+    label { font-size: 12px; font-weight: 600; color: #334155; }
 
-    .form-grid .form-group {
-      margin-bottom: 0;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="number"],
-    select,
-    textarea {
+    input[type="text"], input[type="tel"], input[type="number"], select, textarea {
       width: 100%;
       padding: 9px 11px;
       border: 1.5px solid #cbd5e1;
@@ -266,10 +314,7 @@
       box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 62px;
-    }
+    textarea { resize: vertical; min-height: 58px; }
 
     /* Buttons */
     .btn {
@@ -284,51 +329,37 @@
       cursor: pointer;
       transition: opacity 0.15s, transform 0.1s;
     }
-
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-soft { background: #e2e8f0; color: #1e293b; }
     .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-outline-purple { background: #fff; color: var(--purple); border: 1.5px solid var(--purple); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn-block { width: 100%; }
 
-    /* Line Items inside Invoice Builder */
-    .line-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    /* Line Items */
+    .line-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
 
     .line-item {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 10px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .line-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .line-item.repair-line { background: #faf5ff; border-color: #ddd6fe; }
 
-    .line-item-title {
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--text);
-    }
-
+    .line-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .line-item-title { font-weight: 700; font-size: 12.8px; color: var(--text); }
     .line-item-code {
-      font-size: 11px;
+      font-size: 10.5px;
       background: #e2e8f0;
       color: #334155;
       padding: 1px 6px;
@@ -344,6 +375,11 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
+    .repair-dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .repair-cost-box { background: #fff7ed; border: 1px dashed #fdba74; border-radius: 8px; padding: 6px 8px; }
+    .repair-sell-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 6px 8px; }
+    .repair-box-label { font-size: 10.5px; font-weight: 700; display: block; margin-bottom: 3px; }
 
     .qty-box {
       display: inline-flex;
@@ -369,11 +405,7 @@
       justify-content: center;
     }
 
-    .qty-val {
-      min-width: 22px;
-      text-align: center;
-      font-weight: 700;
-    }
+    .qty-val { min-width: 22px; text-align: center; font-weight: 700; }
 
     .inline-price-wrap {
       display: flex;
@@ -398,18 +430,15 @@
       border: none;
       border-radius: 7px;
       padding: 4px 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .picker-row {
-      display: flex;
-      gap: 8px;
-    }
+    .picker-row { display: flex; gap: 8px; }
     .picker-row select { flex: 1; }
 
-    /* Summary Box */
+    /* Summary Card */
     .summary-card {
       background: linear-gradient(135deg, #0f3c75 0%, #1e40af 100%);
       color: #fff;
@@ -417,13 +446,14 @@
       padding: 14px;
       margin-bottom: 12px;
     }
+    .summary-card.workshop-mode { background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%); }
 
     .summary-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       opacity: 0.92;
     }
 
@@ -456,7 +486,7 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       scrollbar-width: none;
     }
     .pills::-webkit-scrollbar { display: none; }
@@ -472,12 +502,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    .pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     /* Badges */
     .badge {
@@ -490,10 +515,11 @@
     }
     .badge-success { background: var(--success-soft); color: var(--success); }
     .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
     .badge-info { background: var(--accent-soft); color: var(--accent); }
 
-    /* Inventory & Service Item Cards */
+    /* Catalog & History Cards */
     .catalog-card {
       background: #fff;
       border: 1px solid var(--border);
@@ -502,15 +528,9 @@
       margin-bottom: 9px;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
+    .catalog-card.active-repair-card { border-right: 4px solid var(--purple); background: #fdfaff; }
 
-    .catalog-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
+    .catalog-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .catalog-meta {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -521,81 +541,25 @@
       margin-bottom: 8px;
       font-size: 11.5px;
     }
-
-    .meta-cell span {
-      display: block;
-      color: var(--muted);
-      font-size: 10.5px;
-    }
-    .meta-cell strong {
-      font-size: 12.5px;
-      color: var(--text);
-    }
-
-    .catalog-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .meta-cell span { display: block; color: var(--muted); font-size: 10.5px; }
+    .meta-cell strong { font-size: 12.5px; color: var(--text); }
+    .catalog-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-
-    .kpi-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .kpi-label {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .kpi-value {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-value { font-size: 15.5px; font-weight: 800; color: var(--primary); }
     .kpi-value.green { color: var(--success); }
     .kpi-value.amber { color: var(--warning); }
+    .kpi-value.purple { color: var(--purple); }
 
     /* Quick Price Table */
-    .price-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
-    .price-table th, .price-table td {
-      padding: 8px 6px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-    }
-
-    .price-table th {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 11.5px;
-      background: #f8fafc;
-    }
-
-    .price-table td.num {
-      font-weight: 800;
-      color: var(--primary);
-      white-space: nowrap;
-      text-align: left;
-    }
+    .price-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .price-table th, .price-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: right; }
+    .price-table th { color: var(--muted); font-weight: 700; font-size: 11.5px; background: #f8fafc; }
+    .price-table tr.section-row td { background: #eff6ff; color: var(--primary); font-weight: 800; font-size: 12px; padding: 6px 8px; }
+    .price-table td.num { font-weight: 800; color: var(--primary); white-space: nowrap; text-align: left; }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -627,23 +591,14 @@
       padding: 4px 2px;
       position: relative;
     }
-
-    .nav-btn .nav-icon {
-      font-size: 20px;
-      line-height: 1;
-    }
-
-    .nav-btn.active {
-      color: var(--primary);
-      font-weight: 800;
-    }
-
+    .nav-btn .nav-icon { font-size: 20px; line-height: 1; }
+    .nav-btn.active { color: var(--primary); font-weight: 800; }
     .nav-btn.active::before {
       content: '';
       position: absolute;
       top: 0;
-      left: 20%;
-      right: 20%;
+      left: 18%;
+      right: 18%;
       height: 3px;
       background: var(--primary);
       border-radius: 0 0 4px 4px;
@@ -666,7 +621,7 @@
       font-weight: 700;
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -675,12 +630,8 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 0;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
       background: #fff;
@@ -696,43 +647,17 @@
     @media (min-width: 640px) {
       .modal-backdrop { align-items: center; padding: 16px; }
       .modal-sheet { border-radius: 16px; }
-      .presets-grid { grid-template-columns: repeat(3, 1fr); }
+      .presets-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
-    /* Printable Customer Invoice Box */
-    .invoice-paper {
-      border: 2px solid var(--primary);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-      margin-bottom: 14px;
-    }
-
-    .invoice-head {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .invoice-head h2 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .invoice-head p {
-      margin: 2px 0 0;
-      font-size: 11.5px;
-      opacity: 0.9;
-    }
-
-    .invoice-body {
-      padding: 14px;
-    }
-
+    /* Printable Invoice / Receipt */
+    .invoice-paper { border: 2px solid var(--primary); border-radius: 12px; overflow: hidden; background: #fff; margin-bottom: 14px; }
+    .invoice-paper.receipt-paper { border-color: var(--purple); }
+    .invoice-head { background: var(--primary); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .invoice-paper.receipt-paper .invoice-head { background: var(--purple); }
+    .invoice-head h2 { margin: 0; font-size: 20px; font-weight: 800; }
+    .invoice-head p { margin: 2px 0 0; font-size: 11.5px; opacity: 0.9; }
+    .invoice-body { padding: 14px; }
     .inv-meta-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -744,7 +669,6 @@
       margin-bottom: 12px;
       border: 1px solid var(--border);
     }
-
     .inv-tds-bar {
       display: flex;
       justify-content: space-around;
@@ -756,27 +680,9 @@
       font-size: 12.5px;
       font-weight: 700;
     }
-
-    .inv-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      margin-bottom: 12px;
-    }
-
-    .inv-table th {
-      background: #eff6ff;
-      color: var(--primary);
-      padding: 7px 6px;
-      border-bottom: 1.5px solid #bfdbfe;
-      text-align: right;
-    }
-
-    .inv-table td {
-      padding: 7px 6px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
+    .inv-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; }
+    .inv-table th { background: #eff6ff; color: var(--primary); padding: 7px 6px; border-bottom: 1.5px solid #bfdbfe; text-align: right; }
+    .inv-table td { padding: 7px 6px; border-bottom: 1px solid #e2e8f0; }
     .inv-total-box {
       background: #f0fdf4;
       border: 1.5px solid #86efac;
@@ -789,15 +695,8 @@
       font-size: 15px;
       color: #166534;
     }
-
-    .inv-footer {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
+    .receipt-box { background: #faf5ff; border: 1.5px solid #c4b5fd; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 13px; color: #3b0764; }
+    .inv-footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
 
     /* Toast */
     .toast {
@@ -818,32 +717,11 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
       white-space: nowrap;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .neighborhood-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 4px;
-    }
-
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; }
+    .action-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .neighborhood-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
     .n-chip {
       font-size: 11.5px;
       padding: 4px 9px;
@@ -853,25 +731,12 @@
       color: #334155;
       cursor: pointer;
     }
+    .n-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .n-chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    /* Print Mode */
     @media print {
       body * { visibility: hidden; }
       #invoicePrintArea, #invoicePrintArea * { visibility: visible; }
-      #invoicePrintArea {
-        position: fixed;
-        inset: 0;
-        margin: 0;
-        border: 1.5px solid #0f3c75;
-        border-radius: 0;
-        width: 100%;
-      }
+      #invoicePrintArea { position: fixed; inset: 0; margin: 0; border: 1.5px solid #0f3c75; border-radius: 0; width: 100%; }
       .no-print { display: none !important; }
     }
   </style>
@@ -884,82 +749,65 @@
       <div class="brand-icon">💧</div>
       <div>
         <h1 class="brand-title" id="headerBrandName">سرویس‌یار</h1>
-        <p class="brand-sub" id="headerBrandSub">مدیریت سرویس، انبار و فاکتور — غرب مشهد</p>
+        <p class="brand-sub" id="headerBrandSub">سرویس فیلتر • تعمیرات تخصصی • انبار</p>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="header-chip" onclick="openQuickPriceModal()">📞 نرخ سریع</button>
-    </div>
+    <button class="header-chip" onclick="openQuickPriceModal()">📞 نرخ سریع</button>
   </header>
 
   <main class="container no-print">
 
-    <!-- ==================== TAB 1: NEW SERVICE & INVOICE ==================== -->
-    <section id="tab-invoice" class="tab-section active">
+    <!-- ==================== TAB 1: FAST FILTER SERVICE (CLEAN & QUICK) ==================== -->
+    <section id="tab-filter" class="tab-section active">
 
-      <!-- Quick Presets -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">⚡ انتخاب سریع سرویس (پکیج‌های آماده)</h2>
-          <button class="btn btn-soft btn-sm" onclick="resetInvoiceForm()">پاک‌کردن</button>
-        </div>
-        <div class="presets-grid" id="presetsGrid"></div>
+      <div class="editing-banner filter-edit" id="filterEditBanner">
+        <span id="filterEditBannerText">ویرایش فاکتور سرویس فیلتر</span>
+        <button class="btn btn-soft btn-sm" onclick="resetFilterForm()">لغو</button>
       </div>
 
-      <!-- Customer Details -->
+      <!-- 1-Tap Filter Packages -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">👤 مشخصات مشتری و دستگاه</h2>
-          <span class="badge badge-info" id="invoiceTodayBadge"></span>
+          <h2 class="card-title">💧 انتخاب سریع پکیج فیلتر</h2>
+          <button class="btn btn-soft btn-sm" onclick="resetFilterForm()">پاک‌کردن</button>
+        </div>
+        <div class="presets-grid" id="filterPresetsGrid"></div>
+      </div>
+
+      <!-- Customer & TDS (Essential fields only) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">👤 مشخصات مشتری و تست TDS</h2>
+          <span class="badge badge-info" id="filterTodayBadge"></span>
         </div>
         <div class="form-grid">
           <div class="form-group">
-            <label for="custName">نام مشتری *</label>
-            <input type="text" id="custName" placeholder="مثلاً: آقای رضایی" />
+            <label for="fCustName">نام مشتری *</label>
+            <input type="text" id="fCustName" placeholder="مثلاً: آقای رضایی" />
           </div>
           <div class="form-group">
-            <label for="custPhone">شماره تماس</label>
-            <input type="tel" id="custPhone" placeholder="09xxxxxxxxx" dir="ltr" style="text-align:right;" />
+            <label for="fCustPhone">شماره تماس</label>
+            <input type="tel" id="fCustPhone" placeholder="09xxxxxxxxx" dir="ltr" style="text-align:right;" />
           </div>
           <div class="form-group full">
             <label>محدوده (غرب مشهد)</label>
-            <div class="neighborhood-chips" id="neighborhoodChips"></div>
+            <div class="neighborhood-chips" id="fNeighborhoodChips"></div>
           </div>
           <div class="form-group full">
-            <label for="custAddress">آدرس دقیق (خیابان، پلاک، واحد)</label>
-            <input type="text" id="custAddress" placeholder="مثلاً: الهیه، رحمانیه ۱۲، پلاک ۴، واحد ۳" />
+            <label for="fCustAddress">آدرس (اختیاری)</label>
+            <input type="text" id="fCustAddress" placeholder="مثلاً: الهیه، رحمانیه ۱۲، واحد ۳" />
           </div>
           <div class="form-group">
-            <label for="deviceModel">مدل دستگاه</label>
-            <select id="deviceModel">
-              <option value="۶ مرحله‌ای اسمز معکوس (RO)">۶ مرحله‌ای اسمز معکوس (RO)</option>
-              <option value="۷ مرحله‌ای قلیایی (RO)">۷ مرحله‌ای قلیایی (RO)</option>
-              <option value="۵ مرحله‌ای اسمز معکوس (RO)">۵ مرحله‌ای اسمز معکوس (RO)</option>
-              <option value="۸ مرحله‌ای اسمز معکوس (RO)">۸ مرحله‌ای اسمز معکوس (RO)</option>
-              <option value="کیسی / زیرسینکی خانگی">کیسی / زیرسینکی خانگی</option>
-              <option value="نیمه‌صنعتی / کافه‌ای">نیمه‌صنعتی / کافه‌ای</option>
-            </select>
+            <label for="fTdsIn">TDS قبل (ppm)</label>
+            <input type="number" id="fTdsIn" placeholder="مثلاً: 450" inputmode="numeric" />
           </div>
           <div class="form-group">
-            <label for="pumpTankStatus">وضعیت پمپ و مخزن</label>
-            <select id="pumpTankStatus">
-              <option value="سالم و تست‌شده">سالم و تست‌شده</option>
-              <option value="باد مخزن تنظیم شد">باد مخزن تنظیم شد</option>
-              <option value="نیاز به پیگیری در سرویس بعد">نیاز به پیگیری در سرویس بعد</option>
-              <option value="تعمیر / تعویض قطعه انجام شد">تعمیر / تعویض قطعه انجام شد</option>
-            </select>
+            <label for="fTdsOut">TDS بعد (ppm)</label>
+            <input type="number" id="fTdsOut" placeholder="مثلاً: 45" inputmode="numeric" />
           </div>
           <div class="form-group">
-            <label for="tdsIn">TDS قبل از سرویس (ppm)</label>
-            <input type="number" id="tdsIn" placeholder="مثلاً: 450" inputmode="numeric" />
-          </div>
-          <div class="form-group">
-            <label for="tdsOut">TDS بعد از سرویس (ppm)</label>
-            <input type="number" id="tdsOut" placeholder="مثلاً: 45" inputmode="numeric" />
-          </div>
-          <div class="form-group">
-            <label for="nextServiceMonths">یادآوری سرویس بعدی</label>
-            <select id="nextServiceMonths">
+            <label for="fNextMonths">یادآوری سرویس بعدی</label>
+            <select id="fNextMonths">
               <option value="6" selected>۶ ماه دیگر (استاندارد)</option>
               <option value="3">۳ ماه دیگر</option>
               <option value="4">۴ ماه دیگر</option>
@@ -968,164 +816,439 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="serviceDate">تاریخ سرویس (شمسی)</label>
-            <input type="text" id="serviceDate" dir="ltr" style="text-align:center;" />
+            <label for="fPayStatus">وضعیت پرداخت</label>
+            <select id="fPayStatus">
+              <option value="پرداخت شده">پرداخت شده</option>
+              <option value="در انتظار پرداخت">در انتظار پرداخت</option>
+            </select>
           </div>
         </div>
       </div>
 
-      <!-- Parts Used -->
-      <div class="card">
+      <!-- Selected Filter Items (Compact & Editable) -->
+      <div class="card" id="fSelectedItemsCard" style="display:none;">
         <div class="card-header">
-          <h2 class="card-title">📦 فیلترها و قطعات مصرفی</h2>
-          <span class="badge badge-info" id="partsTotalBadge">۰ تومان</span>
+          <h2 class="card-title">📋 اقلام انتخاب‌شده در این فاکتور</h2>
+          <span class="badge badge-info" id="fItemsCountBadge">۰ مورد</span>
         </div>
-        <div class="line-list" id="selectedPartsList"></div>
-        <div class="picker-row">
-          <select id="partPicker"></select>
-          <button class="btn btn-accent btn-sm" onclick="addSelectedPart()">+ افزودن</button>
-        </div>
+        <div class="line-list" id="fSelectedLines"></div>
       </div>
 
-      <!-- Service Fees (Labor) -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🔧 اجرت و خدمات انجام‌شده</h2>
-          <span class="badge badge-info" id="servicesTotalBadge">۰ تومان</span>
+      <!-- Optional Collapsible Drawer for Extra Parts / Side Repairs / Discount / Notes -->
+      <button type="button" class="drawer-toggle" id="fExtraDrawerBtn" onclick="toggleFilterExtraDrawer()">
+        <span>➕ افزودن قطعه یا تعمیر جانبی، تخفیف و توضیحات</span>
+        <span id="fExtraDrawerArrow">▼</span>
+      </button>
+      <div class="drawer-body" id="fExtraDrawerBody">
+        <div class="form-group">
+          <label>افزودن فیلتر یا قطعه جانبی از انبار</label>
+          <div class="picker-row">
+            <select id="fPartPicker"></select>
+            <button type="button" class="btn btn-accent btn-sm" onclick="addFilterPart()">+ افزودن</button>
+          </div>
         </div>
-        <div class="line-list" id="selectedServicesList"></div>
-        <div class="picker-row">
-          <select id="servicePicker"></select>
-          <button class="btn btn-primary btn-sm" onclick="addSelectedService()">+ افزودن</button>
+        <div class="form-group">
+          <label>افزودن اجرت یا تعمیر جانبی</label>
+          <div class="picker-row">
+            <select id="fServicePicker"></select>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addFilterService()">+ افزودن</button>
+          </div>
         </div>
-        <div style="margin-top:8px; display:flex; gap:8px; align-items:center;">
-          <button class="btn btn-soft btn-sm" onclick="addCustomServiceLine()" style="flex:1;">+ افزودن اجرت دلخواه / دستی</button>
-        </div>
-      </div>
-
-      <!-- Adjustments & Payment -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">💳 تسویه، تخفیف و یادداشت</h2>
-        </div>
-        <div class="form-grid">
+        <div class="form-grid" style="margin-top:8px;">
           <div class="form-group">
-            <label for="discountInput">تخفیف (تومان)</label>
-            <input type="number" id="discountInput" value="0" min="0" step="10000" inputmode="numeric" oninput="recalcInvoiceTotals()" />
+            <label for="fDiscount">تخفیف (تومان)</label>
+            <input type="number" id="fDiscount" value="0" min="0" step="10000" inputmode="numeric" oninput="recalcFilterTotals()" />
           </div>
           <div class="form-group">
-            <label for="extraFeeInput">هزینه مسیر / اضافی (تومان)</label>
-            <input type="number" id="extraFeeInput" value="0" min="0" step="10000" inputmode="numeric" oninput="recalcInvoiceTotals()" />
+            <label for="fExtraFee">ایاب‌وذهاب / اضافی (تومان)</label>
+            <input type="number" id="fExtraFee" value="0" min="0" step="10000" inputmode="numeric" oninput="recalcFilterTotals()" />
           </div>
           <div class="form-group">
-            <label for="payMethod">نحوه پرداخت</label>
-            <select id="payMethod">
+            <label for="fPayMethod">نحوه پرداخت</label>
+            <select id="fPayMethod">
               <option value="کارت به کارت">کارت به کارت</option>
               <option value="نقدی">نقدی</option>
               <option value="ترکیبی">ترکیبی</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="payStatus">وضعیت پرداخت</label>
-            <select id="payStatus">
+            <label for="fDeviceModel">مدل دستگاه</label>
+            <select id="fDeviceModel">
+              <option value="۶ مرحله‌ای اسمز معکوس (RO)">۶ مرحله‌ای اسمز معکوس (RO)</option>
+              <option value="۷ مرحله‌ای قلیایی (RO)">۷ مرحله‌ای قلیایی (RO)</option>
+              <option value="۸ مرحله‌ای قلیایی/اینفرارد (RO)">۸ مرحله‌ای قلیایی/اینفرارد (RO)</option>
+              <option value="۵ مرحله‌ای اسمز معکوس (RO)">۵ مرحله‌ای اسمز معکوس (RO)</option>
+              <option value="یخچال ساید بای ساید">یخچال ساید بای ساید</option>
+              <option value="کیسی / زیرسینکی خانگی">کیسی / زیرسینکی خانگی</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fPumpStatus">وضعیت پمپ و مخزن</label>
+            <select id="fPumpStatus">
+              <option value="سالم و تست‌شده">سالم و تست‌شده</option>
+              <option value="باد مخزن تنظیم شد">باد مخزن تنظیم شد</option>
+              <option value="نیاز به پیگیری در سرویس بعد">نیاز به پیگیری در سرویس بعد</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fServiceDate">تاریخ (شمسی)</label>
+            <input type="text" id="fServiceDate" dir="ltr" style="text-align:center;" />
+          </div>
+          <div class="form-group full">
+            <label for="fTechNote">توضیحات فنی روی فاکتور</label>
+            <textarea id="fTechNote" placeholder="مثلاً: شست‌وشوی کامل هوزینگ‌ها انجام شد و باد مخزن تنظیم گردید."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary & Issue Button -->
+      <div class="summary-card">
+        <div class="summary-row">
+          <span>جمع فیلتر و قطعات:</span>
+          <strong id="fSumParts">۰ تومان</strong>
+        </div>
+        <div class="summary-row">
+          <span>جمع اجرت سرویس:</span>
+          <strong id="fSumServices">۰ تومان</strong>
+        </div>
+        <div class="summary-row" id="fSumAdjRow" style="display:none;">
+          <span>تخفیف / هزینه اضافی:</span>
+          <strong id="fSumAdj">۰ تومان</strong>
+        </div>
+        <div class="summary-total">
+          <span>مبلغ قابل پرداخت:</span>
+          <span id="fSumGrand">۰ تومان</span>
+        </div>
+        <div class="profit-pill" onclick="toggleProfitVisibility()">
+          <span>🔒 سود خالص شما (مخفی از مشتری):</span>
+          <strong id="fSumProfit">برای مشاهده لمس کنید</strong>
+        </div>
+      </div>
+
+      <button class="btn btn-success btn-block" id="fSubmitBtn" style="padding:14px; font-size:15px;" onclick="submitFilterInvoice()">
+        ✅ ثبت سرویس فیلتر و صدور فاکتور
+      </button>
+    </section>
+
+    <!-- ==================== TAB 2: DEDICATED REPAIRS & WORKSHOP DESK ==================== -->
+    <section id="tab-repair" class="tab-section">
+
+      <div class="editing-banner" id="repairEditBanner">
+        <span id="repairEditBannerText">در حال تکمیل پرونده تعمیر</span>
+        <button class="btn btn-soft btn-sm" onclick="resetRepairForm()">لغو</button>
+      </div>
+
+      <!-- Final Repair Invoice vs Workshop Custody Receipt -->
+      <div class="seg-switch">
+        <button type="button" id="rModeFinalBtn" class="seg-btn active" onclick="setRepairMode('completed')">
+          🧾 فاکتور تعمیر در محل / نهایی
+        </button>
+        <button type="button" id="rModeCustodyBtn" class="seg-btn" onclick="setRepairMode('repair')">
+          🏷️ تحویل قطعه (رسید امانت)
+        </button>
+      </div>
+
+      <!-- Workshop Custody Box -->
+      <div class="card workshop-card" id="rCustodyBox" style="display:none;">
+        <div class="card-header">
+          <h2 class="card-title" style="color:var(--purple);">🏷️ مشخصات قطعه تحویلی از مشتری</h2>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="rCustodyItem">قطعه تحویل‌گرفته‌شده *</label>
+            <input type="text" id="rCustodyItem" placeholder="مثلاً: یک عدد پمپ ۲۴ ولت آب‌خورده به همراه ترانس" />
+          </div>
+          <div class="form-group full">
+            <label for="rCustodyFault">شرح ایراد اولیه</label>
+            <input type="text" id="rCustodyFault" placeholder="مثلاً: نشتی از کلگی و نفوذ آب به موتور پمپ" />
+          </div>
+          <div class="form-group">
+            <label for="rCustodyEstimate">برآورد تقریبی (اختیاری)</label>
+            <input type="text" id="rCustodyEstimate" placeholder="مثلاً: ۱.۴ تا ۲ میلیون" />
+          </div>
+          <div class="form-group">
+            <label for="rCustodyEta">زمان تحویل تقریبی</label>
+            <input type="text" id="rCustodyEta" value="۲۴ تا ۴۸ ساعت کاری" />
+          </div>
+        </div>
+        <p style="margin:8px 0 0; font-size:11.5px; color:#5b21b6;">
+          با ثبت در این حالت، <strong>رسید امانت</strong> صادر می‌شود و از انبار چیزی کم نمی‌شود. بعد از اتمام تعمیر از تب «سوابق» با یک دکمه همین پرونده را به فاکتور نهایی تبدیل کنید.
+        </p>
+      </div>
+
+      <!-- Repair & Installation Quick Presets -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🛠️ انتخاب سریع تعمیرات رایج و نصب</h2>
+          <button class="btn btn-soft btn-sm" onclick="resetRepairForm()">پاک‌کردن</button>
+        </div>
+        <div class="seg-switch" style="margin-bottom:10px;">
+          <button type="button" class="seg-btn active-purple" id="rPresetTabRepair" onclick="setRepairPresetGroup('repair')">🛠️ تعمیرات رایج</button>
+          <button type="button" class="seg-btn" id="rPresetTabInstall" onclick="setRepairPresetGroup('install')">⚙️ نصب، ساید و بازسازی</button>
+        </div>
+        <div class="presets-grid cols-3" id="repairPresetsGrid"></div>
+      </div>
+
+      <!-- Customer Details (Repair Tab) -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">👤 مشخصات مشتری و دستگاه</h2>
+          <span class="badge badge-purple" id="repairTodayBadge"></span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="rCustName">نام مشتری *</label>
+            <input type="text" id="rCustName" placeholder="مثلاً: خانم کریمی" />
+          </div>
+          <div class="form-group">
+            <label for="rCustPhone">شماره تماس</label>
+            <input type="tel" id="rCustPhone" placeholder="09xxxxxxxxx" dir="ltr" style="text-align:right;" />
+          </div>
+          <div class="form-group full">
+            <label>محدوده (غرب مشهد)</label>
+            <div class="neighborhood-chips" id="rNeighborhoodChips"></div>
+          </div>
+          <div class="form-group full">
+            <label for="rCustAddress">آدرس دقیق</label>
+            <input type="text" id="rCustAddress" placeholder="مثلاً: معلم ۱۸، پلاک ۷، واحد ۲" />
+          </div>
+          <div class="form-group">
+            <label for="rDeviceModel">مدل دستگاه</label>
+            <select id="rDeviceModel">
+              <option value="۶ مرحله‌ای اسمز معکوس (RO)">۶ مرحله‌ای اسمز معکوس (RO)</option>
+              <option value="۷ مرحله‌ای قلیایی (RO)">۷ مرحله‌ای قلیایی (RO)</option>
+              <option value="۸ مرحله‌ای قلیایی/اینفرارد (RO)">۸ مرحله‌ای قلیایی/اینفرارد (RO)</option>
+              <option value="۵ مرحله‌ای اسمز معکوس (RO)">۵ مرحله‌ای اسمز معکوس (RO)</option>
+              <option value="یخچال ساید بای ساید">یخچال ساید بای ساید</option>
+              <option value="کیسی / زیرسینکی خانگی">کیسی / زیرسینکی خانگی</option>
+              <option value="نیمه‌صنعتی / کافه‌ای">نیمه‌صنعتی / کافه‌ای</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rPumpStatus">نتیجه تست فنی</label>
+            <select id="rPumpStatus">
+              <option value="تعمیر و تست فشار انجام شد">تعمیر و تست فشار انجام شد</option>
+              <option value="پساب و اتوماتیک قطع تست شد">پساب و اتوماتیک قطع تست شد</option>
+              <option value="قطعه جهت تعمیر کارگاهی تحویل گرفته شد">قطعه جهت تعمیر کارگاهی تحویل گرفته شد</option>
+              <option value="سالم و بدون نشتی تحویل شد">سالم و بدون نشتی تحویل شد</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rTdsIn">TDS قبل (اختیاری)</label>
+            <input type="number" id="rTdsIn" placeholder="ppm" inputmode="numeric" />
+          </div>
+          <div class="form-group">
+            <label for="rTdsOut">TDS بعد (اختیاری)</label>
+            <input type="number" id="rTdsOut" placeholder="ppm" inputmode="numeric" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Parts & Filters Used in Repair -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📦 قطعات (و فیلترهای) مصرفی</h2>
+          <span class="badge badge-info" id="rPartsBadge">۰ تومان</span>
+        </div>
+        <div class="line-list" id="rPartsList"></div>
+        <div class="picker-row">
+          <select id="rPartPicker"></select>
+          <button type="button" class="btn btn-accent btn-sm" onclick="addRepairPart()">+ افزودن</button>
+        </div>
+      </div>
+
+      <!-- Repair Labor -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔧 اجرت تعمیرات و عیب‌یابی</h2>
+          <span class="badge badge-info" id="rServicesBadge">۰ تومان</span>
+        </div>
+        <div class="line-list" id="rServicesList"></div>
+        <div class="picker-row">
+          <select id="rServicePicker"></select>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addRepairService()">+ افزودن</button>
+        </div>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-soft btn-sm btn-block" onclick="addRepairCustomService()">+ افزودن اجرت دلخواه / دستی</button>
+        </div>
+      </div>
+
+      <!-- Workshop / External Hidden Cost Lines -->
+      <div class="card workshop-card">
+        <div class="card-header">
+          <h2 class="card-title" style="color:var(--purple);">🏭 هزینه کارگاهی / برون‌سپاری (سیم‌پیچی و...)</h2>
+          <span class="badge badge-purple" id="rWorkshopBadge">۰ تومان</span>
+        </div>
+        <p style="margin:0 0 9px; font-size:11.5px; color:var(--muted);">
+          «هزینه شما» از سود خالص کسر می‌شود و <strong>اصلاً در فاکتور مشتری دیده نمی‌شود</strong>.
+        </p>
+        <div class="line-list" id="rWorkshopList"></div>
+        <div class="action-row">
+          <button type="button" class="btn btn-outline-purple btn-sm" onclick="addWorkshopExpense('تعمیر و سرویس تخصصی پمپ (سیم‌پیچی / بلبرینگ)', 500000, 750000)">+ تعمیر پمپ کارگاهی</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="addWorkshopExpense('قطعه / تعمیر خارج از انبار', 0, 0)">+ ردیف تعمیر دلخواه</button>
+        </div>
+      </div>
+
+      <!-- Payment & Notes -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">💳 تسویه، تخفیف و توضیحات فنی</h2>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="rDiscount">تخفیف (تومان)</label>
+            <input type="number" id="rDiscount" value="0" min="0" step="10000" inputmode="numeric" oninput="recalcRepairTotals()" />
+          </div>
+          <div class="form-group">
+            <label for="rExtraFee">ایاب‌وذهاب / اضافی (تومان)</label>
+            <input type="number" id="rExtraFee" value="0" min="0" step="10000" inputmode="numeric" oninput="recalcRepairTotals()" />
+          </div>
+          <div class="form-group">
+            <label for="rPayMethod">نحوه پرداخت</label>
+            <select id="rPayMethod">
+              <option value="کارت به کارت">کارت به کارت</option>
+              <option value="نقدی">نقدی</option>
+              <option value="ترکیبی">ترکیبی</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rPayStatus">وضعیت پرداخت</label>
+            <select id="rPayStatus">
               <option value="پرداخت شده">پرداخت شده</option>
               <option value="در انتظار پرداخت">در انتظار پرداخت</option>
             </select>
           </div>
+          <div class="form-group">
+            <label for="rNextMonths">یادآوری دوره‌ای</label>
+            <select id="rNextMonths">
+              <option value="0" selected>بدون یادآوری (فقط تعمیر)</option>
+              <option value="6">۶ ماه دیگر</option>
+              <option value="3">۳ ماه دیگر</option>
+              <option value="12">۱۲ ماه دیگر</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rServiceDate">تاریخ (شمسی)</label>
+            <input type="text" id="rServiceDate" dir="ltr" style="text-align:center;" />
+          </div>
           <div class="form-group full">
-            <label for="techNote">توضیحات فنی (نمایش در فاکتور)</label>
-            <textarea id="techNote" placeholder="مثلاً: شست‌وشوی کامل هوزینگ‌ها انجام شد، باد مخزن روی ۷ PSI تنظیم گردید."></textarea>
+            <label for="rTechNote">توضیحات فنی (نمایش در فاکتور)</label>
+            <textarea id="rTechNote" placeholder="مثلاً: عیب‌یابی تخصصی سیستم برقی، تعمیر پمپ و تست فشار کامل انجام شد."></textarea>
           </div>
         </div>
       </div>
 
       <!-- Summary & Submit -->
-      <div class="summary-card">
+      <div class="summary-card" id="rSummaryCard">
         <div class="summary-row">
-          <span>جمع فیلتر و قطعات:</span>
-          <strong id="sumPartsText">۰ تومان</strong>
+          <span>جمع قطعات و فیلتر:</span>
+          <strong id="rSumParts">۰ تومان</strong>
         </div>
         <div class="summary-row">
-          <span>جمع اجرت و خدمات:</span>
-          <strong id="sumServicesText">۰ تومان</strong>
+          <span>جمع اجرت تعمیرات:</span>
+          <strong id="rSumServices">۰ تومان</strong>
         </div>
-        <div class="summary-row" id="sumAdjRow" style="display:none;">
+        <div class="summary-row" id="rSumWorkshopRow" style="display:none;">
+          <span>جمع تعمیرات کارگاهی / بیرونی:</span>
+          <strong id="rSumWorkshop">۰ تومان</strong>
+        </div>
+        <div class="summary-row" id="rSumAdjRow" style="display:none;">
           <span>تخفیف / هزینه اضافی:</span>
-          <strong id="sumAdjText">۰ تومان</strong>
+          <strong id="rSumAdj">۰ تومان</strong>
         </div>
         <div class="summary-total">
-          <span>مبلغ قابل پرداخت:</span>
-          <span id="sumGrandTotalText">۰ تومان</span>
+          <span id="rSumGrandLabel">مبلغ قابل پرداخت:</span>
+          <span id="rSumGrand">۰ تومان</span>
         </div>
         <div class="profit-pill" onclick="toggleProfitVisibility()">
-          <span>🔒 سود خالص این سرویس (مخصوص شما):</span>
-          <strong id="sumProfitText">برای مشاهده لمس کنید</strong>
+          <span>🔒 سود خالص واقعی (پس از کسر خرید و هزینه کارگاهی):</span>
+          <strong id="rSumProfit">برای مشاهده لمس کنید</strong>
         </div>
       </div>
 
-      <button class="btn btn-success btn-block" style="padding:14px; font-size:15px;" onclick="saveAndIssueInvoice()">
-        ✅ ثبت سرویس، کسر از انبار و صدور فاکتور
+      <button class="btn btn-success btn-block" id="rSubmitBtn" style="padding:14px; font-size:15px;" onclick="submitRepairInvoice()">
+        ✅ ثبت تعمیر، کسر از انبار و صدور فاکتور
       </button>
     </section>
 
-    <!-- ==================== TAB 2: HISTORY & REMINDERS ==================== -->
+    <!-- ==================== TAB 3: HISTORY, ACTIVE REPAIRS & REMINDERS ==================== -->
     <section id="tab-history" class="tab-section">
       <div class="card">
         <div class="form-group" style="margin-bottom:8px;">
-          <input type="text" id="historySearch" placeholder="🔍 جست‌وجوی نام مشتری، شماره تماس یا محله..." oninput="renderHistory()" />
+          <input type="text" id="historySearch" placeholder="🔍 جست‌وجوی نام مشتری، شماره تماس، قطعه یا محله..." oninput="renderHistory()" />
         </div>
         <div class="pills" id="historyFilters">
-          <button class="pill active" onclick="setHistoryFilter('all', this)">همه سوابق</button>
+          <button class="pill active" onclick="setHistoryFilter('all', this)">همه</button>
+          <button class="pill" onclick="setHistoryFilter('repair', this)">🛠️ در حال تعمیر (<span id="repairCountPill">۰</span>)</button>
           <button class="pill" onclick="setHistoryFilter('due', this)">⏰ سررسید یادآوری</button>
           <button class="pill" onclick="setHistoryFilter('unpaid', this)">💳 در انتظار پرداخت</button>
+          <button class="pill" onclick="setHistoryFilter('filter_only', this)">💧 فقط فیلترها</button>
         </div>
       </div>
       <div id="historyList"></div>
     </section>
 
-    <!-- ==================== TAB 3: INVENTORY ==================== -->
-    <section id="tab-inventory" class="tab-section">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">📦 موجودی انبار قطعات و فیلترها</h2>
-          <button class="btn btn-primary btn-sm" onclick="openInventoryModal()">+ قطعه جدید</button>
-        </div>
-        <div class="kpi-grid" style="margin-bottom:10px;">
-          <div class="kpi-card" style="padding:9px 11px;">
-            <div class="kpi-label">ارزش کل موجودی (خرید)</div>
-            <div class="kpi-value" id="invTotalValue" style="font-size:14px;">۰ تومان</div>
-          </div>
-          <div class="kpi-card" style="padding:9px 11px;">
-            <div class="kpi-label">اقلام نیازمند سفارش</div>
-            <div class="kpi-value amber" id="invLowCount" style="font-size:14px;">۰ قلم</div>
-          </div>
-        </div>
-        <div class="pills" id="invFilters">
-          <button class="pill active" onclick="setInvFilter('all', this)">همه</button>
-          <button class="pill" onclick="setInvFilter('filter', this)">فیلترها (F)</button>
-          <button class="pill" onclick="setInvFilter('part', this)">قطعات برقی (P)</button>
-          <button class="pill" onclick="setInvFilter('acc', this)">اتصالات (A)</button>
-          <button class="pill" onclick="setInvFilter('low', this)">⚠️ کمبود موجودی</button>
-        </div>
+    <!-- ==================== TAB 4: MERGED INVENTORY & RATES ==================== -->
+    <section id="tab-catalog" class="tab-section">
+      <div class="seg-switch">
+        <button type="button" class="seg-btn active" id="catSubInvBtn" onclick="setCatalogSubTab('inventory')">📦 انبار قطعات (<span id="invCountSpan">۴۳</span>)</button>
+        <button type="button" class="seg-btn" id="catSubSrvBtn" onclick="setCatalogSubTab('services')">🔧 تعرفه اجرت‌ها (<span id="srvCountSpan">۲۵</span>)</button>
       </div>
-      <div id="inventoryList"></div>
+
+      <!-- Sub-tab A: Inventory -->
+      <div id="catalog-inventory-pane">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📦 موجودی انبار و لیست قطعات</h2>
+            <button class="btn btn-primary btn-sm" onclick="openInventoryModal()">+ قطعه جدید</button>
+          </div>
+          <div class="kpi-grid" style="margin-bottom:10px;">
+            <div class="kpi-card" style="padding:9px 11px;">
+              <div class="kpi-label">ارزش موجودی (خرید)</div>
+              <div class="kpi-value" id="invTotalValue" style="font-size:14px;">۰ تومان</div>
+            </div>
+            <div class="kpi-card" style="padding:9px 11px;">
+              <div class="kpi-label">اقلام رو به اتمام</div>
+              <div class="kpi-value amber" id="invLowCount" style="font-size:14px;">۰ قلم</div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <input type="text" id="invSearch" placeholder="🔍 جست‌وجوی قطعه (مثلاً: پمپ، چهارراهی، ممبران)..." oninput="renderInventory()" />
+          </div>
+          <div class="pills" id="invFilters">
+            <button class="pill active" onclick="setInvFilter('all', this)">همه</button>
+            <button class="pill" onclick="setInvFilter('instock', this)">✅ فقط موجود</button>
+            <button class="pill" onclick="setInvFilter('filter', this)">فیلترها (F)</button>
+            <button class="pill" onclick="setInvFilter('part', this)">پمپ و برق (P)</button>
+            <button class="pill" onclick="setInvFilter('acc', this)">هوزینگ و اتصالات (A)</button>
+            <button class="pill" onclick="setInvFilter('low', this)">⚠️ کمبود</button>
+          </div>
+        </div>
+        <div id="inventoryList"></div>
+      </div>
+
+      <!-- Sub-tab B: Service & Repair Labor Rates -->
+      <div id="catalog-services-pane" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🔧 لیست و ویرایش اجرت‌ها</h2>
+            <button class="btn btn-primary btn-sm" onclick="openServiceModal()">+ اجرت جدید</button>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <input type="text" id="srvSearch" placeholder="🔍 جست‌وجوی اجرت (مثلاً: پساب، پمپ، یخچال)..." oninput="renderServicesTab()" />
+          </div>
+          <div class="pills" id="srvFilters">
+            <button class="pill active" onclick="setSrvFilter('all', this)">همه</button>
+            <button class="pill" onclick="setSrvFilter('service', this)">💧 سرویس فیلتر</button>
+            <button class="pill" onclick="setSrvFilter('repair', this)">🛠️ تعمیرات رایج</button>
+            <button class="pill" onclick="setSrvFilter('install', this)">⚙️ نصب و بازسازی</button>
+          </div>
+        </div>
+        <div id="servicesList"></div>
+      </div>
     </section>
 
-    <!-- ==================== TAB 4: SERVICE FEES (LABOR) ==================== -->
-    <section id="tab-services" class="tab-section">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🔧 لیست و ویرایش اجرت‌ها (S)</h2>
-          <button class="btn btn-primary btn-sm" onclick="openServiceModal()">+ اجرت جدید</button>
-        </div>
-        <p style="margin:0; font-size:12px; color:var(--muted);">
-          هر تغییری که در اجرت‌های زیر بدهید، بلافاصله در بخش صدور فاکتور، پکیج‌های آماده و کارت نرخ سریع به‌روز می‌شود.
-        </p>
-      </div>
-      <div id="servicesList"></div>
-    </section>
-
-    <!-- ==================== TAB 5: REPORTS, QUICK CARD & BACKUP ==================== -->
+    <!-- ==================== TAB 5: DASHBOARD, QUICK CARD & BACKUP ==================== -->
     <section id="tab-dashboard" class="tab-section">
       <div class="kpi-grid">
         <div class="kpi-card">
@@ -1133,7 +1256,7 @@
           <div class="kpi-value" id="kpiPaidRevenue">۰ تومان</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">کل سود خالص قطعی</div>
+          <div class="kpi-label">کل سود خالص واقعی</div>
           <div class="kpi-value green" id="kpiNetProfit">۰ تومان</div>
         </div>
         <div class="kpi-card">
@@ -1141,15 +1264,15 @@
           <div class="kpi-value amber" id="kpiPendingRevenue">۰ تومان</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">تعداد کل فاکتورها</div>
-          <div class="kpi-value" id="kpiInvoiceCount">۰ فاکتور</div>
+          <div class="kpi-label">پرونده‌های در حال تعمیر</div>
+          <div class="kpi-value purple" id="kpiActiveRepairs">۰ پرونده</div>
         </div>
       </div>
 
       <!-- Quick Call Reference Card -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">📞 کارت نرخ سریع (برای پاسخگویی تلفنی)</h2>
+          <h2 class="card-title">📞 کارت نرخ سریع (سرویس و تعمیرات ۱۴۰۵)</h2>
         </div>
         <table class="price-table" id="dashboardQuickPrices"></table>
       </div>
@@ -1157,7 +1280,7 @@
       <!-- Brand Settings -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">⚙️ تنظیمات سربرگ فاکتور</h2>
+          <h2 class="card-title">⚙️ تنظیمات سربرگ فاکتور و رسید</h2>
         </div>
         <div class="form-grid">
           <div class="form-group">
@@ -1176,66 +1299,61 @@
         <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="saveSettings()">ذخیره تنظیمات سربرگ</button>
       </div>
 
-      <!-- Backup & Sync -->
+      <!-- Backup & Export -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">💾 پشتیبان‌گیری و خروجی</h2>
         </div>
         <div class="action-row" style="margin-bottom:8px;">
-          <button class="btn btn-accent btn-sm" onclick="exportBackupJSON()">⬇️ دانلود فایل پشتیبان (JSON)</button>
-          <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()">⬆️ بازیابی فایل پشتیبان</button>
+          <button class="btn btn-accent btn-sm" onclick="exportBackupJSON()">⬇️ دانلود پشتیبان (JSON)</button>
+          <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()">⬆️ بازیابی پشتیبان</button>
           <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
         </div>
         <div class="action-row">
-          <button class="btn btn-success btn-sm" onclick="exportInvoicesCSV()">📊 خروجی اکسل فاکتورها (CSV)</button>
-          <button class="btn btn-outline btn-sm" onclick="resetPricesOnly()">🔄 بازنشانی نرخ‌ها به تعرفه نهایی</button>
+          <button class="btn btn-success btn-sm" onclick="exportInvoicesCSV()">📊 خروجی اکسل (CSV)</button>
+          <button class="btn btn-outline btn-sm" onclick="resetPricesOnly()">🔄 همگام‌سازی نرخ بازار ۱۴۰۵</button>
         </div>
-        <p style="margin:10px 0 0; font-size:11.5px; color:var(--muted);">
-          نکته: تمام اطلاعات در حافظه مرورگر گوشی ذخیره می‌شود. ماهی یک‌بار دکمه «دانلود فایل پشتیبان» را بزنید تا همیشه یک نسخه امن از لیست مشتریان و انبار داشته باشید.
-        </p>
       </div>
     </section>
 
   </main>
 
-  <!-- Bottom Navigation -->
+  <!-- 5-Tab Clean Bottom Navigation -->
   <nav class="bottom-nav no-print">
-    <button class="nav-btn active" onclick="switchTab('invoice', this)">
-      <span class="nav-icon">🧾</span>
-      <span>فاکتور جدید</span>
+    <button class="nav-btn active" id="nav-filter" onclick="switchTab('filter', this)">
+      <span class="nav-icon">💧</span>
+      <span>سرویس فیلتر</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('history', this)">
+    <button class="nav-btn" id="nav-repair" onclick="switchTab('repair', this)">
+      <span class="nav-icon">🛠️</span>
+      <span>تعمیرات</span>
+    </button>
+    <button class="nav-btn" id="nav-history" onclick="switchTab('history', this)">
       <span class="nav-icon">👥</span>
       <span>سوابق</span>
       <span class="nav-badge" id="dueNavBadge" style="display:none;">0</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('inventory', this)">
+    <button class="nav-btn" id="nav-catalog" onclick="switchTab('catalog', this)">
       <span class="nav-icon">📦</span>
-      <span>انبار</span>
+      <span>انبار و نرخ</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('services', this)">
-      <span class="nav-icon">🔧</span>
-      <span>اجرت‌ها</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('dashboard', this)">
+    <button class="nav-btn" id="nav-dashboard" onclick="switchTab('dashboard', this)">
       <span class="nav-icon">📊</span>
       <span>گزارش</span>
     </button>
   </nav>
 
-  <!-- ==================== MODAL: CUSTOMER INVOICE VIEW ==================== -->
+  <!-- ==================== MODAL: CUSTOMER INVOICE / CUSTODY RECEIPT ==================== -->
   <div class="modal-backdrop" id="invoiceModal">
     <div class="modal-sheet">
       <div class="card-header no-print">
-        <h3 class="card-title">🧾 فاکتور رسمی مشتری</h3>
+        <h3 class="card-title" id="invoiceModalTitle">🧾 فاکتور رسمی مشتری</h3>
         <button class="btn btn-soft btn-sm" onclick="closeModal('invoiceModal')">بستن ✕</button>
       </div>
-
       <div id="invoicePrintArea" class="invoice-paper"></div>
-
       <div class="action-row no-print" style="margin-bottom:8px;">
         <button class="btn btn-success" onclick="shareInvoiceWhatsApp()">💬 ارسال واتساپ</button>
-        <button class="btn btn-accent" onclick="copyInvoiceText()">📋 کپی متن فاکتور</button>
+        <button class="btn btn-accent" onclick="copyInvoiceText()">📋 کپی متن</button>
       </div>
       <div class="action-row no-print">
         <button class="btn btn-primary" onclick="shareInvoiceSMS()">✉️ ارسال پیامک</button>
@@ -1255,14 +1373,14 @@
       <div class="form-grid">
         <div class="form-group">
           <label for="editInvCode">کد کالا</label>
-          <input type="text" id="editInvCode" placeholder="مثلاً: F-04" dir="ltr" />
+          <input type="text" id="editInvCode" placeholder="مثلاً: P-17" dir="ltr" />
         </div>
         <div class="form-group">
           <label for="editInvCat">دسته‌بندی</label>
           <select id="editInvCat">
             <option value="filter">فیلترها (F)</option>
-            <option value="part">قطعات برقی (P)</option>
-            <option value="acc">اتصالات و متفرقه (A)</option>
+            <option value="part">پمپ، مخزن و قطعات برقی (P)</option>
+            <option value="acc">شیر، هوزینگ و اتصالات (A)</option>
           </select>
         </div>
         <div class="form-group full">
@@ -1293,26 +1411,34 @@
   <div class="modal-backdrop" id="serviceModal">
     <div class="modal-sheet">
       <div class="card-header">
-        <h3 class="card-title" id="srvModalTitle">ویرایش اجرت سرویس</h3>
+        <h3 class="card-title" id="srvModalTitle">ویرایش اجرت</h3>
         <button class="btn btn-soft btn-sm" onclick="closeModal('serviceModal')">بستن ✕</button>
       </div>
       <input type="hidden" id="editSrvOrigCode" />
       <div class="form-grid">
         <div class="form-group">
           <label for="editSrvCode">کد خدمت</label>
-          <input type="text" id="editSrvCode" placeholder="مثلاً: S-11" dir="ltr" />
+          <input type="text" id="editSrvCode" placeholder="مثلاً: S-26" dir="ltr" />
         </div>
         <div class="form-group">
+          <label for="editSrvCat">دسته‌بندی</label>
+          <select id="editSrvCat">
+            <option value="service">سرویس فیلتر</option>
+            <option value="repair">تعمیرات رایج</option>
+            <option value="install">نصب و بازسازی</option>
+          </select>
+        </div>
+        <div class="form-group full">
           <label for="editSrvPrice">مبلغ اجرت (تومان)</label>
           <input type="number" id="editSrvPrice" min="0" step="10000" inputmode="numeric" />
         </div>
         <div class="form-group full">
           <label for="editSrvName">عنوان اجرت / خدمت</label>
-          <input type="text" id="editSrvName" placeholder="مثلاً: تعویض فیلترهای ۱ تا ۳" />
+          <input type="text" id="editSrvName" placeholder="مثلاً: رفع ایراد یکسره کار کردن دستگاه" />
         </div>
         <div class="form-group full">
           <label for="editSrvDesc">توضیحات کوتاه (اختیاری)</label>
-          <input type="text" id="editSrvDesc" placeholder="مثلاً: شامل شست‌وشوی هوزینگ و تست TDS" />
+          <input type="text" id="editSrvDesc" placeholder="توضیح مختصر درباره این خدمت" />
         </div>
       </div>
       <div style="display:flex; gap:8px; margin-top:14px;">
@@ -1339,8 +1465,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ==================== DEFAULT FINALIZED DATA (SYNCED WITH GOOGLE SHEET) ====================
+    // ==================== CORE DATA & SCHEMA (NON-DESTRUCTIVE MIGRATION) ====================
     const STORAGE_KEY = 'servisyar_final_app_v2';
+    const SCHEMA_VERSION = 5;
 
     const DEFAULT_SETTINGS = {
       brandName: 'سرویس‌یار',
@@ -1353,14 +1480,34 @@
     ];
 
     const DEFAULT_INVENTORY = [
+      // Filters
       { code: 'F-01', category: 'filter', name: 'پک ۳ عددی فیلتر ۱، ۲ و ۳ سی‌سی‌کا مدل JW-F3', qty: 5, buyPrice: 345577, sellPrice: 520000 },
       { code: 'F-02', category: 'filter', name: 'پک جفتی فیلتر ۵ و ۶ مدل ۱۰', qty: 2, buyPrice: 500013, sellPrice: 700000 },
       { code: 'F-03', category: 'filter', name: 'فیلتر ممبران جوی‌واتر مدل JW-Ro (اصلی)', qty: 2, buyPrice: 2906077, sellPrice: 3400000 },
+      { code: 'F-04', category: 'filter', name: 'فیلتر مرحله ۷ قلیایی (آلکالاین وارداتی)', qty: 0, buyPrice: 800000, sellPrice: 1050000 },
+      { code: 'F-05', category: 'filter', name: 'فیلتر مرحله ۸ اکسیژن‌ساز / اینفرارد', qty: 0, buyPrice: 680000, sellPrice: 900000 },
+      { code: 'F-06', category: 'filter', name: 'فیلتر بیرونی یخچال ساید بای ساید (اینلاین)', qty: 0, buyPrice: 480000, sellPrice: 680000 },
+      { code: 'F-07', category: 'filter', name: 'لامپ اشعه UV تصفیه آب خانگی (استاندارد)', qty: 0, buyPrice: 1450000, sellPrice: 1800000 },
+
+      // Electrical, Pump, Tank & Main Parts
       { code: 'P-01', category: 'part', name: 'ترانس الکترونیکی 24V 1.8A', qty: 1, buyPrice: 1214769, sellPrice: 1450000 },
       { code: 'P-02', category: 'part', name: 'سوئیچ فشار بالا (رزوه‌ای)', qty: 1, buyPrice: 210532, sellPrice: 290000 },
       { code: 'P-03', category: 'part', name: 'سوئیچ فشار پایین (رزوه‌ای)', qty: 1, buyPrice: 210532, sellPrice: 290000 },
       { code: 'P-04', category: 'part', name: 'سیم‌کشی کامل دستگاه', qty: 2, buyPrice: 177900, sellPrice: 250000 },
       { code: 'P-05', category: 'part', name: 'شیر برقی ۲۴ ولت', qty: 1, buyPrice: 566332, sellPrice: 750000 },
+      { code: 'P-06', category: 'part', name: 'کلگی / هد پمپ تصفیه آب (با دیافراگم)', qty: 0, buyPrice: 620000, sellPrice: 850000 },
+      { code: 'P-07', category: 'part', name: 'پمپ تصفیه آب ۲۴ ولت (ایرانی / اقتصادی)', qty: 0, buyPrice: 5500000, sellPrice: 6500000 },
+      { code: 'P-08', category: 'part', name: 'پمپ تصفیه آب ۲۴ ولت تایوانی اصل (تایوان پمپ / هدمکس)', qty: 0, buyPrice: 7600000, sellPrice: 9000000 },
+      { code: 'P-09', category: 'part', name: 'مخزن تصفیه آب ۴ گالن ایرانی (تانک مکس)', qty: 0, buyPrice: 4400000, sellPrice: 5200000 },
+      { code: 'P-10', category: 'part', name: 'مخزن تصفیه آب ۴ گالن وارداتی (تانک لایف)', qty: 0, buyPrice: 6800000, sellPrice: 8000000 },
+      { code: 'P-11', category: 'part', name: 'آداپتور / ترانس سیمی ۲۴ ولت سنگین (سیم‌پیچ مس)', qty: 0, buyPrice: 1350000, sellPrice: 1700000 },
+      { code: 'P-12', category: 'part', name: 'شیر چهارراهی اتوماتیک (مکانیکی قطع پساب)', qty: 0, buyPrice: 300000, sellPrice: 420000 },
+      { code: 'P-13', category: 'part', name: 'گیج فشار روغنی بزرگ (درجه فشارسنج ۱۵۰ PSI)', qty: 0, buyPrice: 620000, sellPrice: 850000 },
+      { code: 'P-14', category: 'part', name: 'فشارشکن اتوماتیک ورودی تصفیه آب', qty: 0, buyPrice: 400000, sellPrice: 550000 },
+      { code: 'P-15', category: 'part', name: 'پایه / شاسی فلزی دستگاه تصفیه آب (ضدزنگ)', qty: 0, buyPrice: 1750000, sellPrice: 2150000 },
+      { code: 'P-16', category: 'part', name: 'پک دیافراگم و بلبرینگ تعمیر کلگی پمپ', qty: 0, buyPrice: 350000, sellPrice: 500000 },
+
+      // Accessories, Housings & Valves
       { code: 'A-01', category: 'acc', name: 'تبدیل اتصال رزوه به فیتینگ 1/4', qty: 5, buyPrice: 14000, sellPrice: 27000 },
       { code: 'A-02', category: 'acc', name: 'خار نگهدارنده اتصالات B-50 (عددی)', qty: 50, buyPrice: 3221, sellPrice: 6500 },
       { code: 'A-03', category: 'acc', name: 'زانو سوپاپ‌دار شیتونگ (Shitong)', qty: 2, buyPrice: 136846, sellPrice: 210000 },
@@ -1370,46 +1517,113 @@
       { code: 'A-07', category: 'acc', name: 'کپسول پساب فاضلاب / درین فلو ORG-300', qty: 1, buyPrice: 250533, sellPrice: 370000 },
       { code: 'A-08', category: 'acc', name: 'شیلنگ رابط 1/4 آبی (متری)', qty: 10, buyPrice: 9474, sellPrice: 24000 },
       { code: 'A-09', category: 'acc', name: 'شیر بین‌راهی شیتونگ (عددی)', qty: 5, buyPrice: 80844, sellPrice: 130000 },
-      { code: 'A-10', category: 'acc', name: 'شیر میکس', qty: 0, buyPrice: 0, sellPrice: 0 },
-      { code: 'A-11', category: 'acc', name: 'نوار تفلون', qty: 0, buyPrice: 0, sellPrice: 0 },
-      { code: 'A-12', category: 'acc', name: 'سه‌راهی آب ورودی', qty: 0, buyPrice: 0, sellPrice: 0 }
+      { code: 'A-10', category: 'acc', name: 'شیر میکس تصفیه آب', qty: 0, buyPrice: 270000, sellPrice: 350000 },
+      { code: 'A-11', category: 'acc', name: 'نوار تفلون', qty: 0, buyPrice: 15000, sellPrice: 25000 },
+      { code: 'A-12', category: 'acc', name: 'سه‌راهی و شیر ورودی آب (استیل)', qty: 0, buyPrice: 180000, sellPrice: 250000 },
+      { code: 'A-13', category: 'acc', name: 'شیر برداشت اهرمی تصفیه آب (کروم)', qty: 0, buyPrice: 650000, sellPrice: 900000 },
+      { code: 'A-14', category: 'acc', name: 'هوزینگ شفاف ۱۰ اینچ (مرحله اول، دوبل اورینگ)', qty: 0, buyPrice: 800000, sellPrice: 1050000 },
+      { code: 'A-15', category: 'acc', name: 'هوزینگ مات ۱۰ اینچ (مراحل ۲ و ۳، دوبل اورینگ)', qty: 0, buyPrice: 520000, sellPrice: 700000 },
+      { code: 'A-16', category: 'acc', name: 'هوزینگ ممبران (مرحله ۴)', qty: 0, buyPrice: 480000, sellPrice: 650000 },
+      { code: 'A-17', category: 'acc', name: 'اورینگ هوزینگ (عددی)', qty: 0, buyPrice: 15000, sellPrice: 30000 },
+      { code: 'A-18', category: 'acc', name: 'شیر روی مخزن تصفیه آب (شیر منبع)', qty: 0, buyPrice: 100000, sellPrice: 160000 },
+      { code: 'A-19', category: 'acc', name: 'بست فاضلاب (کمربند پساب)', qty: 0, buyPrice: 50000, sellPrice: 90000 },
+      { code: 'A-20', category: 'acc', name: 'پک کامل شیلنگ‌کشی و اتصالات نوسازی دستگاه', qty: 0, buyPrice: 250000, sellPrice: 380000 }
     ];
 
     const DEFAULT_SERVICES = [
-      { code: 'S-01', name: 'اجرت تعویض فیلترهای مراحل ۱ تا ۳', price: 550000, desc: 'شامل شست‌وشوی هوزینگ‌ها، تنظیم باد و تست TDS' },
-      { code: 'S-02', name: 'اجرت سرویس کامل فیلترهای ۱ تا ۶', price: 750000, desc: 'تعویض کامل پیش‌تصفیه، پست‌کربن و مینرال در محل' },
-      { code: 'S-03', name: 'اجرت تعویض فیلتر ممبران (مرحله ۴) و تست TDS', price: 500000, desc: 'همراه با بررسی فلو و تست سختی آب' },
-      { code: 'S-04', name: 'هواگیری و تنظیم باد مخزن', price: 400000, desc: 'سرویس در محل' },
-      { code: 'S-05', name: 'اجرت تعویض قطعات اصلی (ترانس، شیر برقی، سوئیچ)', price: 600000, desc: 'عیب‌یابی و نصب قطعه برقی' },
-      { code: 'S-06', name: 'ایاب‌وذهاب و کارشناسی (در صورت انصراف)', price: 300000, desc: 'تعرفه کارشناسی در محل' },
-      { code: 'S-07', name: 'نصب کامل دستگاه جدید', price: 1000000, desc: 'نصب، راه‌اندازی و تست کامل در محل' },
-      { code: 'S-08', name: 'رفع نشتی یا مشکل برقی (اجرت پایه)', price: 550000, desc: 'بدون احتساب قطعات مصرفی' },
-      { code: 'S-09', name: 'جابه‌جایی کامل دستگاه', price: 850000, desc: 'باز کردن و نصب مجدد دستگاه' },
-      { code: 'S-10', name: 'ایاب‌وذهاب و کارشناسی محدوده نزدیک', price: 200000, desc: 'ویژه محدوده الهیه و قاسم‌آباد' }
+      // Filter Service
+      { code: 'S-01', category: 'service', name: 'اجرت تعویض فیلترهای مراحل ۱ تا ۳', price: 550000, desc: 'شامل شست‌وشوی هوزینگ‌ها، تنظیم باد و تست TDS' },
+      { code: 'S-02', category: 'service', name: 'اجرت سرویس کامل فیلترهای ۱ تا ۶', price: 750000, desc: 'تعویض کامل پیش‌تصفیه، پست‌کربن و مینرال در محل' },
+      { code: 'S-03', category: 'service', name: 'اجرت تعویض فیلتر ممبران (مرحله ۴) و تست TDS', price: 500000, desc: 'همراه با بررسی فلو و تست سختی آب' },
+      { code: 'S-04', category: 'service', name: 'هواگیری و تنظیم باد مخزن', price: 400000, desc: 'سرویس در محل' },
+      { code: 'S-21', category: 'service', name: 'تعویض فیلتر بیرونی یخچال ساید و هواگیری', price: 350000, desc: 'تعویض فیلتر پشت ساید، شست‌وشوی کربن و تست آب و یخ‌ساز' },
+
+      // Common Market Repairs
+      { code: 'S-05', category: 'repair', name: 'اجرت تعویض قطعات برقی اصلی (ترانس، شیر برقی، سوئیچ)', price: 600000, desc: 'عیب‌یابی و نصب قطعه برقی در محل' },
+      { code: 'S-08', category: 'repair', name: 'رفع نشتی یا عیب برقی یک‌مرحله‌ای (اجرت پایه)', price: 550000, desc: 'بدون احتساب قطعات مصرفی' },
+      { code: 'S-11', category: 'repair', name: 'عیب‌یابی تخصصی، بازکردن و نصب مجدد پمپ (۲ مراجعه)', price: 800000, desc: 'عیب‌یابی سیستم برقی، رفع آب‌خوردگی، بازکردن، انتقال و نصب مجدد' },
+      { code: 'S-12', category: 'repair', name: 'اجرت سرویس و تعمیر کارگاهی پمپ (خشک‌کردن و تست فشار)', price: 600000, desc: 'دستمزد تعمیر کارگاهی پمپ (جدای از قطعات تعویضی یا سیم‌پیچی)' },
+      { code: 'S-13', category: 'repair', name: 'اجرت تعویض کلگی (هد) پمپ و تست فشار', price: 450000, desc: 'تعویض کلگی، هواگیری و تست آب‌بندی و فشار پمپ' },
+      { code: 'S-14', category: 'repair', name: 'اجرت تعویض پمپ نو و تست کامل سیستم', price: 700000, desc: 'بازکردن پمپ معیوب، نصب پمپ جدید و تست فشار' },
+      { code: 'S-15', category: 'repair', name: 'اجرت تعویض مخزن، هوزینگ یا شیر برداشت', price: 550000, desc: 'بازکردن، آب‌بندی مجدد و تست نشتی در محل' },
+      { code: 'S-16', category: 'repair', name: 'مراجعه دوم جهت نصب و راه‌اندازی قطعه تعمیرشده', price: 300000, desc: 'در صورت محاسبه جداگانه رفت‌وبرگشت دوم' },
+      { code: 'S-17', category: 'repair', name: 'رفع ایراد یکسره کار کردن دستگاه و قطع نشدن پساب', price: 600000, desc: 'عیب‌یابی سوئیچ های‌پرشر، شیر برقی/چهارراهی، زانو سوپاپ‌دار و فلو' },
+      { code: 'S-18', category: 'repair', name: 'رفع صدا و لرزش غیرعادی پمپ و هواگیری سیستم', price: 500000, desc: 'بررسی لرزه‌گیرها، هواگیری مدار، تنظیم پایه و تست فشار' },
+      { code: 'S-24', category: 'repair', name: 'تعویض شیر چهارراهی، فشارشکن، گیج فشار یا شیر مخزن', price: 450000, desc: 'بازکردن قطعه معیوب، آب‌بندی، هواگیری و تست فشار' },
+      { code: 'S-25', category: 'repair', name: 'عیب‌یابی افت فشار یا طعم و بوی نامناسب آب (تست TDS و میکس)', price: 450000, desc: 'تست سختی آب، تنظیم شیر میکس، بررسی باد مخزن و گرفتگی مسیر' },
+
+      // Install, Overhaul & Visit
+      { code: 'S-07', category: 'install', name: 'نصب کامل دستگاه جدید', price: 1000000, desc: 'نصب، راه‌اندازی، شست‌وشوی اولیه و تست کامل در محل' },
+      { code: 'S-09', category: 'install', name: 'جابه‌جایی کامل دستگاه (باز کردن و نصب مجدد)', price: 850000, desc: 'باز کردن اصولی و نصب مجدد در محل جدید' },
+      { code: 'S-19', category: 'install', name: 'شست‌وشو، رسوب‌زدایی و ضدعفونی کامل دستگاه و مخزن', price: 900000, desc: 'سرویس اساسی جهت رفع بو، طعم ماندگی و جلبک پس از خاموشی طولانی' },
+      { code: 'S-20', category: 'install', name: 'انشعاب‌گیری و اتصال تصفیه آب به یخچال ساید', price: 650000, desc: 'نصب سه‌راهی، شیلنگ‌کشی تا پشت یخچال و تست نشتی' },
+      { code: 'S-22', category: 'install', name: 'شیلنگ‌کشی مجدد و نوسازی کامل اتصالات دستگاه', price: 750000, desc: 'تعویض کامل شیلنگ‌های فرسوده و اتصالات جهت رفع نشتی‌ها' },
+      { code: 'S-23', category: 'install', name: 'تعویض پایه (شاسی) زنگ‌زده و بازسازی کامل دستگاه', price: 950000, desc: 'بازکردن کامل قطعات، مونتاژ روی شاسی جدید و تست کامل' },
+      { code: 'S-06', category: 'install', name: 'ایاب‌وذهاب و کارشناسی (در صورت انصراف)', price: 300000, desc: 'تعرفه کارشناسی در محل' },
+      { code: 'S-10', category: 'install', name: 'ایاب‌وذهاب و کارشناسی محدوده نزدیک', price: 200000, desc: 'ویژه محدوده الهیه و قاسم‌آباد' }
     ];
 
-    // Dynamic Presets referencing codes so editing inventory/service prices updates presets automatically
-    const PRESETS = [
-      { id: 'p13', name: 'سرویس ۳ فیلتر (۱ تا ۳)', sub: 'فیلتر ۱-۳ + شست‌وشو + TDS', parts: ['F-01'], services: ['S-01'], highlight: true },
-      { id: 'p16', name: 'سرویس کامل (۱ تا ۶)', sub: 'پیش‌تصفیه + پست‌کربن و مینرال', parts: ['F-01', 'F-02'], services: ['S-02'], highlight: true },
-      { id: 'pmem', name: 'تعویض ممبران تکی', sub: 'ممبران JW-Ro + تست TDS', parts: ['F-03'], services: ['S-03'], highlight: false },
-      { id: 'pfull', name: 'کامل ۱ تا ۶ + ممبران', sub: 'اجرت ۵۰۰ تومنی ممبران رایگان', parts: ['F-01', 'F-02', 'F-03'], services: ['S-02'], highlight: false },
-      { id: 'ptank', name: 'تنظیم باد مخزن', sub: 'هواگیری و تنظیم فشار', parts: [], services: ['S-04'], highlight: false },
-      { id: 'pleak', name: 'رفع نشتی / عیب برقی', sub: 'اجرت پایه تعمیر', parts: [], services: ['S-08'], highlight: false },
-      { id: 'pinst', name: 'نصب دستگاه جدید', sub: 'نصب و راه‌اندازی کامل', parts: [], services: ['S-07'], highlight: false },
-      { id: 'pmove', name: 'جابه‌جایی دستگاه', sub: 'بازکردن و نصب مجدد', parts: [], services: ['S-09'], highlight: false },
-      { id: 'pvisit', name: 'کارشناسی / انصراف', sub: 'ایاب‌وذهاب و بررسی', parts: [], services: ['S-06'], highlight: false }
+    const FILTER_PRESETS = [
+      { id: 'p13', name: 'سرویس ۳ فیلتر (۱ تا ۳)', sub: 'فیلتر ۱-۳ + شست‌وشو + TDS', parts: ['F-01'], services: ['S-01'], style: 'highlight' },
+      { id: 'p16', name: 'سرویس کامل (۱ تا ۶)', sub: 'پیش‌تصفیه + پست‌کربن و مینرال', parts: ['F-01', 'F-02'], services: ['S-02'], style: 'highlight' },
+      { id: 'pmem', name: 'تعویض ممبران تکی', sub: 'ممبران JW-Ro + تست TDS', parts: ['F-03'], services: ['S-03'], style: '' },
+      { id: 'pfull', name: 'کامل ۱ تا ۶ + ممبران', sub: 'اجرت ۵۰۰ تومنی ممبران رایگان', parts: ['F-01', 'F-02', 'F-03'], services: ['S-02'], style: '' },
+      { id: 'pside_flt', name: 'فیلتر یخچال ساید', sub: 'فیلتر بیرونی اینلاین + هواگیری', parts: ['F-06'], services: ['S-21'], style: '' },
+      { id: 'palk', name: 'فیلتر قلیایی (مرحله ۷)', sub: 'فیلتر قلیایی + نصب و شست‌وشو', parts: ['F-04'], services: ['S-21'], style: '' }
     ];
 
-    // ==================== STATE ====================
+    const REPAIR_PRESETS = [
+      // Common Repairs
+      { id: 'pcont', group: 'repair', name: 'یکسره کار کردن / پساب', sub: 'عیب‌یابی اتوماتیک قطع و پساب', parts: [], services: ['S-17'], style: 'repair-preset' },
+      { id: 'ppump_rep', group: 'repair', name: 'تعمیر پمپ آب‌خورده (۲ مراجعه)', sub: 'عیب‌یابی ۲ مرحله + کارگاهی', parts: [], services: ['S-11', 'S-12'], style: 'repair-preset' },
+      { id: 'ppump_head', group: 'repair', name: 'تعویض کلگی (هد) پمپ', sub: 'کلگی با دیافراگم + اجرت', parts: ['P-06'], services: ['S-13'], style: 'repair-preset' },
+      { id: 'pnoise', group: 'repair', name: 'رفع صدا و لرزش پمپ', sub: 'لرزه‌گیر، پایه و هواگیری', parts: [], services: ['S-18'], style: 'repair-preset' },
+      { id: 'p4way', group: 'repair', name: 'تعویض شیر چهارراهی', sub: 'قطعه + اجرت (رفع پساب)', parts: ['P-12'], services: ['S-24'], style: 'repair-preset' },
+      { id: 'psolenoid', group: 'repair', name: 'تعویض شیر برقی ۲۴ ولت', sub: 'شیر برقی + اجرت برق', parts: ['P-05'], services: ['S-05'], style: 'repair-preset' },
+      { id: 'padapt', group: 'repair', name: 'تعویض ترانس (24V)', sub: 'ترانس + اجرت عیب‌یابی', parts: ['P-01'], services: ['S-05'], style: 'repair-preset' },
+      { id: 'pfaucet', group: 'repair', name: 'تعویض شیر برداشت اهرمی', sub: 'شیر کروم + نصب و آب‌بندی', parts: ['A-13'], services: ['S-15'], style: 'repair-preset' },
+      { id: 'phousing', group: 'repair', name: 'تعویض هوزینگ شفاف ۱', sub: 'هوزینگ دوبل اورینگ + نصب', parts: ['A-14'], services: ['S-15'], style: 'repair-preset' },
+      { id: 'ptaste', group: 'repair', name: 'افت فشار / طعم و بو', sub: 'تست TDS، میکس و مخزن', parts: [], services: ['S-25'], style: 'repair-preset' },
+      { id: 'ptank', group: 'repair', name: 'تنظیم باد مخزن', sub: 'هواگیری و تنظیم فشار', parts: [], services: ['S-04'], style: 'repair-preset' },
+      { id: 'pleak', group: 'repair', name: 'رفع نشتی / عیب برقی پایه', sub: 'اجرت پایه یک‌مرحله‌ای', parts: [], services: ['S-08'], style: 'repair-preset' },
+
+      // Install & Overhaul
+      { id: 'pinst', group: 'install', name: 'نصب دستگاه جدید', sub: 'نصب و راه‌اندازی کامل', parts: [], services: ['S-07'], style: 'install-preset' },
+      { id: 'pmove', group: 'install', name: 'جابه‌جایی کامل دستگاه', sub: 'بازکردن و نصب مجدد', parts: [], services: ['S-09'], style: 'install-preset' },
+      { id: 'pside_conn', group: 'install', name: 'اتصال تصفیه به ساید', sub: 'انشعاب‌گیری + سه‌راهی و تست', parts: ['A-06'], services: ['S-20'], style: 'install-preset' },
+      { id: 'pdisinf', group: 'install', name: 'ضدعفونی و رسوب‌زدایی', sub: 'سرویس اساسی دستگاه و مخزن', parts: [], services: ['S-19'], style: 'install-preset' },
+      { id: 'prehose', group: 'install', name: 'نوسازی شیلنگ‌کشی', sub: 'پک شیلنگ/اتصال + اجرت', parts: ['A-20'], services: ['S-22'], style: 'install-preset' },
+      { id: 'pchassis', group: 'install', name: 'تعویض شاسی زنگ‌زده', sub: 'پایه فلزی + بازسازی کامل', parts: ['P-15'], services: ['S-23'], style: 'install-preset' },
+      { id: 'pvisit', group: 'install', name: 'کارشناسی / انصراف', sub: 'ایاب‌وذهاب و بررسی در محل', parts: [], services: ['S-06'], style: '' }
+    ];
+
+    // ==================== INDEPENDENT FORM STATES (CLEAN SEPARATION) ====================
     let appState = loadState();
-    let draftParts = [];     // { code, name, qty, buyPrice, sellPrice }
-    let draftServices = [];  // { code, name, price }
-    let selectedNeighborhood = 'الهیه';
     let showProfit = false;
-    let currentHistoryFilter = 'all';
-    let currentInvFilter = 'all';
     let activeInvoiceId = null;
+
+    // Tab 1: Filter Service State
+    let fEditId = null;
+    let fNeighborhood = 'الهیه';
+    let fParts = [];
+    let fServices = [];
+    let fSelectedPresetId = null;
+
+    // Tab 2: Repair & Workshop State
+    let rEditId = null;
+    let rMode = 'completed'; // 'completed' | 'repair'
+    let rPresetGroup = 'repair';
+    let rNeighborhood = 'الهیه';
+    let rParts = [];
+    let rServices = [];
+    let rWorkshop = [];
+    let rSelectedPresetId = null;
+
+    // Tab 3 & 4 Filters
+    let currentHistoryFilter = 'all';
+    let currentCatalogSubTab = 'inventory';
+    let currentInvFilter = 'all';
+    let currentSrvFilter = 'all';
 
     function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
@@ -1418,43 +1632,59 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return {
+          const state = {
+            schemaVersion: parsed.schemaVersion || 2,
             settings: Object.assign(clone(DEFAULT_SETTINGS), parsed.settings || {}),
             inventory: Array.isArray(parsed.inventory) && parsed.inventory.length ? parsed.inventory : clone(DEFAULT_INVENTORY),
             services: Array.isArray(parsed.services) && parsed.services.length ? parsed.services : clone(DEFAULT_SERVICES),
             invoices: Array.isArray(parsed.invoices) ? parsed.invoices : [],
             nextInvoiceNumber: parsed.nextInvoiceNumber || 1001
           };
+
+          if (state.schemaVersion < SCHEMA_VERSION) {
+            DEFAULT_INVENTORY.forEach(def => {
+              const existing = state.inventory.find(i => i.code === def.code);
+              if (!existing) state.inventory.push(clone(def));
+              else if ((Number(existing.sellPrice) || 0) === 0 && def.sellPrice > 0) {
+                existing.buyPrice = def.buyPrice;
+                existing.sellPrice = def.sellPrice;
+                existing.name = def.name;
+              }
+            });
+            DEFAULT_SERVICES.forEach(def => {
+              const existing = state.services.find(s => s.code === def.code);
+              if (!existing) state.services.push(clone(def));
+              else if (!existing.category) existing.category = def.category;
+            });
+            state.schemaVersion = SCHEMA_VERSION;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          }
+          return state;
         }
       } catch (e) {}
-      return {
+
+      const fresh = {
+        schemaVersion: SCHEMA_VERSION,
         settings: clone(DEFAULT_SETTINGS),
         inventory: clone(DEFAULT_INVENTORY),
         services: clone(DEFAULT_SERVICES),
         invoices: [],
         nextInvoiceNumber: 1001
       };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+      return fresh;
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
 
-    // ==================== PERSIAN & JALALI HELPERS ====================
+    // ==================== HELPERS ====================
     function toFaDigits(str) {
       const fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
       return String(str).replace(/\d/g, d => fa[d]);
     }
-
-    function formatMoney(num) {
-      const n = Math.round(Number(num) || 0);
-      return toFaDigits(n.toLocaleString('en-US')) + ' تومان';
-    }
-
-    function formatNumFa(num) {
-      const n = Math.round(Number(num) || 0);
-      return toFaDigits(n.toLocaleString('en-US'));
-    }
+    function formatMoney(num) { return toFaDigits(Math.round(Number(num) || 0).toLocaleString('en-US')) + ' تومان'; }
+    function formatNumFa(num) { return toFaDigits(Math.round(Number(num) || 0).toLocaleString('en-US')); }
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
     function gregorianToJalali(gy, gm, gd) {
       const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
@@ -1466,22 +1696,12 @@
       days %= 12053;
       jy += 4 * Math.floor(days / 1461);
       days %= 1461;
-      if (days > 365) {
-        jy += Math.floor((days - 1) / 365);
-        days = (days - 1) % 365;
-      }
+      if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
       let jm, jd;
-      if (days < 186) {
-        jm = 1 + Math.floor(days / 31);
-        jd = 1 + (days % 31);
-      } else {
-        jm = 7 + Math.floor((days - 186) / 30);
-        jd = 1 + ((days - 186) % 30);
-      }
+      if (days < 186) { jm = 1 + Math.floor(days / 31); jd = 1 + (days % 31); }
+      else { jm = 7 + Math.floor((days - 186) / 30); jd = 1 + ((days - 186) % 30); }
       return [jy, jm, jd];
     }
-
-    function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
     function dateToJalaliStr(dateObj) {
       const [jy, jm, jd] = gregorianToJalali(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate());
@@ -1503,31 +1723,9 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    // ==================== NAVIGATION ====================
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
-      document.getElementById('tab-' + tabId).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (tabId === 'history') renderHistory();
-      if (tabId === 'inventory') renderInventory();
-      if (tabId === 'services') renderServicesTab();
-      if (tabId === 'dashboard') renderDashboard();
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    // ==================== QUICK PRESETS & PICKERS ====================
     function getInvItem(code) { return appState.inventory.find(i => i.code === code); }
     function getSrvItem(code) { return appState.services.find(s => s.code === code); }
 
@@ -1538,12 +1736,80 @@
       return total;
     }
 
-    function renderPresets() {
-      const grid = document.getElementById('presetsGrid');
-      grid.innerHTML = PRESETS.map(p => {
+    // ==================== NAVIGATION ====================
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const targetBtn = btn || document.getElementById('nav-' + tabId);
+      if (targetBtn) targetBtn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabId === 'history') renderHistory();
+      if (tabId === 'catalog') { renderInventory(); renderServicesTab(); }
+      if (tabId === 'dashboard') renderDashboard();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function toggleProfitVisibility() {
+      showProfit = !showProfit;
+      recalcFilterTotals();
+      recalcRepairTotals();
+    }
+
+    // ==================== SHARED PICKERS ====================
+    function buildPartOptionsHtml() {
+      const partGroups = [
+        { key: 'filter', label: '💧 فیلترها و لامپ UV (F)' },
+        { key: 'part', label: '⚡ پمپ، مخزن، شاسی و برق (P)' },
+        { key: 'acc', label: '🔩 شیرآلات، هوزینگ و اتصالات (A)' }
+      ];
+      return partGroups.map(g => {
+        const items = appState.inventory.filter(i => i.category === g.key);
+        if (!items.length) return '';
+        return `<optgroup label="${g.label}">${items.map(item => {
+          const stockText = item.qty > 0 ? `موجودی: ${toFaDigits(item.qty)}` : 'سفارشی';
+          return `<option value="${escapeHtml(item.code)}">[${item.code}] ${escapeHtml(item.name)} — ${formatMoney(item.sellPrice)} (${stockText})</option>`;
+        }).join('')}</optgroup>`;
+      }).join('');
+    }
+
+    function buildServiceOptionsHtml() {
+      const srvGroups = [
+        { key: 'repair', label: '🛠️ تعمیرات تخصصی و رایج بازار' },
+        { key: 'install', label: '⚙️ نصب، ساید، ضدعفونی و بازسازی' },
+        { key: 'service', label: '💧 سرویس دوره‌ای فیلتر' }
+      ];
+      return srvGroups.map(g => {
+        const items = appState.services.filter(s => (s.category || 'repair') === g.key);
+        if (!items.length) return '';
+        return `<optgroup label="${g.label}">${items.map(s => {
+          return `<option value="${escapeHtml(s.code)}">[${s.code}] ${escapeHtml(s.name)} — ${formatMoney(s.price)}</option>`;
+        }).join('')}</optgroup>`;
+      }).join('');
+    }
+
+    function populateAllPickers() {
+      const pHtml = buildPartOptionsHtml();
+      const sHtml = buildServiceOptionsHtml();
+      document.getElementById('fPartPicker').innerHTML = pHtml;
+      document.getElementById('rPartPicker').innerHTML = pHtml;
+      document.getElementById('fServicePicker').innerHTML = sHtml;
+      document.getElementById('rServicePicker').innerHTML = sHtml;
+      document.getElementById('invCountSpan').textContent = toFaDigits(appState.inventory.length);
+      document.getElementById('srvCountSpan').textContent = toFaDigits(appState.services.length);
+    }
+
+    // ==================== TAB 1: FAST FILTER SERVICE ====================
+    function renderFilterPresets() {
+      const grid = document.getElementById('filterPresetsGrid');
+      grid.innerHTML = FILTER_PRESETS.map(p => {
         const total = calcPresetTotal(p);
+        const sel = fSelectedPresetId === p.id ? 'selected' : '';
         return `
-          <button type="button" class="preset-btn ${p.highlight ? 'highlight' : ''}" onclick="applyPreset('${p.id}', this)">
+          <button type="button" class="preset-btn ${p.style || ''} ${sel}" onclick="applyFilterPreset('${p.id}')">
             <span class="preset-name">${escapeHtml(p.name)}</span>
             <span class="preset-price">${formatMoney(total)}</span>
             <span class="preset-sub">${escapeHtml(p.sub)}</span>
@@ -1552,477 +1818,863 @@
       }).join('');
     }
 
-    function applyPreset(presetId, btn) {
-      const preset = PRESETS.find(p => p.id === presetId);
+    function applyFilterPreset(presetId) {
+      const preset = FILTER_PRESETS.find(p => p.id === presetId);
       if (!preset) return;
-      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('selected'));
-      if (btn) btn.classList.add('selected');
-
-      draftParts = [];
-      preset.parts.forEach(code => {
+      fSelectedPresetId = presetId;
+      fParts = preset.parts.map(code => {
         const item = getInvItem(code);
-        if (item) {
-          draftParts.push({
-            code: item.code,
-            name: item.name,
-            qty: 1,
-            buyPrice: Number(item.buyPrice) || 0,
-            sellPrice: Number(item.sellPrice) || 0
-          });
-        }
-      });
+        return item ? { code: item.code, name: item.name, qty: 1, buyPrice: Number(item.buyPrice) || 0, sellPrice: Number(item.sellPrice) || 0 } : null;
+      }).filter(Boolean);
 
-      draftServices = [];
-      preset.services.forEach(code => {
+      fServices = preset.services.map(code => {
         const srv = getSrvItem(code);
-        if (srv) {
-          draftServices.push({
-            code: srv.code,
-            name: srv.name,
-            price: Number(srv.price) || 0
-          });
-        }
-      });
+        return srv ? { code: srv.code, name: srv.name, price: Number(srv.price) || 0 } : null;
+      }).filter(Boolean);
 
-      if (presetId === 'pfull') {
-        const noteEl = document.getElementById('techNote');
-        if (!noteEl.value.trim()) {
-          noteEl.value = 'سرویس کامل مراحل ۱ تا ۶ به همراه ممبران اصلی انجام شد (اجرت تعویض ممبران رایگان لحاظ گردید).';
-        }
+      if (presetId === 'pfull' && !document.getElementById('fTechNote').value.trim()) {
+        document.getElementById('fTechNote').value = 'سرویس کامل مراحل ۱ تا ۶ به همراه ممبران اصلی انجام شد (اجرت تعویض ممبران رایگان لحاظ گردید).';
+      } else if (presetId === 'pside_flt') {
+        document.getElementById('fDeviceModel').value = 'یخچال ساید بای ساید';
       }
 
-      renderDraftParts();
-      renderDraftServices();
-      recalcInvoiceTotals();
-      showToast(`پکیج «${preset.name}» اعمال شد`);
+      renderFilterPresets();
+      renderFilterLines();
+      recalcFilterTotals();
+      showToast(`پکیج «${preset.name}» انتخاب شد`);
     }
 
-    function renderNeighborhoodChips() {
-      const wrap = document.getElementById('neighborhoodChips');
-      wrap.innerHTML = NEIGHBORHOODS.map(n => `
-        <button type="button" class="n-chip ${selectedNeighborhood === n ? 'active' : ''}" onclick="selectNeighborhood('${n}')">${n}</button>
-      `).join('');
+    function renderFilterNeighborhoods() {
+      document.getElementById('fNeighborhoodChips').innerHTML = NEIGHBORHOODS.map(n =>
+        `<button type="button" class="n-chip ${fNeighborhood === n ? 'active' : ''}" onclick="fNeighborhood='${n}'; renderFilterNeighborhoods();">${n}</button>`
+      ).join('');
     }
 
-    function selectNeighborhood(name) {
-      selectedNeighborhood = name;
-      renderNeighborhoodChips();
+    function toggleFilterExtraDrawer(forceOpen) {
+      const btn = document.getElementById('fExtraDrawerBtn');
+      const body = document.getElementById('fExtraDrawerBody');
+      const arrow = document.getElementById('fExtraDrawerArrow');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !body.classList.contains('open');
+      btn.classList.toggle('open', shouldOpen);
+      body.classList.toggle('open', shouldOpen);
+      arrow.textContent = shouldOpen ? '▲' : '▼';
     }
 
-    function populatePickers() {
-      const partSel = document.getElementById('partPicker');
-      partSel.innerHTML = appState.inventory.map(item => {
-        const stockText = item.qty > 0 ? `موجودی: ${toFaDigits(item.qty)}` : 'ناموجود';
-        return `<option value="${escapeHtml(item.code)}">[${item.code}] ${escapeHtml(item.name)} — ${formatMoney(item.sellPrice)} (${stockText})</option>`;
-      }).join('');
-
-      const srvSel = document.getElementById('servicePicker');
-      srvSel.innerHTML = appState.services.map(s => {
-        return `<option value="${escapeHtml(s.code)}">[${s.code}] ${escapeHtml(s.name)} — ${formatMoney(s.price)}</option>`;
-      }).join('');
-    }
-
-    // ==================== DRAFT PARTS & SERVICES ====================
-    function addSelectedPart() {
-      const code = document.getElementById('partPicker').value;
+    function addFilterPart() {
+      const code = document.getElementById('fPartPicker').value;
       const item = getInvItem(code);
       if (!item) return;
-      const existing = draftParts.find(p => p.code === code);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        draftParts.push({
-          code: item.code,
-          name: item.name,
-          qty: 1,
-          buyPrice: Number(item.buyPrice) || 0,
-          sellPrice: Number(item.sellPrice) || 0
-        });
-      }
-      renderDraftParts();
-      recalcInvoiceTotals();
+      const existing = fParts.find(p => p.code === code);
+      if (existing) existing.qty += 1;
+      else fParts.push({ code: item.code, name: item.name, qty: 1, buyPrice: Number(item.buyPrice) || 0, sellPrice: Number(item.sellPrice) || 0 });
+      renderFilterLines();
+      recalcFilterTotals();
+      showToast('قطعه اضافه شد');
     }
 
-    function updateDraftPartQty(idx, delta) {
-      draftParts[idx].qty = Math.max(1, draftParts[idx].qty + delta);
-      renderDraftParts();
-      recalcInvoiceTotals();
-    }
-
-    function updateDraftPartPrice(idx, val) {
-      draftParts[idx].sellPrice = Math.max(0, Number(val) || 0);
-      recalcInvoiceTotals();
-    }
-
-    function removeDraftPart(idx) {
-      draftParts.splice(idx, 1);
-      renderDraftParts();
-      recalcInvoiceTotals();
-    }
-
-    function renderDraftParts() {
-      const container = document.getElementById('selectedPartsList');
-      if (!draftParts.length) {
-        container.innerHTML = '<div style="font-size:12px; color:var(--muted); padding:4px 0;">هنوز فیلتر یا قطعه‌ای اضافه نشده است.</div>';
-        return;
-      }
-      container.innerHTML = draftParts.map((p, idx) => `
-        <div class="line-item">
-          <div class="line-item-top">
-            <div>
-              <span class="line-item-code">${escapeHtml(p.code)}</span>
-              <span class="line-item-title">${escapeHtml(p.name)}</span>
-            </div>
-            <button type="button" class="remove-btn" onclick="removeDraftPart(${idx})">حذف</button>
-          </div>
-          <div class="line-item-controls">
-            <div class="qty-box">
-              <button type="button" class="qty-btn" onclick="updateDraftPartQty(${idx}, 1)">+</button>
-              <span class="qty-val">${toFaDigits(p.qty)}</span>
-              <button type="button" class="qty-btn" onclick="updateDraftPartQty(${idx}, -1)">-</button>
-            </div>
-            <div class="inline-price-wrap">
-              <span style="font-size:11.5px; color:var(--muted);">فی:</span>
-              <input type="number" class="inline-price-input" value="${p.sellPrice}" step="1000" inputmode="numeric" onchange="updateDraftPartPrice(${idx}, this.value)" oninput="updateDraftPartPrice(${idx}, this.value)" />
-              <span style="font-size:11.5px; color:var(--muted);">تومان</span>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function addSelectedService() {
-      const code = document.getElementById('servicePicker').value;
+    function addFilterService() {
+      const code = document.getElementById('fServicePicker').value;
       const srv = getSrvItem(code);
       if (!srv) return;
-      draftServices.push({
-        code: srv.code,
-        name: srv.name,
-        price: Number(srv.price) || 0
-      });
-      renderDraftServices();
-      recalcInvoiceTotals();
+      fServices.push({ code: srv.code, name: srv.name, price: Number(srv.price) || 0 });
+      renderFilterLines();
+      recalcFilterTotals();
+      showToast('اجرت اضافه شد');
     }
 
-    function addCustomServiceLine() {
-      draftServices.push({
-        code: 'دستی',
-        name: 'اجرت خدمات فنی',
-        price: 550000
-      });
-      renderDraftServices();
-      recalcInvoiceTotals();
-    }
+    function updateFPartQty(idx, delta) { fParts[idx].qty = Math.max(1, fParts[idx].qty + delta); renderFilterLines(); recalcFilterTotals(); }
+    function updateFPartPrice(idx, val) { fParts[idx].sellPrice = Math.max(0, Number(val) || 0); recalcFilterTotals(); }
+    function removeFPart(idx) { fParts.splice(idx, 1); renderFilterLines(); recalcFilterTotals(); }
 
-    function updateDraftServiceName(idx, val) {
-      draftServices[idx].name = val;
-    }
+    function updateFSrvPrice(idx, val) { fServices[idx].price = Math.max(0, Number(val) || 0); recalcFilterTotals(); }
+    function removeFSrv(idx) { fServices.splice(idx, 1); renderFilterLines(); recalcFilterTotals(); }
 
-    function updateDraftServicePrice(idx, val) {
-      draftServices[idx].price = Math.max(0, Number(val) || 0);
-      recalcInvoiceTotals();
-    }
-
-    function removeDraftService(idx) {
-      draftServices.splice(idx, 1);
-      renderDraftServices();
-      recalcInvoiceTotals();
-    }
-
-    function renderDraftServices() {
-      const container = document.getElementById('selectedServicesList');
-      if (!draftServices.length) {
-        container.innerHTML = '<div style="font-size:12px; color:var(--muted); padding:4px 0;">هنوز اجرتی انتخاب نشده است.</div>';
+    function renderFilterLines() {
+      const card = document.getElementById('fSelectedItemsCard');
+      const list = document.getElementById('fSelectedLines');
+      const totalCount = fParts.length + fServices.length;
+      if (!totalCount) {
+        card.style.display = 'none';
         return;
       }
-      container.innerHTML = draftServices.map((s, idx) => `
-        <div class="line-item">
-          <div class="line-item-top">
-            <input type="text" value="${escapeHtml(s.name)}" oninput="updateDraftServiceName(${idx}, this.value)" style="padding:5px 8px; font-weight:700; font-size:12.5px;" />
-            <button type="button" class="remove-btn" onclick="removeDraftService(${idx})">حذف</button>
-          </div>
-          <div class="line-item-controls">
-            <span class="line-item-code">${escapeHtml(s.code)}</span>
-            <div class="inline-price-wrap">
-              <span style="font-size:11.5px; color:var(--muted);">مبلغ اجرت:</span>
-              <input type="number" class="inline-price-input" value="${s.price}" step="10000" inputmode="numeric" onchange="updateDraftServicePrice(${idx}, this.value)" oninput="updateDraftServicePrice(${idx}, this.value)" />
-              <span style="font-size:11.5px; color:var(--muted);">تومان</span>
+      card.style.display = 'block';
+      document.getElementById('fItemsCountBadge').textContent = toFaDigits(totalCount) + ' قلم';
+
+      let html = '';
+      fParts.forEach((p, idx) => {
+        html += `
+          <div class="line-item">
+            <div class="line-item-top">
+              <div><span class="line-item-code">${escapeHtml(p.code)}</span><span class="line-item-title">${escapeHtml(p.name)}</span></div>
+              <button type="button" class="remove-btn" onclick="removeFPart(${idx})">حذف</button>
+            </div>
+            <div class="line-item-controls">
+              <div class="qty-box">
+                <button type="button" class="qty-btn" onclick="updateFPartQty(${idx}, 1)">+</button>
+                <span class="qty-val">${toFaDigits(p.qty)}</span>
+                <button type="button" class="qty-btn" onclick="updateFPartQty(${idx}, -1)">-</button>
+              </div>
+              <div class="inline-price-wrap">
+                <span style="font-size:11px; color:var(--muted);">فی:</span>
+                <input type="number" class="inline-price-input" value="${p.sellPrice}" step="1000" inputmode="numeric" oninput="updateFPartPrice(${idx}, this.value)" />
+                <span style="font-size:11px; color:var(--muted);">تومان</span>
+              </div>
             </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      });
+      fServices.forEach((s, idx) => {
+        html += `
+          <div class="line-item" style="background:#eff6ff; border-color:#bfdbfe;">
+            <div class="line-item-top">
+              <div><span class="line-item-code">${escapeHtml(s.code)}</span><span class="line-item-title">${escapeHtml(s.name)}</span></div>
+              <button type="button" class="remove-btn" onclick="removeFSrv(${idx})">حذف</button>
+            </div>
+            <div class="line-item-controls">
+              <span style="font-size:11.5px; color:var(--primary); font-weight:700;">اجرت</span>
+              <div class="inline-price-wrap">
+                <input type="number" class="inline-price-input" value="${s.price}" step="10000" inputmode="numeric" oninput="updateFSrvPrice(${idx}, this.value)" />
+                <span style="font-size:11px; color:var(--muted);">تومان</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
     }
 
-    function calcDraftNumbers() {
+    function calcFilterNumbers() {
       let partsSell = 0, partsBuy = 0, servicesTotal = 0;
-      draftParts.forEach(p => {
-        partsSell += (Number(p.sellPrice) || 0) * (Number(p.qty) || 1);
-        partsBuy += (Number(p.buyPrice) || 0) * (Number(p.qty) || 1);
-      });
-      draftServices.forEach(s => {
-        servicesTotal += Number(s.price) || 0;
-      });
-      const discount = Math.max(0, Number(document.getElementById('discountInput').value) || 0);
-      const extraFee = Math.max(0, Number(document.getElementById('extraFeeInput').value) || 0);
+      fParts.forEach(p => { partsSell += (Number(p.sellPrice) || 0) * (Number(p.qty) || 1); partsBuy += (Number(p.buyPrice) || 0) * (Number(p.qty) || 1); });
+      fServices.forEach(s => { servicesTotal += Number(s.price) || 0; });
+      const discount = Math.max(0, Number(document.getElementById('fDiscount').value) || 0);
+      const extraFee = Math.max(0, Number(document.getElementById('fExtraFee').value) || 0);
       const grandTotal = Math.max(0, partsSell + servicesTotal + extraFee - discount);
       const netProfit = grandTotal - partsBuy;
       return { partsSell, partsBuy, servicesTotal, discount, extraFee, grandTotal, netProfit };
     }
 
-    function recalcInvoiceTotals() {
-      const c = calcDraftNumbers();
-      document.getElementById('partsTotalBadge').textContent = formatMoney(c.partsSell);
-      document.getElementById('servicesTotalBadge').textContent = formatMoney(c.servicesTotal);
-      document.getElementById('sumPartsText').textContent = formatMoney(c.partsSell);
-      document.getElementById('sumServicesText').textContent = formatMoney(c.servicesTotal);
-
+    function recalcFilterTotals() {
+      const c = calcFilterNumbers();
+      document.getElementById('fSumParts').textContent = formatMoney(c.partsSell);
+      document.getElementById('fSumServices').textContent = formatMoney(c.servicesTotal);
       const adj = c.extraFee - c.discount;
-      const adjRow = document.getElementById('sumAdjRow');
+      const adjRow = document.getElementById('fSumAdjRow');
       if (adj !== 0) {
         adjRow.style.display = 'flex';
-        document.getElementById('sumAdjText').textContent = (adj > 0 ? '+ ' : '- ') + formatMoney(Math.abs(adj));
+        document.getElementById('fSumAdj').textContent = (adj > 0 ? '+ ' : '- ') + formatMoney(Math.abs(adj));
       } else {
         adjRow.style.display = 'none';
       }
-
-      document.getElementById('sumGrandTotalText').textContent = formatMoney(c.grandTotal);
-      document.getElementById('sumProfitText').textContent = showProfit ? formatMoney(c.netProfit) : 'برای مشاهده لمس کنید';
+      document.getElementById('fSumGrand').textContent = formatMoney(c.grandTotal);
+      document.getElementById('fSumProfit').textContent = showProfit ? formatMoney(c.netProfit) : 'برای مشاهده لمس کنید';
     }
 
-    function toggleProfitVisibility() {
-      showProfit = !showProfit;
-      recalcInvoiceTotals();
+    function resetFilterForm() {
+      fEditId = null;
+      fSelectedPresetId = null;
+      document.getElementById('filterEditBanner').classList.remove('show');
+      document.getElementById('fSubmitBtn').textContent = '✅ ثبت سرویس فیلتر و صدور فاکتور';
+      document.getElementById('fCustName').value = '';
+      document.getElementById('fCustPhone').value = '';
+      document.getElementById('fCustAddress').value = '';
+      document.getElementById('fTdsIn').value = '';
+      document.getElementById('fTdsOut').value = '';
+      document.getElementById('fNextMonths').value = '6';
+      document.getElementById('fPayStatus').value = 'پرداخت شده';
+      document.getElementById('fPayMethod').value = 'کارت به کارت';
+      document.getElementById('fDiscount').value = 0;
+      document.getElementById('fExtraFee').value = 0;
+      document.getElementById('fTechNote').value = '';
+      document.getElementById('fServiceDate').value = dateToJalaliStr(new Date());
+      fParts = [];
+      fServices = [];
+      toggleFilterExtraDrawer(false);
+      renderFilterPresets();
+      renderFilterLines();
+      recalcFilterTotals();
     }
 
-    function resetInvoiceForm() {
-      document.getElementById('custName').value = '';
-      document.getElementById('custPhone').value = '';
-      document.getElementById('custAddress').value = '';
-      document.getElementById('tdsIn').value = '';
-      document.getElementById('tdsOut').value = '';
-      document.getElementById('discountInput').value = 0;
-      document.getElementById('extraFeeInput').value = 0;
-      document.getElementById('techNote').value = '';
-      document.getElementById('payStatus').value = 'پرداخت شده';
-      document.getElementById('nextServiceMonths').value = '6';
-      document.getElementById('serviceDate').value = dateToJalaliStr(new Date());
-      draftParts = [];
-      draftServices = [];
-      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('selected'));
-      renderDraftParts();
-      renderDraftServices();
-      recalcInvoiceTotals();
-    }
+    function submitFilterInvoice() {
+      const custName = document.getElementById('fCustName').value.trim();
+      if (!custName) { showToast('لطفاً نام مشتری را وارد کنید'); document.getElementById('fCustName').focus(); return; }
+      if (!fParts.length && !fServices.length) { showToast('ابتدا یکی از پکیج‌های فیلتر را انتخاب کنید'); return; }
 
-    // ==================== SAVE & ISSUE INVOICE ====================
-    function saveAndIssueInvoice() {
-      const custName = document.getElementById('custName').value.trim();
-      if (!custName) {
-        showToast('لطفاً نام مشتری را وارد کنید');
-        document.getElementById('custName').focus();
-        return;
-      }
-      if (!draftParts.length && !draftServices.length) {
-        showToast('حداقل یک فیلتر/قطعه یا اجرت انتخاب کنید');
-        return;
-      }
-
-      const c = calcDraftNumbers();
+      const c = calcFilterNumbers();
       const now = new Date();
-      const serviceDate = document.getElementById('serviceDate').value.trim() || dateToJalaliStr(now);
-      const nextMonths = Number(document.getElementById('nextServiceMonths').value) || 0;
-      let nextDueIso = '';
-      let nextDueJalali = '';
+      const serviceDate = document.getElementById('fServiceDate').value.trim() || dateToJalaliStr(now);
+      const nextMonths = Number(document.getElementById('fNextMonths').value) || 0;
+      let nextDueIso = '', nextDueJalali = '';
       if (nextMonths > 0) {
-        const dueDate = addMonthsDate(now, nextMonths);
-        nextDueIso = dueDate.toISOString().slice(0, 10);
-        nextDueJalali = dateToJalaliStr(dueDate);
+        const d = addMonthsDate(now, nextMonths);
+        nextDueIso = d.toISOString().slice(0, 10);
+        nextDueJalali = dateToJalaliStr(d);
       }
 
-      // Deduct from inventory
-      draftParts.forEach(dp => {
-        const inv = getInvItem(dp.code);
-        if (inv) {
-          inv.qty = Math.max(0, (Number(inv.qty) || 0) - (Number(dp.qty) || 1));
-        }
-      });
+      const existing = fEditId ? appState.invoices.find(i => i.id === fEditId) : null;
+      if (existing && existing.stockDeducted && Array.isArray(existing.parts)) {
+        existing.parts.forEach(p => { const it = getInvItem(p.code); if (it) it.qty = (Number(it.qty) || 0) + (Number(p.qty) || 1); });
+      }
+      fParts.forEach(p => { const it = getInvItem(p.code); if (it) it.qty = Math.max(0, (Number(it.qty) || 0) - (Number(p.qty) || 1)); });
 
-      const invObj = {
-        id: 'INV-' + Date.now(),
-        number: appState.nextInvoiceNumber++,
-        createdAt: now.toISOString(),
+      const record = {
+        id: existing ? existing.id : ('INV-' + Date.now()),
+        number: existing ? existing.number : appState.nextInvoiceNumber++,
+        jobType: 'filter',
+        status: 'completed',
+        stockDeducted: true,
+        createdAt: existing ? existing.createdAt : now.toISOString(),
         dateJalali: serviceDate,
         nextDueIso,
         nextDueJalali,
         customerName: custName,
-        customerPhone: document.getElementById('custPhone').value.trim(),
-        neighborhood: selectedNeighborhood,
-        address: document.getElementById('custAddress').value.trim(),
-        deviceModel: document.getElementById('deviceModel').value,
-        pumpTankStatus: document.getElementById('pumpTankStatus').value,
-        tdsIn: document.getElementById('tdsIn').value.trim(),
-        tdsOut: document.getElementById('tdsOut').value.trim(),
-        parts: clone(draftParts),
-        services: clone(draftServices),
+        customerPhone: document.getElementById('fCustPhone').value.trim(),
+        neighborhood: fNeighborhood,
+        address: document.getElementById('fCustAddress').value.trim(),
+        deviceModel: document.getElementById('fDeviceModel').value,
+        pumpTankStatus: document.getElementById('fPumpStatus').value,
+        tdsIn: document.getElementById('fTdsIn').value.trim(),
+        tdsOut: document.getElementById('fTdsOut').value.trim(),
+        parts: clone(fParts),
+        services: clone(fServices),
+        repairs: [],
         partsSell: c.partsSell,
         partsBuy: c.partsBuy,
         servicesTotal: c.servicesTotal,
+        repairsSell: 0,
+        repairsCost: 0,
         discount: c.discount,
         extraFee: c.extraFee,
         grandTotal: c.grandTotal,
         netProfit: c.netProfit,
-        payMethod: document.getElementById('payMethod').value,
-        payStatus: document.getElementById('payStatus').value,
-        techNote: document.getElementById('techNote').value.trim()
+        payMethod: document.getElementById('fPayMethod').value,
+        payStatus: document.getElementById('fPayStatus').value,
+        techNote: document.getElementById('fTechNote').value.trim()
       };
 
-      appState.invoices.unshift(invObj);
+      if (existing) {
+        appState.invoices[appState.invoices.findIndex(i => i.id === existing.id)] = record;
+      } else {
+        appState.invoices.unshift(record);
+      }
+
       saveState();
-      populatePickers();
-      updateDueBadge();
-      resetInvoiceForm();
-      showToast(`فاکتور شماره ${toFaDigits(invObj.number)} ثبت شد`);
-      openInvoiceModal(invObj.id);
+      populateAllPickers();
+      updateBadges();
+      resetFilterForm();
+      showToast(`فاکتور سرویس #${toFaDigits(record.number)} صادر شد`);
+      openInvoiceModal(record.id);
     }
 
-    // ==================== CUSTOMER INVOICE MODAL & SHARING ====================
+    // ==================== TAB 2: DEDICATED REPAIRS & WORKSHOP ====================
+    function setRepairMode(mode) {
+      rMode = mode;
+      const finalBtn = document.getElementById('rModeFinalBtn');
+      const custodyBtn = document.getElementById('rModeCustodyBtn');
+      const custodyBox = document.getElementById('rCustodyBox');
+      const sumCard = document.getElementById('rSummaryCard');
+      const submitBtn = document.getElementById('rSubmitBtn');
+      const grandLabel = document.getElementById('rSumGrandLabel');
+
+      if (mode === 'repair') {
+        finalBtn.className = 'seg-btn';
+        custodyBtn.className = 'seg-btn active-purple';
+        custodyBox.style.display = 'block';
+        sumCard.classList.add('workshop-mode');
+        grandLabel.textContent = 'برآورد ثبت‌شده فعلی:';
+        submitBtn.className = 'btn btn-purple btn-block';
+        submitBtn.textContent = rEditId ? '🛠️ ذخیره تغییرات پرونده و نمایش رسید' : '🏷️ ثبت تحویل قطعه و صدور رسید امانت';
+        document.getElementById('rPayStatus').value = 'در انتظار پرداخت';
+      } else {
+        finalBtn.className = 'seg-btn active';
+        custodyBtn.className = 'seg-btn';
+        custodyBox.style.display = 'none';
+        sumCard.classList.remove('workshop-mode');
+        grandLabel.textContent = 'مبلغ قابل پرداخت:';
+        submitBtn.className = 'btn btn-success btn-block';
+        submitBtn.textContent = rEditId ? '✅ تکمیل پرونده، کسر از انبار و صدور فاکتور' : '✅ ثبت تعمیر، کسر از انبار و صدور فاکتور';
+      }
+    }
+
+    function setRepairPresetGroup(grp) {
+      rPresetGroup = grp;
+      document.getElementById('rPresetTabRepair').className = grp === 'repair' ? 'seg-btn active-purple' : 'seg-btn';
+      document.getElementById('rPresetTabInstall').className = grp === 'install' ? 'seg-btn active' : 'seg-btn';
+      renderRepairPresets();
+    }
+
+    function renderRepairPresets() {
+      const grid = document.getElementById('repairPresetsGrid');
+      grid.innerHTML = REPAIR_PRESETS.filter(p => p.group === rPresetGroup).map(p => {
+        const total = calcPresetTotal(p);
+        const sel = rSelectedPresetId === p.id ? 'selected' : '';
+        return `
+          <button type="button" class="preset-btn ${p.style || ''} ${sel}" onclick="applyRepairPreset('${p.id}')">
+            <span class="preset-name">${escapeHtml(p.name)}</span>
+            <span class="preset-price">${formatMoney(total)}</span>
+            <span class="preset-sub">${escapeHtml(p.sub)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function applyRepairPreset(presetId) {
+      const preset = REPAIR_PRESETS.find(p => p.id === presetId);
+      if (!preset) return;
+      rSelectedPresetId = presetId;
+
+      rParts = preset.parts.map(code => {
+        const item = getInvItem(code);
+        return item ? { code: item.code, name: item.name, qty: 1, buyPrice: Number(item.buyPrice) || 0, sellPrice: Number(item.sellPrice) || 0 } : null;
+      }).filter(Boolean);
+
+      rServices = preset.services.map(code => {
+        const srv = getSrvItem(code);
+        return srv ? { code: srv.code, name: srv.name, price: Number(srv.price) || 0 } : null;
+      }).filter(Boolean);
+
+      const noteEl = document.getElementById('rTechNote');
+      if (presetId === 'ppump_rep' && !noteEl.value.trim()) {
+        noteEl.value = 'عیب‌یابی تخصصی سیستم برقی و رفع عامل آب‌خوردگی، تعمیر کارگاهی پمپ، نصب و تست فشار مجدد انجام شد.';
+      } else if (presetId === 'pcont' && !noteEl.value.trim()) {
+        document.getElementById('rPumpStatus').value = 'پساب و اتوماتیک قطع تست شد';
+        noteEl.value = 'بررسی سوئیچ فشار بالا، شیر برقی/چهارراهی، زانو سوپاپ‌دار و تست قطع کامل پساب انجام گردید.';
+      } else if (presetId === 'pside_conn') {
+        document.getElementById('rDeviceModel').value = 'یخچال ساید بای ساید';
+      }
+
+      renderRepairPresets();
+      renderRepairParts();
+      renderRepairServices();
+      recalcRepairTotals();
+      showToast(`تعمیر «${preset.name}» اعمال شد`);
+    }
+
+    function renderRepairNeighborhoods() {
+      document.getElementById('rNeighborhoodChips').innerHTML = NEIGHBORHOODS.map(n =>
+        `<button type="button" class="n-chip ${rNeighborhood === n ? 'active' : ''}" onclick="rNeighborhood='${n}'; renderRepairNeighborhoods();">${n}</button>`
+      ).join('');
+    }
+
+    function addRepairPart() {
+      const code = document.getElementById('rPartPicker').value;
+      const item = getInvItem(code);
+      if (!item) return;
+      const existing = rParts.find(p => p.code === code);
+      if (existing) existing.qty += 1;
+      else rParts.push({ code: item.code, name: item.name, qty: 1, buyPrice: Number(item.buyPrice) || 0, sellPrice: Number(item.sellPrice) || 0 });
+      renderRepairParts();
+      recalcRepairTotals();
+    }
+
+    function updateRPartQty(idx, delta) { rParts[idx].qty = Math.max(1, rParts[idx].qty + delta); renderRepairParts(); recalcRepairTotals(); }
+    function updateRPartPrice(idx, val) { rParts[idx].sellPrice = Math.max(0, Number(val) || 0); recalcRepairTotals(); }
+    function removeRPart(idx) { rParts.splice(idx, 1); renderRepairParts(); recalcRepairTotals(); }
+
+    function renderRepairParts() {
+      const container = document.getElementById('rPartsList');
+      if (!rParts.length) {
+        container.innerHTML = '<div style="font-size:12px; color:var(--muted); padding:2px 0;">اگر قطعه یا فیلتری تعویض شده، از لیست پایین اضافه کنید.</div>';
+        return;
+      }
+      container.innerHTML = rParts.map((p, idx) => `
+        <div class="line-item">
+          <div class="line-item-top">
+            <div><span class="line-item-code">${escapeHtml(p.code)}</span><span class="line-item-title">${escapeHtml(p.name)}</span></div>
+            <button type="button" class="remove-btn" onclick="removeRPart(${idx})">حذف</button>
+          </div>
+          <div class="line-item-controls">
+            <div class="qty-box">
+              <button type="button" class="qty-btn" onclick="updateRPartQty(${idx}, 1)">+</button>
+              <span class="qty-val">${toFaDigits(p.qty)}</span>
+              <button type="button" class="qty-btn" onclick="updateRPartQty(${idx}, -1)">-</button>
+            </div>
+            <div class="inline-price-wrap">
+              <span style="font-size:11px; color:var(--muted);">فی:</span>
+              <input type="number" class="inline-price-input" value="${p.sellPrice}" step="1000" inputmode="numeric" oninput="updateRPartPrice(${idx}, this.value)" />
+              <span style="font-size:11px; color:var(--muted);">تومان</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addRepairService() {
+      const code = document.getElementById('rServicePicker').value;
+      const srv = getSrvItem(code);
+      if (!srv) return;
+      rServices.push({ code: srv.code, name: srv.name, price: Number(srv.price) || 0 });
+      renderRepairServices();
+      recalcRepairTotals();
+    }
+
+    function addRepairCustomService() {
+      rServices.push({ code: 'دستی', name: 'اجرت عیب‌یابی و تعمیرات تخصصی', price: 600000 });
+      renderRepairServices();
+      recalcRepairTotals();
+    }
+
+    function updateRSrvName(idx, val) { rServices[idx].name = val; }
+    function updateRSrvPrice(idx, val) { rServices[idx].price = Math.max(0, Number(val) || 0); recalcRepairTotals(); }
+    function removeRSrv(idx) { rServices.splice(idx, 1); renderRepairServices(); recalcRepairTotals(); }
+
+    function renderRepairServices() {
+      const container = document.getElementById('rServicesList');
+      if (!rServices.length) {
+        container.innerHTML = '<div style="font-size:12px; color:var(--muted); padding:2px 0;">هنوز اجرتی انتخاب نشده است.</div>';
+        return;
+      }
+      container.innerHTML = rServices.map((s, idx) => `
+        <div class="line-item">
+          <div class="line-item-top">
+            <input type="text" value="${escapeHtml(s.name)}" oninput="updateRSrvName(${idx}, this.value)" style="padding:5px 8px; font-weight:700; font-size:12.5px;" />
+            <button type="button" class="remove-btn" onclick="removeRSrv(${idx})">حذف</button>
+          </div>
+          <div class="line-item-controls">
+            <span class="line-item-code">${escapeHtml(s.code)}</span>
+            <div class="inline-price-wrap">
+              <span style="font-size:11px; color:var(--muted);">مبلغ اجرت:</span>
+              <input type="number" class="inline-price-input" value="${s.price}" step="10000" inputmode="numeric" oninput="updateRSrvPrice(${idx}, this.value)" />
+              <span style="font-size:11px; color:var(--muted);">تومان</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addWorkshopExpense(name, cost, sell) {
+      rWorkshop.push({ name: name || 'تعمیر کارگاهی / قطعه بیرونی', costPrice: Number(cost) || 0, sellPrice: Number(sell) || 0 });
+      renderWorkshopLines();
+      recalcRepairTotals();
+    }
+
+    function updateWorkshopField(idx, field, val) {
+      if (field === 'name') rWorkshop[idx].name = val;
+      else rWorkshop[idx][field] = Math.max(0, Number(val) || 0);
+      recalcRepairTotals();
+    }
+
+    function removeWorkshopLine(idx) { rWorkshop.splice(idx, 1); renderWorkshopLines(); recalcRepairTotals(); }
+
+    function renderWorkshopLines() {
+      const container = document.getElementById('rWorkshopList');
+      if (!rWorkshop.length) {
+        container.innerHTML = '<div style="font-size:12px; color:var(--muted); padding:2px 0;">اگر هزینه سیم‌پیچی یا خرید بیرونی دارید، اضافه کنید.</div>';
+        return;
+      }
+      container.innerHTML = rWorkshop.map((w, idx) => `
+        <div class="line-item repair-line">
+          <div class="line-item-top">
+            <input type="text" value="${escapeHtml(w.name)}" oninput="updateWorkshopField(${idx}, 'name', this.value)" style="padding:5px 8px; font-weight:700; font-size:12.5px;" />
+            <button type="button" class="remove-btn" onclick="removeWorkshopLine(${idx})">حذف</button>
+          </div>
+          <div class="repair-dual-grid">
+            <div class="repair-cost-box">
+              <span class="repair-box-label" style="color:#c2410c;">🔒 هزینه شما (مخفی)</span>
+              <input type="number" value="${w.costPrice}" step="10000" inputmode="numeric" dir="ltr" style="padding:5px 7px; font-weight:700; text-align:left;" oninput="updateWorkshopField(${idx}, 'costPrice', this.value)" />
+            </div>
+            <div class="repair-sell-box">
+              <span class="repair-box-label" style="color:#15803d;">💵 مبلغ روی فاکتور</span>
+              <input type="number" value="${w.sellPrice}" step="10000" inputmode="numeric" dir="ltr" style="padding:5px 7px; font-weight:700; text-align:left;" oninput="updateWorkshopField(${idx}, 'sellPrice', this.value)" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function calcRepairNumbers() {
+      let partsSell = 0, partsBuy = 0, servicesTotal = 0, repairsSell = 0, repairsCost = 0;
+      rParts.forEach(p => { partsSell += (Number(p.sellPrice) || 0) * (Number(p.qty) || 1); partsBuy += (Number(p.buyPrice) || 0) * (Number(p.qty) || 1); });
+      rServices.forEach(s => { servicesTotal += Number(s.price) || 0; });
+      rWorkshop.forEach(w => { repairsSell += Number(w.sellPrice) || 0; repairsCost += Number(w.costPrice) || 0; });
+      const discount = Math.max(0, Number(document.getElementById('rDiscount').value) || 0);
+      const extraFee = Math.max(0, Number(document.getElementById('rExtraFee').value) || 0);
+      const grandTotal = Math.max(0, partsSell + servicesTotal + repairsSell + extraFee - discount);
+      const netProfit = grandTotal - partsBuy - repairsCost;
+      return { partsSell, partsBuy, servicesTotal, repairsSell, repairsCost, discount, extraFee, grandTotal, netProfit };
+    }
+
+    function recalcRepairTotals() {
+      const c = calcRepairNumbers();
+      document.getElementById('rPartsBadge').textContent = formatMoney(c.partsSell);
+      document.getElementById('rServicesBadge').textContent = formatMoney(c.servicesTotal);
+      document.getElementById('rWorkshopBadge').textContent = formatMoney(c.repairsSell);
+      document.getElementById('rSumParts').textContent = formatMoney(c.partsSell);
+      document.getElementById('rSumServices').textContent = formatMoney(c.servicesTotal);
+
+      const wRow = document.getElementById('rSumWorkshopRow');
+      if (c.repairsSell > 0 || c.repairsCost > 0) {
+        wRow.style.display = 'flex';
+        document.getElementById('rSumWorkshop').textContent = formatMoney(c.repairsSell);
+      } else {
+        wRow.style.display = 'none';
+      }
+
+      const adj = c.extraFee - c.discount;
+      const adjRow = document.getElementById('rSumAdjRow');
+      if (adj !== 0) {
+        adjRow.style.display = 'flex';
+        document.getElementById('rSumAdj').textContent = (adj > 0 ? '+ ' : '- ') + formatMoney(Math.abs(adj));
+      } else {
+        adjRow.style.display = 'none';
+      }
+
+      document.getElementById('rSumGrand').textContent = formatMoney(c.grandTotal);
+      document.getElementById('rSumProfit').textContent = showProfit ? formatMoney(c.netProfit) : 'برای مشاهده لمس کنید';
+    }
+
+    function resetRepairForm() {
+      rEditId = null;
+      rSelectedPresetId = null;
+      document.getElementById('repairEditBanner').classList.remove('show');
+      document.getElementById('rCustName').value = '';
+      document.getElementById('rCustPhone').value = '';
+      document.getElementById('rCustAddress').value = '';
+      document.getElementById('rTdsIn').value = '';
+      document.getElementById('rTdsOut').value = '';
+      document.getElementById('rCustodyItem').value = '';
+      document.getElementById('rCustodyFault').value = '';
+      document.getElementById('rCustodyEstimate').value = '';
+      document.getElementById('rCustodyEta').value = '۲۴ تا ۴۸ ساعت کاری';
+      document.getElementById('rDiscount').value = 0;
+      document.getElementById('rExtraFee').value = 0;
+      document.getElementById('rPayStatus').value = 'پرداخت شده';
+      document.getElementById('rPayMethod').value = 'کارت به کارت';
+      document.getElementById('rNextMonths').value = '0';
+      document.getElementById('rTechNote').value = '';
+      document.getElementById('rServiceDate').value = dateToJalaliStr(new Date());
+      rParts = [];
+      rServices = [];
+      rWorkshop = [];
+      setRepairMode('completed');
+      renderRepairPresets();
+      renderRepairParts();
+      renderRepairServices();
+      renderWorkshopLines();
+      recalcRepairTotals();
+    }
+
+    function submitRepairInvoice() {
+      const custName = document.getElementById('rCustName').value.trim();
+      if (!custName) { showToast('لطفاً نام مشتری را وارد کنید'); document.getElementById('rCustName').focus(); return; }
+
+      const custodyItem = document.getElementById('rCustodyItem').value.trim();
+      if (rMode === 'repair' && !custodyItem) {
+        showToast('نام قطعه تحویلی از مشتری را وارد کنید');
+        document.getElementById('rCustodyItem').focus();
+        return;
+      }
+      if (rMode === 'completed' && !rParts.length && !rServices.length && !rWorkshop.length) {
+        showToast('حداقل یک قطعه، اجرت یا ردیف تعمیر انتخاب کنید');
+        return;
+      }
+
+      const c = calcRepairNumbers();
+      const now = new Date();
+      const serviceDate = document.getElementById('rServiceDate').value.trim() || dateToJalaliStr(now);
+      const nextMonths = Number(document.getElementById('rNextMonths').value) || 0;
+      let nextDueIso = '', nextDueJalali = '';
+      if (rMode === 'completed' && nextMonths > 0) {
+        const d = addMonthsDate(now, nextMonths);
+        nextDueIso = d.toISOString().slice(0, 10);
+        nextDueJalali = dateToJalaliStr(d);
+      }
+
+      const existing = rEditId ? appState.invoices.find(i => i.id === rEditId) : null;
+      if (existing && existing.stockDeducted && Array.isArray(existing.parts)) {
+        existing.parts.forEach(p => { const it = getInvItem(p.code); if (it) it.qty = (Number(it.qty) || 0) + (Number(p.qty) || 1); });
+      }
+
+      let stockDeducted = false;
+      if (rMode === 'completed') {
+        rParts.forEach(p => { const it = getInvItem(p.code); if (it) it.qty = Math.max(0, (Number(it.qty) || 0) - (Number(p.qty) || 1)); });
+        stockDeducted = true;
+      }
+
+      const record = {
+        id: existing ? existing.id : ('INV-' + Date.now()),
+        number: existing ? existing.number : appState.nextInvoiceNumber++,
+        jobType: 'repair',
+        status: rMode,
+        stockDeducted,
+        createdAt: existing ? existing.createdAt : now.toISOString(),
+        dateJalali: serviceDate,
+        nextDueIso,
+        nextDueJalali,
+        customerName: custName,
+        customerPhone: document.getElementById('rCustPhone').value.trim(),
+        neighborhood: rNeighborhood,
+        address: document.getElementById('rCustAddress').value.trim(),
+        deviceModel: document.getElementById('rDeviceModel').value,
+        pumpTankStatus: document.getElementById('rPumpStatus').value,
+        tdsIn: document.getElementById('rTdsIn').value.trim(),
+        tdsOut: document.getElementById('rTdsOut').value.trim(),
+        custodyItem,
+        custodyFault: document.getElementById('rCustodyFault').value.trim(),
+        custodyEstimate: document.getElementById('rCustodyEstimate').value.trim(),
+        custodyEta: document.getElementById('rCustodyEta').value.trim(),
+        parts: clone(rParts),
+        services: clone(rServices),
+        repairs: clone(rWorkshop),
+        partsSell: c.partsSell,
+        partsBuy: c.partsBuy,
+        servicesTotal: c.servicesTotal,
+        repairsSell: c.repairsSell,
+        repairsCost: c.repairsCost,
+        discount: c.discount,
+        extraFee: c.extraFee,
+        grandTotal: c.grandTotal,
+        netProfit: c.netProfit,
+        payMethod: document.getElementById('rPayMethod').value,
+        payStatus: rMode === 'repair' ? 'در انتظار پرداخت' : document.getElementById('rPayStatus').value,
+        techNote: document.getElementById('rTechNote').value.trim()
+      };
+
+      if (existing) {
+        appState.invoices[appState.invoices.findIndex(i => i.id === existing.id)] = record;
+      } else {
+        appState.invoices.unshift(record);
+      }
+
+      saveState();
+      populateAllPickers();
+      updateBadges();
+      resetRepairForm();
+      showToast(record.status === 'repair'
+        ? `رسید امانت #${toFaDigits(record.number)} ثبت شد`
+        : `فاکتور تعمیرات #${toFaDigits(record.number)} صادر شد`);
+      openInvoiceModal(record.id);
+    }
+
+    // Load existing record into the appropriate tab (Tab 1 for Filter, Tab 2 for Repair)
+    function loadRecordForEdit(invId, targetMode) {
+      const inv = appState.invoices.find(i => i.id === invId);
+      if (!inv) return;
+
+      const isFilterJob = inv.jobType === 'filter' && inv.status !== 'repair' && targetMode !== 'repair' && !(inv.repairs && inv.repairs.length);
+      if (isFilterJob) {
+        fEditId = inv.id;
+        fSelectedPresetId = null;
+        document.getElementById('fCustName').value = inv.customerName || '';
+        document.getElementById('fCustPhone').value = inv.customerPhone || '';
+        fNeighborhood = inv.neighborhood || 'الهیه';
+        renderFilterNeighborhoods();
+        document.getElementById('fCustAddress').value = inv.address || '';
+        document.getElementById('fTdsIn').value = inv.tdsIn || '';
+        document.getElementById('fTdsOut').value = inv.tdsOut || '';
+        document.getElementById('fPayStatus').value = inv.payStatus || 'پرداخت شده';
+        document.getElementById('fPayMethod').value = inv.payMethod || 'کارت به کارت';
+        document.getElementById('fDiscount').value = inv.discount || 0;
+        document.getElementById('fExtraFee').value = inv.extraFee || 0;
+        document.getElementById('fTechNote').value = inv.techNote || '';
+        document.getElementById('fServiceDate').value = inv.dateJalali || dateToJalaliStr(new Date());
+        fParts = clone(inv.parts || []);
+        fServices = clone(inv.services || []);
+        document.getElementById('filterEditBannerText').textContent = `ویرایش فاکتور سرویس #${toFaDigits(inv.number)} (${inv.customerName})`;
+        document.getElementById('filterEditBanner').classList.add('show');
+        document.getElementById('fSubmitBtn').textContent = '💾 ذخیره تغییرات فاکتور سرویس';
+        renderFilterPresets();
+        renderFilterLines();
+        recalcFilterTotals();
+        switchTab('filter');
+      } else {
+        rEditId = inv.id;
+        rSelectedPresetId = null;
+        document.getElementById('rCustName').value = inv.customerName || '';
+        document.getElementById('rCustPhone').value = inv.customerPhone || '';
+        rNeighborhood = inv.neighborhood || 'الهیه';
+        renderRepairNeighborhoods();
+        document.getElementById('rCustAddress').value = inv.address || '';
+        document.getElementById('rDeviceModel').value = inv.deviceModel || '۶ مرحله‌ای اسمز معکوس (RO)';
+        document.getElementById('rPumpStatus').value = targetMode === 'completed' ? 'تعمیر و تست فشار انجام شد' : (inv.pumpTankStatus || 'تعمیر و تست فشار انجام شد');
+        document.getElementById('rTdsIn').value = inv.tdsIn || '';
+        document.getElementById('rTdsOut').value = inv.tdsOut || '';
+        document.getElementById('rCustodyItem').value = inv.custodyItem || '';
+        document.getElementById('rCustodyFault').value = inv.custodyFault || '';
+        document.getElementById('rCustodyEstimate').value = inv.custodyEstimate || '';
+        document.getElementById('rCustodyEta').value = inv.custodyEta || '۲۴ تا ۴۸ ساعت کاری';
+        document.getElementById('rDiscount').value = inv.discount || 0;
+        document.getElementById('rExtraFee').value = inv.extraFee || 0;
+        document.getElementById('rPayMethod').value = inv.payMethod || 'کارت به کارت';
+        document.getElementById('rPayStatus').value = targetMode === 'completed' ? 'پرداخت شده' : (inv.payStatus || 'در انتظار پرداخت');
+        document.getElementById('rTechNote').value = inv.techNote || '';
+        document.getElementById('rServiceDate').value = dateToJalaliStr(new Date());
+        rParts = clone(inv.parts || []);
+        rServices = clone(inv.services || []);
+        rWorkshop = clone(inv.repairs || []);
+
+        if (targetMode === 'completed' && inv.status === 'repair' && !rServices.length) {
+          const s11 = getSrvItem('S-11');
+          if (s11) rServices.push({ code: s11.code, name: s11.name, price: s11.price });
+        }
+
+        setRepairMode(targetMode || inv.status || 'completed');
+        document.getElementById('repairEditBannerText').textContent = targetMode === 'completed' && inv.status === 'repair'
+          ? `تکمیل پرونده #${toFaDigits(inv.number)} (${inv.customerName}) و تبدیل به فاکتور نهایی`
+          : `ویرایش پرونده #${toFaDigits(inv.number)} (${inv.customerName})`;
+        document.getElementById('repairEditBanner').classList.add('show');
+        renderRepairPresets();
+        renderRepairParts();
+        renderRepairServices();
+        renderWorkshopLines();
+        recalcRepairTotals();
+        switchTab('repair');
+      }
+    }
+
+    // ==================== INVOICE / CUSTODY RECEIPT MODAL & SHARING ====================
     function openInvoiceModal(invId) {
       const inv = appState.invoices.find(i => i.id === invId);
       if (!inv) return;
       activeInvoiceId = invId;
 
       const s = appState.settings;
-      let rowsHtml = '';
-      let rowNum = 1;
-      inv.parts.forEach(p => {
-        rowsHtml += `
-          <tr>
-            <td>${toFaDigits(rowNum++)}</td>
-            <td>${escapeHtml(p.name)}</td>
-            <td style="text-align:center;">${toFaDigits(p.qty)}</td>
-            <td style="text-align:left; font-weight:700;">${formatNumFa(p.sellPrice * p.qty)}</td>
-          </tr>
-        `;
-      });
-      inv.services.forEach(srv => {
-        rowsHtml += `
-          <tr>
-            <td>${toFaDigits(rowNum++)}</td>
-            <td>${escapeHtml(srv.name)}</td>
-            <td style="text-align:center;">۱</td>
-            <td style="text-align:left; font-weight:700;">${formatNumFa(srv.price)}</td>
-          </tr>
-        `;
-      });
-      if (inv.extraFee > 0) {
-        rowsHtml += `
-          <tr>
-            <td>${toFaDigits(rowNum++)}</td>
-            <td>هزینه مسیر / خدمات اضافی</td>
-            <td style="text-align:center;">۱</td>
-            <td style="text-align:left; font-weight:700;">${formatNumFa(inv.extraFee)}</td>
-          </tr>
-        `;
-      }
-      if (inv.discount > 0) {
-        rowsHtml += `
-          <tr style="color:#059669;">
-            <td>—</td>
-            <td>تخفیف مشتری</td>
-            <td style="text-align:center;">—</td>
-            <td style="text-align:left; font-weight:700;">${formatNumFa(inv.discount)} -</td>
-          </tr>
-        `;
-      }
-
-      const tdsHtml = (inv.tdsIn || inv.tdsOut) ? `
-        <div class="inv-tds-bar">
-          <span>💧 TDS قبل: ${inv.tdsIn ? toFaDigits(inv.tdsIn) + ' ppm' : '—'}</span>
-          <span>✅ TDS بعد: ${inv.tdsOut ? toFaDigits(inv.tdsOut) + ' ppm' : '—'}</span>
-        </div>
-      ` : '';
-
+      const paperEl = document.getElementById('invoicePrintArea');
       const fullAddress = [inv.neighborhood, inv.address].filter(Boolean).join(' — ');
 
-      document.getElementById('invoicePrintArea').innerHTML = `
-        <div class="invoice-head">
-          <div>
-            <h2>${escapeHtml(s.brandName)}</h2>
-            <p>خدمات تخصصی سرویس و تعمیر تصفیه آب خانگی</p>
+      if (inv.status === 'repair') {
+        document.getElementById('invoiceModalTitle').textContent = '🏷️ رسید تحویل قطعه جهت تعمیر';
+        paperEl.className = 'invoice-paper receipt-paper';
+        paperEl.innerHTML = `
+          <div class="invoice-head">
+            <div>
+              <h2>${escapeHtml(s.brandName)}</h2>
+              <p>رسید رسمی تحویل قطعه جهت بررسی و تعمیر کارگاهی</p>
+            </div>
+            <div style="text-align:left; font-size:12px;">
+              <div><strong>رسید #${toFaDigits(inv.number)}</strong></div>
+              <div>تاریخ: ${toFaDigits(inv.dateJalali)}</div>
+            </div>
           </div>
-          <div style="text-align:left; font-size:12px;">
-            <div><strong>فاکتور #${toFaDigits(inv.number)}</strong></div>
-            <div>تاریخ: ${toFaDigits(inv.dateJalali)}</div>
+          <div class="invoice-body">
+            <div class="inv-meta-grid">
+              <div><strong>مشتری:</strong> ${escapeHtml(inv.customerName)}</div>
+              <div><strong>تماس:</strong> ${toFaDigits(inv.customerPhone || '—')}</div>
+              <div style="grid-column:1/-1;"><strong>آدرس:</strong> ${escapeHtml(fullAddress || '—')}</div>
+              <div style="grid-column:1/-1;"><strong>دستگاه:</strong> ${escapeHtml(inv.deviceModel)}</div>
+            </div>
+            <div class="receipt-box">
+              <div style="margin-bottom:6px;"><strong>📦 قطعه تحویل‌گرفته‌شده:</strong> ${escapeHtml(inv.custodyItem)}</div>
+              ${inv.custodyFault ? `<div style="margin-bottom:6px;"><strong>🔍 شرح ایراد اولیه:</strong> ${escapeHtml(inv.custodyFault)}</div>` : ''}
+              ${inv.custodyEstimate ? `<div style="margin-bottom:6px;"><strong>💰 برآورد تقریبی:</strong> ${escapeHtml(inv.custodyEstimate)}</div>` : ''}
+              ${inv.custodyEta ? `<div><strong>⏱️ زمان تقریبی بررسی و تحویل:</strong> ${escapeHtml(inv.custodyEta)}</div>` : ''}
+            </div>
+            <div style="font-size:12px; color:#334155; background:#f8fafc; padding:9px 10px; border-radius:9px; border:1px solid var(--border);">
+              پیش از انجام هرگونه هزینه تعمیر یا تعویض قطعه اصلی، هزینه دقیق جهت تأیید به اطلاع شما رسانده خواهد شد.
+            </div>
+            <div class="inv-footer">
+              <div>پشتیبانی و پیگیری <strong>${escapeHtml(s.brandName)}</strong>: <strong dir="ltr">${toFaDigits(s.brandPhone)}</strong></div>
+              <div>${escapeHtml(s.brandArea)}</div>
+            </div>
           </div>
-        </div>
-        <div class="invoice-body">
-          <div class="inv-meta-grid">
-            <div><strong>مشتری:</strong> ${escapeHtml(inv.customerName)}</div>
-            <div><strong>تماس:</strong> ${toFaDigits(inv.customerPhone || '—')}</div>
-            <div style="grid-column:1/-1;"><strong>آدرس:</strong> ${escapeHtml(fullAddress || '—')}</div>
-            <div><strong>دستگاه:</strong> ${escapeHtml(inv.deviceModel)}</div>
-            <div><strong>پمپ و مخزن:</strong> ${escapeHtml(inv.pumpTankStatus)}</div>
-          </div>
-          ${tdsHtml}
-          <table class="inv-table">
-            <thead>
-              <tr>
-                <th style="width:28px;">#</th>
-                <th>شرح قطعه / خدمت</th>
-                <th style="width:46px; text-align:center;">تعداد</th>
-                <th style="width:95px; text-align:left;">مبلغ (تومان)</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-          <div class="inv-total-box">
-            <span>مبلغ قابل پرداخت (${escapeHtml(inv.payStatus)}):</span>
-            <span>${formatMoney(inv.grandTotal)}</span>
-          </div>
-          ${inv.techNote ? `<div style="margin-top:9px; font-size:12px; color:#334155;"><strong>توضیحات کارشناس:</strong> ${escapeHtml(inv.techNote)}</div>` : ''}
-          ${inv.nextDueJalali ? `<div style="margin-top:6px; font-size:12px; color:#0f3c75; font-weight:700;">📅 موعد پیشنهادی سرویس دوره‌ای بعدی: ${toFaDigits(inv.nextDueJalali)}</div>` : ''}
-          <div class="inv-footer">
-            <div>پشتیبانی و هماهنگی <strong>${escapeHtml(s.brandName)}</strong>: <strong dir="ltr">${toFaDigits(s.brandPhone)}</strong></div>
-            <div>${escapeHtml(s.brandArea)}</div>
-          </div>
-        </div>
-      `;
+        `;
+      } else {
+        document.getElementById('invoiceModalTitle').textContent = '🧾 فاکتور رسمی مشتری';
+        paperEl.className = 'invoice-paper';
 
+        let rowsHtml = '';
+        let rowNum = 1;
+        (inv.parts || []).forEach(p => {
+          rowsHtml += `<tr><td>${toFaDigits(rowNum++)}</td><td>${escapeHtml(p.name)}</td><td style="text-align:center;">${toFaDigits(p.qty)}</td><td style="text-align:left; font-weight:700;">${formatNumFa(p.sellPrice * p.qty)}</td></tr>`;
+        });
+        (inv.services || []).forEach(srv => {
+          rowsHtml += `<tr><td>${toFaDigits(rowNum++)}</td><td>${escapeHtml(srv.name)}</td><td style="text-align:center;">۱</td><td style="text-align:left; font-weight:700;">${formatNumFa(srv.price)}</td></tr>`;
+        });
+        (inv.repairs || []).forEach(rep => {
+          rowsHtml += `<tr><td>${toFaDigits(rowNum++)}</td><td>${escapeHtml(rep.name)}</td><td style="text-align:center;">۱</td><td style="text-align:left; font-weight:700;">${formatNumFa(rep.sellPrice)}</td></tr>`;
+        });
+        if (inv.extraFee > 0) {
+          rowsHtml += `<tr><td>${toFaDigits(rowNum++)}</td><td>ایاب‌وذهاب / خدمات اضافی</td><td style="text-align:center;">۱</td><td style="text-align:left; font-weight:700;">${formatNumFa(inv.extraFee)}</td></tr>`;
+        }
+        if (inv.discount > 0) {
+          rowsHtml += `<tr style="color:#059669;"><td>—</td><td>تخفیف مشتری</td><td style="text-align:center;">—</td><td style="text-align:left; font-weight:700;">${formatNumFa(inv.discount)} -</td></tr>`;
+        }
+
+        const tdsHtml = (inv.tdsIn || inv.tdsOut) ? `
+          <div class="inv-tds-bar">
+            <span>💧 TDS قبل: ${inv.tdsIn ? toFaDigits(inv.tdsIn) + ' ppm' : '—'}</span>
+            <span>✅ TDS بعد: ${inv.tdsOut ? toFaDigits(inv.tdsOut) + ' ppm' : '—'}</span>
+          </div>
+        ` : '';
+
+        paperEl.innerHTML = `
+          <div class="invoice-head">
+            <div>
+              <h2>${escapeHtml(s.brandName)}</h2>
+              <p>خدمات تخصصی سرویس و تعمیر تصفیه آب خانگی</p>
+            </div>
+            <div style="text-align:left; font-size:12px;">
+              <div><strong>فاکتور #${toFaDigits(inv.number)}</strong></div>
+              <div>تاریخ: ${toFaDigits(inv.dateJalali)}</div>
+            </div>
+          </div>
+          <div class="invoice-body">
+            <div class="inv-meta-grid">
+              <div><strong>مشتری:</strong> ${escapeHtml(inv.customerName)}</div>
+              <div><strong>تماس:</strong> ${toFaDigits(inv.customerPhone || '—')}</div>
+              <div style="grid-column:1/-1;"><strong>آدرس:</strong> ${escapeHtml(fullAddress || '—')}</div>
+              <div><strong>دستگاه:</strong> ${escapeHtml(inv.deviceModel)}</div>
+              <div><strong>وضعیت فنی:</strong> ${escapeHtml(inv.pumpTankStatus)}</div>
+            </div>
+            ${tdsHtml}
+            <table class="inv-table">
+              <thead><tr><th style="width:28px;">#</th><th>شرح قطعه / خدمت</th><th style="width:46px; text-align:center;">تعداد</th><th style="width:95px; text-align:left;">مبلغ (تومان)</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div class="inv-total-box">
+              <span>مبلغ قابل پرداخت (${escapeHtml(inv.payStatus)}):</span>
+              <span>${formatMoney(inv.grandTotal)}</span>
+            </div>
+            ${inv.techNote ? `<div style="margin-top:9px; font-size:12px; color:#334155;"><strong>توضیحات کارشناس:</strong> ${escapeHtml(inv.techNote)}</div>` : ''}
+            ${inv.nextDueJalali ? `<div style="margin-top:6px; font-size:12px; color:#0f3c75; font-weight:700;">📅 موعد پیشنهادی سرویس دوره‌ای بعدی: ${toFaDigits(inv.nextDueJalali)}</div>` : ''}
+            <div class="inv-footer">
+              <div>پشتیبانی و هماهنگی <strong>${escapeHtml(s.brandName)}</strong>: <strong dir="ltr">${toFaDigits(s.brandPhone)}</strong></div>
+              <div>${escapeHtml(s.brandArea)}</div>
+            </div>
+          </div>
+        `;
+      }
       openModal('invoiceModal');
     }
 
     function buildInvoicePlainText(inv) {
       const s = appState.settings;
       const lines = [];
+      if (inv.status === 'repair') {
+        lines.push(`🏷️ رسید تحویل قطعه جهت تعمیر — ${s.brandName}`);
+        lines.push(`شماره رسید: ${toFaDigits(inv.number)} | تاریخ: ${toFaDigits(inv.dateJalali)}`);
+        lines.push(`مشترک گرامی: ${inv.customerName}`);
+        lines.push('────────────────');
+        lines.push(`📦 قطعه تحویلی: ${inv.custodyItem}`);
+        if (inv.custodyFault) lines.push(`🔍 شرح ایراد: ${inv.custodyFault}`);
+        if (inv.custodyEstimate) lines.push(`💰 برآورد تقریبی: ${inv.custodyEstimate}`);
+        if (inv.custodyEta) lines.push(`⏱️ زمان بررسی و تحویل: ${inv.custodyEta}`);
+        lines.push('────────────────');
+        lines.push('پیش از انجام هزینه تعمیر یا تعویض قطعه، مبلغ نهایی جهت تأیید به اطلاع شما خواهد رسید.');
+        lines.push(`پشتیبانی ${s.brandName}: ${s.brandPhone}`);
+        return lines.join('\n');
+      }
+
       lines.push(`💧 فاکتور خدمات ${s.brandName}`);
       lines.push(`شماره فاکتور: ${toFaDigits(inv.number)} | تاریخ: ${toFaDigits(inv.dateJalali)}`);
       lines.push(`مشترک گرامی: ${inv.customerName}`);
-      if (inv.neighborhood || inv.address) {
-        lines.push(`آدرس: ${[inv.neighborhood, inv.address].filter(Boolean).join(' - ')}`);
-      }
+      if (inv.neighborhood || inv.address) lines.push(`آدرس: ${[inv.neighborhood, inv.address].filter(Boolean).join(' - ')}`);
       lines.push('────────────────');
       lines.push('شرح اقلام و خدمات:');
-      inv.parts.forEach(p => {
-        const qtyStr = p.qty > 1 ? ` (${toFaDigits(p.qty)} عدد)` : '';
-        lines.push(`• ${p.name}${qtyStr}: ${formatMoney(p.sellPrice * p.qty)}`);
+      (inv.parts || []).forEach(p => {
+        const q = p.qty > 1 ? ` (${toFaDigits(p.qty)} عدد)` : '';
+        lines.push(`• ${p.name}${q}: ${formatMoney(p.sellPrice * p.qty)}`);
       });
-      inv.services.forEach(srv => {
-        lines.push(`• ${srv.name}: ${formatMoney(srv.price)}`);
-      });
-      if (inv.extraFee > 0) lines.push(`• هزینه مسیر / اضافی: ${formatMoney(inv.extraFee)}`);
+      (inv.services || []).forEach(srv => lines.push(`• ${srv.name}: ${formatMoney(srv.price)}`));
+      (inv.repairs || []).forEach(rep => lines.push(`• ${rep.name}: ${formatMoney(rep.sellPrice)}`));
+      if (inv.extraFee > 0) lines.push(`• ایاب‌وذهاب / خدمات اضافی: ${formatMoney(inv.extraFee)}`);
       if (inv.discount > 0) lines.push(`• تخفیف: ${formatMoney(inv.discount)} -`);
       lines.push('────────────────');
       lines.push(`✅ جمع کل فاکتور: ${formatMoney(inv.grandTotal)}`);
       lines.push(`وضعیت: ${inv.payStatus} (${inv.payMethod})`);
-      if (inv.tdsIn || inv.tdsOut) {
-        lines.push(`📊 تست سختی آب (TDS): قبل ${inv.tdsIn ? toFaDigits(inv.tdsIn) : '-'} ← بعد ${inv.tdsOut ? toFaDigits(inv.tdsOut) : '-'} ppm`);
-      }
-      if (inv.nextDueJalali) {
-        lines.push(`📅 موعد سرویس دوره‌ای بعدی: ${toFaDigits(inv.nextDueJalali)}`);
-      }
-      if (inv.techNote) {
-        lines.push(`📝 توضیح فنی: ${inv.techNote}`);
-      }
+      if (inv.tdsIn || inv.tdsOut) lines.push(`📊 تست سختی آب (TDS): قبل ${inv.tdsIn ? toFaDigits(inv.tdsIn) : '-'} ← بعد ${inv.tdsOut ? toFaDigits(inv.tdsOut) : '-'} ppm`);
+      if (inv.nextDueJalali) lines.push(`📅 موعد سرویس دوره‌ای بعدی: ${toFaDigits(inv.nextDueJalali)}`);
+      if (inv.techNote) lines.push(`📝 توضیح فنی: ${inv.techNote}`);
       lines.push('');
       lines.push(`با تشکر از اعتماد شما — ${s.brandName}`);
       lines.push(`📞 ${s.brandPhone}`);
@@ -2034,7 +2686,7 @@
       if (!inv) return;
       const text = buildInvoicePlainText(inv);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('متن فاکتور کپی شد'));
+        navigator.clipboard.writeText(text).then(() => showToast('متن کپی شد'));
       } else {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -2042,7 +2694,7 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast('متن فاکتور کپی شد');
+        showToast('متن کپی شد');
       }
     }
 
@@ -2058,8 +2710,7 @@
       if (!inv) return;
       const text = encodeURIComponent(buildInvoicePlainText(inv));
       const waPhone = normalizeIranPhoneForWA(inv.customerPhone);
-      const url = waPhone ? `https://wa.me/${waPhone}?text=${text}` : `https://wa.me/?text=${text}`;
-      window.open(url, '_blank');
+      window.open(waPhone ? `https://wa.me/${waPhone}?text=${text}` : `https://wa.me/?text=${text}`, '_blank');
     }
 
     function shareInvoiceSMS() {
@@ -2070,20 +2721,24 @@
       window.location.href = `sms:${phone}?body=${text}`;
     }
 
-    // ==================== HISTORY & REMINDERS ====================
+    // ==================== TAB 3: HISTORY & REMINDERS ====================
     function isDueSoon(inv) {
-      if (!inv.nextDueIso) return false;
-      const due = new Date(inv.nextDueIso + 'T00:00:00');
-      const now = new Date();
-      const diffDays = Math.ceil((due - now) / (1000 * 60 * 60 * 24));
+      if (inv.status === 'repair' || !inv.nextDueIso) return false;
+      const diffDays = Math.ceil((new Date(inv.nextDueIso + 'T00:00:00') - new Date()) / (1000 * 60 * 60 * 24));
       return diffDays <= 15;
     }
 
-    function updateDueBadge() {
-      const count = appState.invoices.filter(isDueSoon).length;
+    function updateBadges() {
+      const repairCount = appState.invoices.filter(i => i.status === 'repair').length;
+      const dueCount = appState.invoices.filter(isDueSoon).length;
+      const totalAlert = repairCount + dueCount;
+
+      const pillSpan = document.getElementById('repairCountPill');
+      if (pillSpan) pillSpan.textContent = toFaDigits(repairCount);
+
       const badge = document.getElementById('dueNavBadge');
-      if (count > 0) {
-        badge.textContent = toFaDigits(count);
+      if (totalAlert > 0) {
+        badge.textContent = toFaDigits(totalAlert);
         badge.style.display = 'flex';
       } else {
         badge.style.display = 'none';
@@ -2110,19 +2765,26 @@
       const idx = appState.invoices.findIndex(i => i.id === invId);
       if (idx === -1) return;
       const inv = appState.invoices[idx];
-      if (!confirm(`آیا از حذف فاکتور #${toFaDigits(inv.number)} (${inv.customerName}) مطمئن هستید؟`)) return;
-      if (inv.parts && inv.parts.length && confirm('آیا قطعات مصرف‌شده این فاکتور به موجودی انبار برگردد؟')) {
-        inv.parts.forEach(p => {
-          const item = getInvItem(p.code);
-          if (item) item.qty = (Number(item.qty) || 0) + (Number(p.qty) || 1);
-        });
+      if (!confirm(`آیا از حذف پرونده #${toFaDigits(inv.number)} (${inv.customerName}) مطمئن هستید؟`)) return;
+      if (inv.stockDeducted && inv.parts && inv.parts.length && confirm('آیا قطعات مصرف‌شده این فاکتور به موجودی انبار برگردد؟')) {
+        inv.parts.forEach(p => { const it = getInvItem(p.code); if (it) it.qty = (Number(it.qty) || 0) + (Number(p.qty) || 1); });
       }
       appState.invoices.splice(idx, 1);
       saveState();
-      populatePickers();
-      updateDueBadge();
+      populateAllPickers();
+      updateBadges();
       renderHistory();
-      showToast('فاکتور حذف شد');
+      showToast('پرونده حذف شد');
+    }
+
+    function sendRepairQuoteWhatsApp(invId) {
+      const inv = appState.invoices.find(i => i.id === invId);
+      if (!inv) return;
+      const s = appState.settings;
+      const est = inv.grandTotal > 0 ? formatMoney(inv.grandTotal) : (inv.custodyEstimate || 'طبق بررسی کارگاهی');
+      const msg = `با سلام و احترام ${inv.customerName} گرامی 🌿\nاز مجموعه ${s.brandName} پیام می‌دهیم.\nبررسی فنی «${inv.custodyItem || 'قطعه تحویلی'}» شما انجام شد.\n${inv.custodyFault ? 'علت ایراد: ' + inv.custodyFault + '\n' : ''}هزینه نهایی تعمیر، تست و نصب مجدد: ${est}\nدر صورت تأیید شما، تعمیر را آغاز کنیم تا پس از تست کامل، زمان نصب مجدد را هماهنگ نماییم.\n📞 ${s.brandPhone}`;
+      const waPhone = normalizeIranPhoneForWA(inv.customerPhone);
+      window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function sendReminderWhatsApp(invId) {
@@ -2131,66 +2793,81 @@
       const s = appState.settings;
       const msg = `با سلام و احترام ${inv.customerName} گرامی 🌿\nاز مجموعه ${s.brandName} تماس می‌گیریم. طبق سوابق سرویس قبلی (${toFaDigits(inv.dateJalali)})، زمان بررسی و تعویض دوره‌ای فیلترهای دستگاه تصفیه آب شما فرا رسیده است.\nدر صورت تمایل برای هماهنگی زمان حضور کارشناس و تست رایگان سختی آب (TDS)، لطفاً پاسخ دهید.\n📞 ${s.brandPhone}`;
       const waPhone = normalizeIranPhoneForWA(inv.customerPhone);
-      const url = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank');
+      window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function renderHistory() {
       const q = (document.getElementById('historySearch').value || '').trim().toLowerCase();
       let list = appState.invoices.slice();
 
+      if (currentHistoryFilter === 'repair') list = list.filter(i => i.status === 'repair');
       if (currentHistoryFilter === 'due') list = list.filter(isDueSoon);
-      if (currentHistoryFilter === 'unpaid') list = list.filter(i => i.payStatus !== 'پرداخت شده');
+      if (currentHistoryFilter === 'unpaid') list = list.filter(i => i.status !== 'repair' && i.payStatus !== 'پرداخت شده');
+      if (currentHistoryFilter === 'filter_only') list = list.filter(i => i.jobType === 'filter');
+
       if (q) {
         list = list.filter(i =>
           (i.customerName || '').toLowerCase().includes(q) ||
           (i.customerPhone || '').includes(q) ||
           (i.neighborhood || '').toLowerCase().includes(q) ||
+          (i.custodyItem || '').toLowerCase().includes(q) ||
           String(i.number).includes(q)
         );
       }
 
       const container = document.getElementById('historyList');
       if (!list.length) {
-        container.innerHTML = '<div class="card empty-state">هنوز سرویسی با این مشخصات ثبت نشده است.</div>';
+        container.innerHTML = '<div class="card empty-state">هنوز پرونده‌ای با این مشخصات ثبت نشده است.</div>';
         return;
       }
 
       container.innerHTML = list.map(inv => {
-        const paidBadge = inv.payStatus === 'پرداخت شده'
-          ? '<span class="badge badge-success">پرداخت شده</span>'
-          : '<span class="badge badge-warning">در انتظار پرداخت</span>';
+        const isRepair = inv.status === 'repair';
+        const typeBadge = inv.jobType === 'filter'
+          ? '<span class="badge badge-info">💧 سرویس فیلتر</span>'
+          : '<span class="badge badge-purple">🛠️ تعمیرات</span>';
+        const statusBadge = isRepair
+          ? '<span class="badge badge-purple">در حال تعمیر</span>'
+          : (inv.payStatus === 'پرداخت شده' ? '<span class="badge badge-success">پرداخت شده</span>' : '<span class="badge badge-warning">در انتظار پرداخت</span>');
         const dueBadge = isDueSoon(inv)
-          ? '<span class="badge badge-danger">⏰ سررسید سرویس</span>'
-          : (inv.nextDueJalali ? `<span class="badge badge-info">بعدی: ${toFaDigits(inv.nextDueJalali)}</span>` : '');
-        const itemsSummary = [
-          ...inv.parts.map(p => p.name),
-          ...inv.services.map(s => s.name)
-        ].join('، ');
+          ? '<span class="badge badge-danger">⏰ سررسید</span>'
+          : (!isRepair && inv.nextDueJalali ? `<span class="badge" style="background:#f1f5f9; color:#334155;">بعدی: ${toFaDigits(inv.nextDueJalali)}</span>` : '');
+
+        const itemsSummary = isRepair
+          ? `قطعه تحویلی: ${inv.custodyItem || '—'}${inv.custodyFault ? ' | ایراد: ' + inv.custodyFault : ''}`
+          : [...(inv.parts || []).map(p => p.name), ...(inv.services || []).map(s => s.name), ...(inv.repairs || []).map(r => r.name)].join('، ');
 
         return `
-          <div class="catalog-card">
+          <div class="catalog-card ${isRepair ? 'active-repair-card' : ''}">
             <div class="catalog-top">
               <div>
                 <div style="font-weight:800; font-size:14.5px;">${escapeHtml(inv.customerName)} <span style="font-size:11.5px; color:var(--muted);">#${toFaDigits(inv.number)}</span></div>
                 <div style="font-size:12px; color:var(--muted);">${escapeHtml(inv.neighborhood || '')} ${inv.address ? '— ' + escapeHtml(inv.address) : ''}</div>
               </div>
               <div style="text-align:left;">
-                <div style="font-weight:800; color:var(--primary); font-size:14px;">${formatMoney(inv.grandTotal)}</div>
+                <div style="font-weight:800; color:${isRepair ? 'var(--purple)' : 'var(--primary)'}; font-size:14px;">
+                  ${isRepair ? (inv.grandTotal > 0 ? formatMoney(inv.grandTotal) : (inv.custodyEstimate || 'در حال بررسی')) : formatMoney(inv.grandTotal)}
+                </div>
                 <div style="font-size:11px; color:var(--muted);">${toFaDigits(inv.dateJalali)}</div>
               </div>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-              ${paidBadge}
-              ${dueBadge}
-              <span class="badge" style="background:#f1f5f9; color:#334155;">سود: ${formatMoney(inv.netProfit)}</span>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px;">
+              ${typeBadge} ${statusBadge} ${dueBadge}
+              ${!isRepair ? `<span class="badge" style="background:#f1f5f9; color:#059669;">سود: ${formatMoney(inv.netProfit)}</span>` : ''}
             </div>
             <div style="font-size:12px; color:#334155; margin-bottom:10px;">${escapeHtml(itemsSummary)}</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" onclick="openInvoiceModal('${inv.id}')">🧾 فاکتور</button>
-              ${inv.customerPhone ? `<a class="btn btn-soft btn-sm" style="text-decoration:none;" href="tel:${escapeHtml(inv.customerPhone)}">📞 تماس</a>` : ''}
-              <button class="btn btn-success btn-sm" onclick="sendReminderWhatsApp('${inv.id}')">💬 یادآوری</button>
-              <button class="btn btn-outline btn-sm" onclick="toggleInvoicePaid('${inv.id}')">${inv.payStatus === 'پرداخت شده' ? 'ثبت بدهی' : 'تسویه شد'}</button>
+              ${isRepair ? `
+                <button class="btn btn-purple btn-sm" onclick="loadRecordForEdit('${inv.id}', 'completed')">✅ تکمیل و صدور فاکتور</button>
+                <button class="btn btn-outline-purple btn-sm" onclick="openInvoiceModal('${inv.id}')">📄 رسید امانت</button>
+                <button class="btn btn-success btn-sm" onclick="sendRepairQuoteWhatsApp('${inv.id}')">💬 اعلام هزینه</button>
+              ` : `
+                <button class="btn btn-primary btn-sm" onclick="openInvoiceModal('${inv.id}')">🧾 فاکتور</button>
+                <button class="btn btn-soft btn-sm" onclick="loadRecordForEdit('${inv.id}', 'completed')">✏️ ویرایش</button>
+                <button class="btn btn-success btn-sm" onclick="sendReminderWhatsApp('${inv.id}')">💬 یادآوری</button>
+                <button class="btn btn-outline btn-sm" onclick="toggleInvoicePaid('${inv.id}')">${inv.payStatus === 'پرداخت شده' ? 'ثبت بدهی' : 'تسویه شد'}</button>
+              `}
+              ${inv.customerPhone ? `<a class="btn btn-soft btn-sm" style="text-decoration:none;" href="tel:${escapeHtml(inv.customerPhone)}">📞</a>` : ''}
               <button class="remove-btn" style="margin-right:auto;" onclick="deleteInvoice('${inv.id}')">حذف</button>
             </div>
           </div>
@@ -2198,7 +2875,15 @@
       }).join('');
     }
 
-    // ==================== INVENTORY MANAGEMENT ====================
+    // ==================== TAB 4: MERGED INVENTORY & RATES ====================
+    function setCatalogSubTab(sub) {
+      currentCatalogSubTab = sub;
+      document.getElementById('catSubInvBtn').className = sub === 'inventory' ? 'seg-btn active' : 'seg-btn';
+      document.getElementById('catSubSrvBtn').className = sub === 'services' ? 'seg-btn active' : 'seg-btn';
+      document.getElementById('catalog-inventory-pane').style.display = sub === 'inventory' ? 'block' : 'none';
+      document.getElementById('catalog-services-pane').style.display = sub === 'services' ? 'block' : 'none';
+    }
+
     function setInvFilter(filter, btn) {
       currentInvFilter = filter;
       document.querySelectorAll('#invFilters .pill').forEach(b => b.classList.remove('active'));
@@ -2211,16 +2896,15 @@
       if (!item) return;
       item.qty = Math.max(0, (Number(item.qty) || 0) + delta);
       saveState();
-      populatePickers();
+      populateAllPickers();
       renderInventory();
     }
 
     function openInventoryModal(code) {
       const isEdit = Boolean(code);
-      document.getElementById('invModalTitle').textContent = isEdit ? 'ویرایش قطعه انبار' : 'افزودن قطعه جدید به انبار';
+      document.getElementById('invModalTitle').textContent = isEdit ? 'ویرایش قطعه انبار' : 'افزودن قطعه جدید';
       document.getElementById('editInvOrigCode').value = code || '';
       document.getElementById('deleteInvBtn').style.display = isEdit ? 'inline-flex' : 'none';
-
       if (isEdit) {
         const item = getInvItem(code);
         document.getElementById('editInvCode').value = item.code;
@@ -2230,8 +2914,8 @@
         document.getElementById('editInvBuy').value = item.buyPrice;
         document.getElementById('editInvSell').value = item.sellPrice;
       } else {
-        document.getElementById('editInvCode').value = 'A-' + (appState.inventory.length + 1);
-        document.getElementById('editInvCat').value = 'acc';
+        document.getElementById('editInvCode').value = 'P-' + pad2(appState.inventory.length + 1);
+        document.getElementById('editInvCat').value = 'part';
         document.getElementById('editInvName').value = '';
         document.getElementById('editInvQty').value = 1;
         document.getElementById('editInvBuy').value = 0;
@@ -2248,33 +2932,19 @@
       const qty = Math.max(0, Number(document.getElementById('editInvQty').value) || 0);
       const buyPrice = Math.max(0, Number(document.getElementById('editInvBuy').value) || 0);
       const sellPrice = Math.max(0, Number(document.getElementById('editInvSell').value) || 0);
-
-      if (!code || !name) {
-        showToast('کد و نام قطعه را وارد کنید');
-        return;
-      }
+      if (!code || !name) { showToast('کد و نام قطعه را وارد کنید'); return; }
 
       if (origCode) {
         const item = getInvItem(origCode);
-        if (item) {
-          item.code = code;
-          item.name = name;
-          item.category = category;
-          item.qty = qty;
-          item.buyPrice = buyPrice;
-          item.sellPrice = sellPrice;
-        }
+        if (item) { item.code = code; item.name = name; item.category = category; item.qty = qty; item.buyPrice = buyPrice; item.sellPrice = sellPrice; }
       } else {
-        if (getInvItem(code)) {
-          showToast('این کد کالا تکراری است');
-          return;
-        }
+        if (getInvItem(code)) { showToast('این کد کالا تکراری است'); return; }
         appState.inventory.push({ code, category, name, qty, buyPrice, sellPrice });
       }
-
       saveState();
-      populatePickers();
-      renderPresets();
+      populateAllPickers();
+      renderFilterPresets();
+      renderRepairPresets();
       renderInventory();
       closeModal('inventoryModal');
       showToast('انبار به‌روزرسانی شد');
@@ -2282,44 +2952,45 @@
 
     function deleteInventoryItem() {
       const origCode = document.getElementById('editInvOrigCode').value;
-      if (!origCode) return;
-      if (!confirm('آیا از حذف این کالا از انبار مطمئن هستید؟')) return;
+      if (!origCode || !confirm('آیا از حذف این کالا مطمئن هستید؟')) return;
       appState.inventory = appState.inventory.filter(i => i.code !== origCode);
       saveState();
-      populatePickers();
-      renderPresets();
+      populateAllPickers();
+      renderFilterPresets();
+      renderRepairPresets();
       renderInventory();
       closeModal('inventoryModal');
       showToast('کالا حذف شد');
     }
 
     function renderInventory() {
-      let totalVal = 0;
-      let lowCount = 0;
+      let totalVal = 0, lowCount = 0;
       appState.inventory.forEach(i => {
         totalVal += (Number(i.qty) || 0) * (Number(i.buyPrice) || 0);
-        if ((Number(i.qty) || 0) <= 2) lowCount++;
+        if ((Number(i.qty) || 0) > 0 && (Number(i.qty) || 0) <= 2) lowCount++;
       });
       document.getElementById('invTotalValue').textContent = formatMoney(totalVal);
       document.getElementById('invLowCount').textContent = toFaDigits(lowCount) + ' قلم';
 
+      const q = (document.getElementById('invSearch')?.value || '').trim().toLowerCase();
       let list = appState.inventory.slice();
-      if (currentInvFilter === 'low') list = list.filter(i => (Number(i.qty) || 0) <= 2);
+      if (currentInvFilter === 'instock') list = list.filter(i => (Number(i.qty) || 0) > 0);
+      else if (currentInvFilter === 'low') list = list.filter(i => (Number(i.qty) || 0) <= 2);
       else if (currentInvFilter !== 'all') list = list.filter(i => i.category === currentInvFilter);
+      if (q) list = list.filter(i => (i.name || '').toLowerCase().includes(q) || (i.code || '').toLowerCase().includes(q));
 
       const container = document.getElementById('inventoryList');
+      if (!list.length) { container.innerHTML = '<div class="card empty-state">قطعه‌ای با این جست‌وجو پیدا نشد.</div>'; return; }
+
       container.innerHTML = list.map(i => {
         const profit = (Number(i.sellPrice) || 0) - (Number(i.buyPrice) || 0);
         const stockBadge = i.qty === 0
-          ? '<span class="badge badge-danger">ناموجود</span>'
-          : (i.qty <= 2 ? '<span class="badge badge-warning">سفارش مجدد</span>' : '<span class="badge badge-success">مناسب</span>');
+          ? '<span class="badge badge-info">سفارشی (۰)</span>'
+          : (i.qty <= 2 ? '<span class="badge badge-warning">سفارش مجدد</span>' : '<span class="badge badge-success">موجود</span>');
         return `
           <div class="catalog-card">
             <div class="catalog-top">
-              <div>
-                <span class="line-item-code">${escapeHtml(i.code)}</span>
-                <strong style="font-size:13.5px;">${escapeHtml(i.name)}</strong>
-              </div>
+              <div><span class="line-item-code">${escapeHtml(i.code)}</span><strong style="font-size:13.5px;">${escapeHtml(i.name)}</strong></div>
               ${stockBadge}
             </div>
             <div class="catalog-meta">
@@ -2333,28 +3004,35 @@
                 <span class="qty-val">${toFaDigits(i.qty)}</span>
                 <button class="qty-btn" onclick="adjustStock('${escapeHtml(i.code)}', -1)">-</button>
               </div>
-              <button class="btn btn-outline btn-sm" onclick="openInventoryModal('${escapeHtml(i.code)}')">✏️ ویرایش قیمت / موجودی</button>
+              <button class="btn btn-outline btn-sm" onclick="openInventoryModal('${escapeHtml(i.code)}')">✏️ ویرایش</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // ==================== SERVICE FEES MANAGEMENT (DEDICATED TAB) ====================
+    function setSrvFilter(filter, btn) {
+      currentSrvFilter = filter;
+      document.querySelectorAll('#srvFilters .pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderServicesTab();
+    }
+
     function openServiceModal(code) {
       const isEdit = Boolean(code);
-      document.getElementById('srvModalTitle').textContent = isEdit ? 'ویرایش اجرت سرویس' : 'افزودن اجرت جدید';
+      document.getElementById('srvModalTitle').textContent = isEdit ? 'ویرایش اجرت' : 'افزودن اجرت جدید';
       document.getElementById('editSrvOrigCode').value = code || '';
       document.getElementById('deleteSrvBtn').style.display = isEdit ? 'inline-flex' : 'none';
-
       if (isEdit) {
         const srv = getSrvItem(code);
         document.getElementById('editSrvCode').value = srv.code;
+        document.getElementById('editSrvCat').value = srv.category || 'repair';
         document.getElementById('editSrvName').value = srv.name;
         document.getElementById('editSrvPrice').value = srv.price;
         document.getElementById('editSrvDesc').value = srv.desc || '';
       } else {
         document.getElementById('editSrvCode').value = 'S-' + pad2(appState.services.length + 1);
+        document.getElementById('editSrvCat').value = 'repair';
         document.getElementById('editSrvName').value = '';
         document.getElementById('editSrvPrice').value = 500000;
         document.getElementById('editSrvDesc').value = '';
@@ -2365,34 +3043,23 @@
     function saveServiceItem() {
       const origCode = document.getElementById('editSrvOrigCode').value;
       const code = document.getElementById('editSrvCode').value.trim();
+      const category = document.getElementById('editSrvCat').value;
       const name = document.getElementById('editSrvName').value.trim();
       const price = Math.max(0, Number(document.getElementById('editSrvPrice').value) || 0);
       const desc = document.getElementById('editSrvDesc').value.trim();
-
-      if (!code || !name) {
-        showToast('کد و عنوان اجرت را وارد کنید');
-        return;
-      }
+      if (!code || !name) { showToast('کد و عنوان اجرت را وارد کنید'); return; }
 
       if (origCode) {
         const srv = getSrvItem(origCode);
-        if (srv) {
-          srv.code = code;
-          srv.name = name;
-          srv.price = price;
-          srv.desc = desc;
-        }
+        if (srv) { srv.code = code; srv.category = category; srv.name = name; srv.price = price; srv.desc = desc; }
       } else {
-        if (getSrvItem(code)) {
-          showToast('این کد خدمت تکراری است');
-          return;
-        }
-        appState.services.push({ code, name, price, desc });
+        if (getSrvItem(code)) { showToast('این کد خدمت تکراری است'); return; }
+        appState.services.push({ code, category, name, price, desc });
       }
-
       saveState();
-      populatePickers();
-      renderPresets();
+      populateAllPickers();
+      renderFilterPresets();
+      renderRepairPresets();
       renderServicesTab();
       closeModal('serviceModal');
       showToast('تعرفه اجرت ذخیره شد');
@@ -2400,70 +3067,107 @@
 
     function deleteServiceItem() {
       const origCode = document.getElementById('editSrvOrigCode').value;
-      if (!origCode) return;
-      if (!confirm('آیا از حذف این اجرت مطمئن هستید؟')) return;
+      if (!origCode || !confirm('آیا از حذف این اجرت مطمئن هستید؟')) return;
       appState.services = appState.services.filter(s => s.code !== origCode);
       saveState();
-      populatePickers();
-      renderPresets();
+      populateAllPickers();
+      renderFilterPresets();
+      renderRepairPresets();
       renderServicesTab();
       closeModal('serviceModal');
       showToast('اجرت حذف شد');
     }
 
     function renderServicesTab() {
+      const q = (document.getElementById('srvSearch')?.value || '').trim().toLowerCase();
+      let list = appState.services.slice();
+      if (currentSrvFilter !== 'all') list = list.filter(s => (s.category || 'repair') === currentSrvFilter);
+      if (q) list = list.filter(s => (s.name || '').toLowerCase().includes(q) || (s.desc || '').toLowerCase().includes(q) || (s.code || '').toLowerCase().includes(q));
+
       const container = document.getElementById('servicesList');
-      container.innerHTML = appState.services.map(s => `
-        <div class="catalog-card">
-          <div class="catalog-top">
-            <div>
-              <span class="line-item-code">${escapeHtml(s.code)}</span>
-              <strong style="font-size:13.5px;">${escapeHtml(s.name)}</strong>
-              ${s.desc ? `<div style="font-size:11.5px; color:var(--muted); margin-top:3px;">${escapeHtml(s.desc)}</div>` : ''}
+      if (!list.length) { container.innerHTML = '<div class="card empty-state">اجرتی با این جست‌وجو پیدا نشد.</div>'; return; }
+
+      const catLabels = { service: 'سرویس فیلتر', repair: 'تعمیر رایج', install: 'نصب / بازسازی' };
+      const catBadges = { service: 'badge-info', repair: 'badge-purple', install: 'badge-success' };
+
+      container.innerHTML = list.map(s => {
+        const cat = s.category || 'repair';
+        return `
+          <div class="catalog-card">
+            <div class="catalog-top">
+              <div>
+                <span class="line-item-code">${escapeHtml(s.code)}</span>
+                <strong style="font-size:13.5px;">${escapeHtml(s.name)}</strong>
+                ${s.desc ? `<div style="font-size:11.5px; color:var(--muted); margin-top:3px;">${escapeHtml(s.desc)}</div>` : ''}
+              </div>
+              <span class="badge ${catBadges[cat] || 'badge-info'}">${catLabels[cat] || 'تعمیر'}</span>
+            </div>
+            <div class="catalog-actions" style="padding-top:6px; border-top:1px solid #f1f5f9;">
+              <strong style="font-size:15px; color:var(--primary);">${formatMoney(s.price)}</strong>
+              <button class="btn btn-outline btn-sm" onclick="openServiceModal('${escapeHtml(s.code)}')">✏️ تغییر مبلغ</button>
             </div>
           </div>
-          <div class="catalog-actions" style="padding-top:6px; border-top:1px solid #f1f5f9;">
-            <strong style="font-size:15px; color:var(--primary);">${formatMoney(s.price)}</strong>
-            <button class="btn btn-outline btn-sm" onclick="openServiceModal('${escapeHtml(s.code)}')">✏️ تغییر مبلغ</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    // ==================== QUICK PRICE TABLE & DASHBOARD ====================
+    // ==================== TAB 5: DASHBOARD & QUICK PRICE CARD ====================
     function buildQuickPriceTableHtml() {
-      const rows = [
-        { title: 'سرویس ۳ فیلتر پیش‌تصفیه (۱ تا ۳)', note: 'فیلتر + شست‌وشو + TDS', total: calcPresetTotal(PRESETS[0]) },
-        { title: 'سرویس کامل فیلترها (۱ تا ۶)', note: 'بدون ممبران', total: calcPresetTotal(PRESETS[1]) },
-        { title: 'تعویض ممبران جوی‌واتر (تکی)', note: 'ممبران اصلی + اجرت + TDS', total: calcPresetTotal(PRESETS[2]) },
-        { title: 'سرویس کامل ۱ تا ۶ + ممبران', note: 'اجرت ۵۰۰ تومنی ممبران رایگان', total: calcPresetTotal(PRESETS[3]) },
-        { title: 'تعویض ترانس 24V (قطعه + اجرت)', note: 'P-01 + S-05', total: (getInvItem('P-01')?.sellPrice || 0) + (getSrvItem('S-05')?.price || 0) },
-        { title: 'تعویض شیر برقی ۲۴ ولت', note: 'P-05 + S-05', total: (getInvItem('P-05')?.sellPrice || 0) + (getSrvItem('S-05')?.price || 0) },
-        { title: 'تعویض سوئیچ فشار (بالا/پایین)', note: 'P-02/03 + S-05', total: (getInvItem('P-02')?.sellPrice || 0) + (getSrvItem('S-05')?.price || 0) },
-        { title: 'تعویض سیم‌کشی کامل', note: 'P-04 + S-05', total: (getInvItem('P-04')?.sellPrice || 0) + (getSrvItem('S-05')?.price || 0) },
-        { title: 'نصب کامل دستگاه جدید', note: 'اجرت نصب', total: getSrvItem('S-07')?.price || 0 },
-        { title: 'جابه‌جایی کامل دستگاه', note: 'اجرت جابه‌جایی', total: getSrvItem('S-09')?.price || 0 },
-        { title: 'رفع نشتی / عیب برقی (اجرت پایه)', note: 'بدون قطعه', total: getSrvItem('S-08')?.price || 0 },
-        { title: 'تنظیم باد مخزن و هواگیری', note: 'سرویس در محل', total: getSrvItem('S-04')?.price || 0 },
-        { title: 'کارشناسی و انصراف از سرویس', note: 'ایاب‌وذهاب', total: getSrvItem('S-06')?.price || 0 }
+      const pVal = code => Number(getInvItem(code)?.sellPrice) || 0;
+      const sVal = code => Number(getSrvItem(code)?.price) || 0;
+
+      const sections = [
+        {
+          header: '💧 سرویس فیلتر و یخچال ساید',
+          rows: [
+            { title: 'سرویس ۳ فیلتر پیش‌تصفیه (۱ تا ۳)', note: 'فیلتر + شست‌وشو + TDS + اجرت', total: pVal('F-01') + sVal('S-01') },
+            { title: 'سرویس کامل فیلترها (۱ تا ۶)', note: 'پیش‌تصفیه + پست‌کربن و مینرال', total: pVal('F-01') + pVal('F-02') + sVal('S-02') },
+            { title: 'تعویض ممبران جوی‌واتر (تکی)', note: 'ممبران اصلی + اجرت + TDS', total: pVal('F-03') + sVal('S-03') },
+            { title: 'سرویس کامل ۱ تا ۶ + ممبران', note: 'اجرت ۵۰۰ تومنی ممبران رایگان', total: pVal('F-01') + pVal('F-02') + pVal('F-03') + sVal('S-02') },
+            { title: 'فیلتر مرحله ۷ قلیایی (قطعه + نصب)', note: 'F-04 + S-21', total: pVal('F-04') + sVal('S-21') },
+            { title: 'تعویض فیلتر بیرونی یخچال ساید', note: 'F-06 + S-21', total: pVal('F-06') + sVal('S-21') }
+          ]
+        },
+        {
+          header: '🛠️ تعمیرات رایج پمپ، برق، پساب و نشتی',
+          rows: [
+            { title: 'رفع یکسره کار کردن / قطع نشدن پساب', note: 'S-17 (بدون قطعه)', total: sVal('S-17') },
+            { title: 'تعویض شیر چهارراهی (قطعه + اجرت)', note: 'P-12 + S-24', total: pVal('P-12') + sVal('S-24') },
+            { title: 'تعویض شیر برقی ۲۴ ولت (قطعه + اجرت)', note: 'P-05 + S-05', total: pVal('P-05') + sVal('S-05') },
+            { title: 'تعویض ترانس الکترونیکی / سیمی', note: 'سیمی: ' + formatNumFa(pVal('P-11') + sVal('S-05')) + ' | الکترونیکی:', total: pVal('P-01') + sVal('S-05') },
+            { title: 'تعویض سوئیچ فشار بالا یا پایین', note: 'P-02/03 + S-05', total: pVal('P-02') + sVal('S-05') },
+            { title: 'عیب‌یابی و تعمیر کارگاهی پمپ (۲ مراجعه)', note: 'S-11 + S-12 (جدای از سیم‌پیچی)', total: sVal('S-11') + sVal('S-12') },
+            { title: 'تعویض کلگی / هد پمپ (قطعه + اجرت)', note: 'P-06 + S-13', total: pVal('P-06') + sVal('S-13') },
+            { title: 'تعویض پمپ نو ایرانی / تایوانی اصل', note: 'ایرانی: ' + formatNumFa(pVal('P-07') + sVal('S-14')) + ' | تایوانی:', total: pVal('P-08') + sVal('S-14') },
+            { title: 'رفع صدا و لرزش پمپ و هواگیری', note: 'S-18', total: sVal('S-18') },
+            { title: 'تعویض مخزن ۴ گالن ایرانی / وارداتی', note: 'ایرانی: ' + formatNumFa(pVal('P-09') + sVal('S-15')) + ' | وارداتی:', total: pVal('P-10') + sVal('S-15') },
+            { title: 'تعویض شیر برداشت / هوزینگ مرحله ۱', note: 'شیر: ' + formatNumFa(pVal('A-13') + sVal('S-15')) + ' | هوزینگ ۱:', total: pVal('A-14') + sVal('S-15') },
+            { title: 'تنظیم باد مخزن و هواگیری', note: 'S-04', total: sVal('S-04') }
+          ]
+        },
+        {
+          header: '⚙️ نصب، ساید، ضدعفونی و بازسازی',
+          rows: [
+            { title: 'نصب کامل دستگاه جدید', note: 'S-07', total: sVal('S-07') },
+            { title: 'جابه‌جایی کامل دستگاه', note: 'S-09', total: sVal('S-09') },
+            { title: 'اتصال تصفیه آب به یخچال ساید', note: 'A-06 + S-20', total: pVal('A-06') + sVal('S-20') },
+            { title: 'ضدعفونی و رسوب‌زدایی کامل', note: 'S-19', total: sVal('S-19') },
+            { title: 'نوسازی کامل شیلنگ‌کشی و اتصالات', note: 'A-20 + S-22', total: pVal('A-20') + sVal('S-22') },
+            { title: 'تعویض شاسی فلزی زنگ‌زده و بازسازی', note: 'P-15 + S-23', total: pVal('P-15') + sVal('S-23') },
+            { title: 'کارشناسی و ایاب‌وذهاب (انصراف)', note: 'S-06', total: sVal('S-06') }
+          ]
+        }
       ];
 
-      return `
-        <thead>
-          <tr>
-            <th>خدمت / تعمیر</th>
-            <th style="text-align:left;">قیمت نهایی</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.map(r => `
-            <tr>
-              <td><strong>${r.title}</strong><div style="font-size:11px; color:var(--muted);">${r.note}</div></td>
-              <td class="num">${formatMoney(r.total)}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      `;
+      let bodyHtml = '';
+      sections.forEach(sec => {
+        bodyHtml += `<tr class="section-row"><td colspan="2">${sec.header}</td></tr>`;
+        sec.rows.forEach(r => {
+          bodyHtml += `<tr><td><strong>${r.title}</strong><div style="font-size:11px; color:var(--muted);">${r.note}</div></td><td class="num">${formatMoney(r.total)}</td></tr>`;
+        });
+      });
+
+      return `<thead><tr><th>خدمت / تعمیر</th><th style="text-align:left;">قیمت نهایی</th></tr></thead><tbody>${bodyHtml}</tbody>`;
     }
 
     function openQuickPriceModal() {
@@ -2472,21 +3176,17 @@
     }
 
     function renderDashboard() {
-      let paidRev = 0, pendingRev = 0, netProfit = 0;
+      let paidRev = 0, pendingRev = 0, netProfit = 0, activeRepairs = 0;
       appState.invoices.forEach(inv => {
-        if (inv.payStatus === 'پرداخت شده') {
-          paidRev += Number(inv.grandTotal) || 0;
-          netProfit += Number(inv.netProfit) || 0;
-        } else {
-          pendingRev += Number(inv.grandTotal) || 0;
-        }
+        if (inv.status === 'repair') activeRepairs++;
+        else if (inv.payStatus === 'پرداخت شده') { paidRev += Number(inv.grandTotal) || 0; netProfit += Number(inv.netProfit) || 0; }
+        else pendingRev += Number(inv.grandTotal) || 0;
       });
       document.getElementById('kpiPaidRevenue').textContent = formatMoney(paidRev);
       document.getElementById('kpiNetProfit').textContent = formatMoney(netProfit);
       document.getElementById('kpiPendingRevenue').textContent = formatMoney(pendingRev);
-      document.getElementById('kpiInvoiceCount').textContent = toFaDigits(appState.invoices.length) + ' فاکتور';
+      document.getElementById('kpiActiveRepairs').textContent = toFaDigits(activeRepairs) + ' پرونده';
       document.getElementById('dashboardQuickPrices').innerHTML = buildQuickPriceTableHtml();
-
       document.getElementById('setBrandName').value = appState.settings.brandName;
       document.getElementById('setBrandPhone').value = appState.settings.brandPhone;
       document.getElementById('setBrandArea').value = appState.settings.brandArea;
@@ -2497,18 +3197,12 @@
       appState.settings.brandPhone = document.getElementById('setBrandPhone').value.trim() || DEFAULT_SETTINGS.brandPhone;
       appState.settings.brandArea = document.getElementById('setBrandArea').value.trim() || DEFAULT_SETTINGS.brandArea;
       saveState();
-      applyBrandHeader();
+      document.getElementById('headerBrandName').textContent = appState.settings.brandName;
       showToast('تنظیمات سربرگ ذخیره شد');
     }
 
-    function applyBrandHeader() {
-      document.getElementById('headerBrandName').textContent = appState.settings.brandName;
-    }
-
-    // ==================== BACKUP, RESTORE & CSV EXPORT ====================
     function exportBackupJSON() {
-      const dataStr = JSON.stringify(appState, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `servisyar-backup-${dateToJalaliStr(new Date()).replace(/\//g, '-')}.json`;
@@ -2525,6 +3219,7 @@
           const parsed = JSON.parse(e.target.result);
           if (!parsed.inventory || !parsed.services) throw new Error('invalid');
           appState = {
+            schemaVersion: SCHEMA_VERSION,
             settings: Object.assign(clone(DEFAULT_SETTINGS), parsed.settings || {}),
             inventory: parsed.inventory,
             services: parsed.services,
@@ -2534,76 +3229,74 @@
           saveState();
           initUI();
           showToast('اطلاعات با موفقیت بازیابی شد');
-        } catch (err) {
-          showToast('فایل پشتیبان معتبر نیست');
-        }
+        } catch (err) { showToast('فایل پشتیبان معتبر نیست'); }
       };
       reader.readAsText(file);
       evt.target.value = '';
     }
 
     function exportInvoicesCSV() {
-      if (!appState.invoices.length) {
-        showToast('هنوز فاکتوری برای خروجی وجود ندارد');
-        return;
-      }
-      const headers = ['شماره فاکتور','تاریخ','نام مشتری','شماره تماس','محدوده','آدرس','مدل دستگاه','TDS قبل','TDS بعد','شرح اقلام و خدمات','جمع قطعات','جمع اجرت','تخفیف','جمع کل فاکتور','سود خالص','وضعیت پرداخت','نحوه پرداخت','سررسید بعدی'];
+      if (!appState.invoices.length) { showToast('هنوز پرونده‌ای برای خروجی وجود ندارد'); return; }
+      const headers = ['شماره','بخش','وضعیت پرونده','تاریخ','نام مشتری','شماره تماس','محدوده','آدرس','مدل دستگاه','TDS قبل','TDS بعد','شرح اقلام و خدمات','جمع قطعات','جمع اجرت','جمع کارگاهی','هزینه کارگاهی','تخفیف','جمع کل','سود خالص واقعی','وضعیت پرداخت','نحوه پرداخت','سررسید بعدی'];
       const rows = appState.invoices.map(inv => {
-        const desc = [...inv.parts.map(p => `${p.name} x${p.qty}`), ...inv.services.map(s => s.name)].join(' | ');
+        const desc = [...(inv.parts || []).map(p => `${p.name} x${p.qty}`), ...(inv.services || []).map(s => s.name), ...(inv.repairs || []).map(r => r.name)].join(' | ');
         return [
-          inv.number, inv.dateJalali, inv.customerName, inv.customerPhone, inv.neighborhood, inv.address,
-          inv.deviceModel, inv.tdsIn, inv.tdsOut, desc, inv.partsSell, inv.servicesTotal, inv.discount,
-          inv.grandTotal, inv.netProfit, inv.payStatus, inv.payMethod, inv.nextDueJalali
+          inv.number, inv.jobType === 'filter' ? 'سرویس فیلتر' : 'تعمیرات',
+          inv.status === 'repair' ? 'در حال تعمیر' : 'فاکتور نهایی',
+          inv.dateJalali, inv.customerName, inv.customerPhone, inv.neighborhood, inv.address,
+          inv.deviceModel, inv.tdsIn, inv.tdsOut, desc, inv.partsSell || 0, inv.servicesTotal || 0,
+          inv.repairsSell || 0, inv.repairsCost || 0, inv.discount || 0,
+          inv.grandTotal || 0, inv.netProfit || 0, inv.payStatus, inv.payMethod, inv.nextDueJalali || ''
         ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
       });
       const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       a.download = `servisyar-invoices-${dateToJalaliStr(new Date()).replace(/\//g, '-')}.csv`;
       a.click();
       showToast('فایل اکسل (CSV) دانلود شد');
     }
 
     function resetPricesOnly() {
-      if (!confirm('آیا قیمت فروش قطعات و نرخ اجرت‌ها به تعرفه نهایی و استاندارد بازنشانی شود؟ (سوابق مشتریان و تعداد موجودی انبار شما حفظ می‌شود)')) return;
+      if (!confirm('آیا تمام قطعات و تعرفه‌های اجرت با نرخ بازار ۱۴۰۵ همگام‌سازی شود؟ (سوابق مشتریان و تعداد موجودی انبار حفظ می‌شود)')) return;
       DEFAULT_INVENTORY.forEach(def => {
         const existing = getInvItem(def.code);
-        if (existing) {
-          existing.buyPrice = def.buyPrice;
-          existing.sellPrice = def.sellPrice;
-          existing.name = def.name;
-        } else {
-          appState.inventory.push(clone(def));
-        }
+        if (existing) { existing.buyPrice = def.buyPrice; existing.sellPrice = def.sellPrice; existing.name = def.name; existing.category = def.category; }
+        else appState.inventory.push(clone(def));
       });
       appState.services = clone(DEFAULT_SERVICES);
+      appState.schemaVersion = SCHEMA_VERSION;
       saveState();
       initUI();
-      showToast('تمامی نرخ‌ها به تعرفه نهایی هماهنگ شد');
+      showToast('تمام نرخ‌ها همگام‌سازی شد');
     }
 
     // ==================== INIT ====================
     function initUI() {
-      applyBrandHeader();
+      document.getElementById('headerBrandName').textContent = appState.settings.brandName;
       const todayJalali = dateToJalaliStr(new Date());
-      document.getElementById('invoiceTodayBadge').textContent = 'امروز: ' + toFaDigits(todayJalali);
-      document.getElementById('serviceDate').value = todayJalali;
-      renderNeighborhoodChips();
-      populatePickers();
-      renderPresets();
-      renderDraftParts();
-      renderDraftServices();
-      recalcInvoiceTotals();
-      updateDueBadge();
+      document.getElementById('filterTodayBadge').textContent = 'امروز: ' + toFaDigits(todayJalali);
+      document.getElementById('repairTodayBadge').textContent = 'امروز: ' + toFaDigits(todayJalali);
+      document.getElementById('fServiceDate').value = todayJalali;
+      document.getElementById('rServiceDate').value = todayJalali;
+
+      renderFilterNeighborhoods();
+      renderRepairNeighborhoods();
+      populateAllPickers();
+      renderFilterPresets();
+      renderRepairPresets();
+      renderFilterLines();
+      renderRepairParts();
+      renderRepairServices();
+      renderWorkshopLines();
+      recalcFilterTotals();
+      recalcRepairTotals();
+      updateBadges();
       renderDashboard();
     }
 
-    // Close modals when tapping backdrop
     document.querySelectorAll('.modal-backdrop').forEach(el => {
-      el.addEventListener('click', e => {
-        if (e.target === el) el.classList.remove('open');
-      });
+      el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
     });
 
     initUI();
