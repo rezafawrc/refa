@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ServisYar PWA Build 7.0 (Enhanced Invoice Header: Date/Time, Card Number, Warranty, Technician + Easy Custody Receipt) -->
+<!-- ServisYar PWA Build 8.0 (Deposit / Advance Payment + Remaining Balance + Accurate Accounting) -->
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -1050,6 +1050,10 @@
             <label for="rCustodyEta">زمان تحویل تقریبی</label>
             <input type="text" id="rCustodyEta" value="۲۴ تا ۴۸ ساعت کاری" />
           </div>
+          <div class="form-group full">
+            <label for="rCustodyDeposit">💵 بیعانه دریافتی از مشتری (تومان — اختیاری)</label>
+            <input type="number" id="rCustodyDeposit" value="0" min="0" step="50000" inputmode="numeric" placeholder="مثلاً: 500000" oninput="syncDepositInputs('custody', this.value)" />
+          </div>
         </div>
         <p style="margin:8px 0 0; font-size:11.5px; color:#5b21b6;">
           با ثبت در این حالت، <strong>رسید امانت</strong> صادر می‌شود و از انبار چیزی کم نمی‌شود. بعد از اتمام تعمیر از تب «سوابق» با یک دکمه همین پرونده را به فاکتور نهایی تبدیل کنید.
@@ -1183,6 +1187,10 @@
             <label for="rExtraFee">ایاب‌وذهاب / اضافی (تومان)</label>
             <input type="number" id="rExtraFee" value="0" min="0" step="10000" inputmode="numeric" oninput="recalcRepairTotals()" />
           </div>
+          <div class="form-group full">
+            <label for="rDeposit">💵 بیعانه دریافت‌شده (تومان — کسر خودکار از مانده فاکتور)</label>
+            <input type="number" id="rDeposit" value="0" min="0" step="50000" inputmode="numeric" placeholder="0" oninput="syncDepositInputs('payment', this.value)" />
+          </div>
           <div class="form-group">
             <label for="rPayMethod">نحوه پرداخت</label>
             <select id="rPayMethod">
@@ -1239,6 +1247,14 @@
         <div class="summary-row" id="rSumAdjRow" style="display:none;">
           <span>تخفیف / هزینه اضافی:</span>
           <strong id="rSumAdj">۰ تومان</strong>
+        </div>
+        <div class="summary-row" id="rSumSubtotalRow" style="display:none; padding-top:5px; border-top:1px solid rgba(255,255,255,0.2);">
+          <span>جمع کل فاکتور:</span>
+          <strong id="rSumSubtotal">۰ تومان</strong>
+        </div>
+        <div class="summary-row" id="rSumDepositRow" style="display:none; color:#bbf7d0;">
+          <span id="rSumDepositLabel">کسر بیعانه دریافتی:</span>
+          <strong id="rSumDeposit">۰ تومان</strong>
         </div>
         <div class="summary-total">
           <span id="rSumGrandLabel">مبلغ قابل پرداخت:</span>
@@ -1350,6 +1366,7 @@
         <div class="kpi-card">
           <div class="kpi-label">پرونده‌های در حال تعمیر</div>
           <div class="kpi-value purple" id="kpiActiveRepairs">۰ پرونده</div>
+          <div id="kpiActiveDeposits" style="font-size:11px; color:var(--success); font-weight:700; margin-top:2px; display:none;"></div>
         </div>
       </div>
 
@@ -2218,7 +2235,9 @@
         repairsCost: 0,
         discount: c.discount,
         extraFee: c.extraFee,
+        deposit: 0,
         grandTotal: c.grandTotal,
+        remainingDue: c.grandTotal,
         netProfit: c.netProfit,
         payMethod: document.getElementById('fPayMethod').value,
         payStatus: document.getElementById('fPayStatus').value,
@@ -2267,6 +2286,7 @@
         submitBtn.className = 'btn btn-success btn-block';
         submitBtn.textContent = rEditId ? '✅ تکمیل پرونده، کسر از انبار و صدور فاکتور' : '✅ ثبت تعمیر، کسر از انبار و صدور فاکتور';
       }
+      if (typeof recalcRepairTotals === 'function') recalcRepairTotals();
     }
 
     function setRepairPresetGroup(grp) {
@@ -2455,6 +2475,19 @@
       `).join('');
     }
 
+    function syncDepositInputs(source, val) {
+      const cleanVal = val === '' ? '' : Math.max(0, Number(val) || 0);
+      const cEl = document.getElementById('rCustodyDeposit');
+      const pEl = document.getElementById('rDeposit');
+      if (source === 'custody' && pEl) pEl.value = cleanVal;
+      else if (source === 'payment' && cEl) cEl.value = cleanVal;
+      else {
+        if (cEl) cEl.value = cleanVal;
+        if (pEl) pEl.value = cleanVal;
+      }
+      recalcRepairTotals();
+    }
+
     function calcRepairNumbers() {
       let partsSell = 0, partsBuy = 0, servicesTotal = 0, repairsSell = 0, repairsCost = 0;
       rParts.forEach(p => { partsSell += (Number(p.sellPrice) || 0) * (Number(p.qty) || 1); partsBuy += (Number(p.buyPrice) || 0) * (Number(p.qty) || 1); });
@@ -2462,9 +2495,11 @@
       rWorkshop.forEach(w => { repairsSell += Number(w.sellPrice) || 0; repairsCost += Number(w.costPrice) || 0; });
       const discount = Math.max(0, Number(document.getElementById('rDiscount').value) || 0);
       const extraFee = Math.max(0, Number(document.getElementById('rExtraFee').value) || 0);
+      const deposit = Math.max(0, Number(document.getElementById('rDeposit').value) || 0);
       const grandTotal = Math.max(0, partsSell + servicesTotal + repairsSell + extraFee - discount);
+      const remainingDue = Math.max(0, grandTotal - deposit);
       const netProfit = grandTotal - partsBuy - repairsCost;
-      return { partsSell, partsBuy, servicesTotal, repairsSell, repairsCost, discount, extraFee, grandTotal, netProfit };
+      return { partsSell, partsBuy, servicesTotal, repairsSell, repairsCost, discount, extraFee, deposit, grandTotal, remainingDue, netProfit };
     }
 
     function recalcRepairTotals() {
@@ -2492,7 +2527,34 @@
         adjRow.style.display = 'none';
       }
 
-      document.getElementById('rSumGrand').textContent = formatMoney(c.grandTotal);
+      const subRow = document.getElementById('rSumSubtotalRow');
+      const depRow = document.getElementById('rSumDepositRow');
+      const depLabel = document.getElementById('rSumDepositLabel');
+      const grandLabel = document.getElementById('rSumGrandLabel');
+
+      if (c.deposit > 0) {
+        depRow.style.display = 'flex';
+        if (rMode === 'repair') {
+          subRow.style.display = 'none';
+          depLabel.textContent = '💵 بیعانه دریافت‌شده:';
+          document.getElementById('rSumDeposit').textContent = formatMoney(c.deposit);
+          grandLabel.textContent = c.grandTotal > 0 ? 'مانده برآورد فعلی:' : 'برآورد ثبت‌شده فعلی:';
+          document.getElementById('rSumGrand').textContent = c.grandTotal > 0 ? formatMoney(c.remainingDue) : formatMoney(0);
+        } else {
+          subRow.style.display = 'flex';
+          document.getElementById('rSumSubtotal').textContent = formatMoney(c.grandTotal);
+          depLabel.textContent = '💵 کسر بیعانه دریافتی:';
+          document.getElementById('rSumDeposit').textContent = formatMoney(c.deposit) + ' -';
+          grandLabel.textContent = 'مانده قابل پرداخت:';
+          document.getElementById('rSumGrand').textContent = formatMoney(c.remainingDue);
+        }
+      } else {
+        subRow.style.display = 'none';
+        depRow.style.display = 'none';
+        grandLabel.textContent = rMode === 'repair' ? 'برآورد ثبت‌شده فعلی:' : 'مبلغ قابل پرداخت:';
+        document.getElementById('rSumGrand').textContent = formatMoney(c.grandTotal);
+      }
+
       document.getElementById('rSumProfit').textContent = showProfit ? formatMoney(c.netProfit) : 'برای مشاهده لمس کنید';
     }
 
@@ -2511,6 +2573,8 @@
       document.getElementById('rCustodyEta').value = '۲۴ تا ۴۸ ساعت کاری';
       document.getElementById('rDiscount').value = 0;
       document.getElementById('rExtraFee').value = 0;
+      document.getElementById('rDeposit').value = 0;
+      document.getElementById('rCustodyDeposit').value = 0;
       document.getElementById('rPayStatus').value = 'پرداخت شده';
       document.getElementById('rPayMethod').value = 'کارت به کارت';
       document.getElementById('rNextMonths').value = '0';
@@ -2600,7 +2664,9 @@
         repairsCost: c.repairsCost,
         discount: c.discount,
         extraFee: c.extraFee,
+        deposit: c.deposit,
         grandTotal: c.grandTotal,
+        remainingDue: c.remainingDue,
         netProfit: c.netProfit,
         payMethod: document.getElementById('rPayMethod').value,
         payStatus: rMode === 'repair' ? 'در انتظار پرداخت' : document.getElementById('rPayStatus').value,
@@ -2673,12 +2739,13 @@
         document.getElementById('rCustodyEta').value = inv.custodyEta || '۲۴ تا ۴۸ ساعت کاری';
         document.getElementById('rDiscount').value = inv.discount || 0;
         document.getElementById('rExtraFee').value = inv.extraFee || 0;
+        document.getElementById('rDeposit').value = inv.deposit || 0;
+        document.getElementById('rCustodyDeposit').value = inv.deposit || 0;
         document.getElementById('rPayMethod').value = inv.payMethod || 'کارت به کارت';
         document.getElementById('rPayStatus').value = targetMode === 'completed' ? 'پرداخت شده' : (inv.payStatus || 'در انتظار پرداخت');
         document.getElementById('rTechNote').value = inv.techNote || '';
         document.getElementById('rServiceDate').value = dateToJalaliStr(new Date());
         document.getElementById('rServiceTime').value = timeToStr(new Date());
-      document.getElementById('rServiceTime').value = timeToStr(new Date());
         rParts = clone(inv.parts || []);
         rServices = clone(inv.services || []);
         rWorkshop = clone(inv.repairs || []);
@@ -2748,6 +2815,7 @@
               <div style="margin-bottom:6px;"><strong>📦 قطعه تحویل‌گرفته‌شده:</strong> ${escapeHtml(inv.custodyItem)}</div>
               ${inv.custodyFault ? `<div style="margin-bottom:6px;"><strong>🔍 شرح ایراد اولیه:</strong> ${escapeHtml(inv.custodyFault)}</div>` : ''}
               ${inv.custodyEstimate ? `<div style="margin-bottom:6px;"><strong>💰 برآورد تقریبی:</strong> ${escapeHtml(inv.custodyEstimate)}</div>` : ''}
+              ${(Number(inv.deposit) || 0) > 0 ? `<div style="margin-bottom:6px; color:#059669; font-weight:800;">💵 بیعانه دریافت‌شده: ${formatMoney(inv.deposit)}</div>` : ''}
               ${inv.custodyEta ? `<div><strong>⏱️ زمان تقریبی بررسی و تحویل:</strong> ${escapeHtml(inv.custodyEta)}</div>` : ''}
             </div>
             <div style="font-size:12px; color:#334155; background:#f8fafc; padding:9px 10px; border-radius:9px; border:1px solid var(--border);">
@@ -2814,10 +2882,27 @@
               <thead><tr><th style="width:28px;">#</th><th>شرح قطعه / خدمت</th><th style="width:46px; text-align:center;">تعداد</th><th style="width:95px; text-align:left;">مبلغ (تومان)</th></tr></thead>
               <tbody>${rowsHtml}</tbody>
             </table>
-            <div class="inv-total-box">
-              <span>مبلغ قابل پرداخت (${escapeHtml(inv.payStatus)}):</span>
-              <span>${formatMoney(inv.grandTotal)}</span>
-            </div>
+            ${(Number(inv.deposit) || 0) > 0 ? `
+              <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px 12px; margin-bottom:8px; font-size:13px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                  <span>جمع کل فاکتور:</span>
+                  <strong>${formatMoney(inv.grandTotal)}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; color:#059669; font-weight:700;">
+                  <span>کسر بیعانه دریافتی:</span>
+                  <span>${formatMoney(inv.deposit)} -</span>
+                </div>
+              </div>
+              <div class="inv-total-box">
+                <span>مانده قابل پرداخت (${escapeHtml(inv.payStatus)}):</span>
+                <span>${formatMoney(Math.max(0, (Number(inv.grandTotal) || 0) - (Number(inv.deposit) || 0)))}</span>
+              </div>
+            ` : `
+              <div class="inv-total-box">
+                <span>مبلغ قابل پرداخت (${escapeHtml(inv.payStatus)}):</span>
+                <span>${formatMoney(inv.grandTotal)}</span>
+              </div>
+            `}
             ${cardBoxHtml}
             ${inv.techNote ? `<div style="margin-top:9px; font-size:12px; color:#334155;"><strong>توضیحات کارشناس:</strong> ${escapeHtml(inv.techNote)}</div>` : ''}
             ${inv.nextDueJalali ? `<div style="margin-top:6px; font-size:12px; color:#0f3c75; font-weight:700;">📅 موعد پیشنهادی سرویس دوره‌ای بعدی: ${toFaDigits(inv.nextDueJalali)}</div>` : ''}
@@ -2845,6 +2930,7 @@
         lines.push(`📦 قطعه تحویلی: ${inv.custodyItem}`);
         if (inv.custodyFault) lines.push(`🔍 شرح ایراد: ${inv.custodyFault}`);
         if (inv.custodyEstimate) lines.push(`💰 برآورد تقریبی: ${inv.custodyEstimate}`);
+        if ((Number(inv.deposit) || 0) > 0) lines.push(`💵 بیعانه دریافت‌شده: ${formatMoney(inv.deposit)}`);
         if (inv.custodyEta) lines.push(`⏱️ زمان بررسی و تحویل: ${inv.custodyEta}`);
         lines.push('────────────────');
         lines.push('پیش از انجام هزینه تعمیر یا تعویض قطعه، مبلغ نهایی جهت تأیید به اطلاع شما خواهد رسید.');
@@ -2869,6 +2955,11 @@
       if (inv.discount > 0) lines.push(`• تخفیف: ${formatMoney(inv.discount)} -`);
       lines.push('────────────────');
       lines.push(`✅ جمع کل فاکتور: ${formatMoney(inv.grandTotal)}`);
+      if ((Number(inv.deposit) || 0) > 0) {
+        const rem = Math.max(0, (Number(inv.grandTotal) || 0) - (Number(inv.deposit) || 0));
+        lines.push(`💵 کسر بیعانه دریافتی: ${formatMoney(inv.deposit)}`);
+        lines.push(`💳 مانده قابل پرداخت: ${formatMoney(rem)}`);
+      }
       lines.push(`وضعیت: ${inv.payStatus} (${inv.payMethod})`);
       if (s.cardNumber) lines.push(`💳 شماره کارت${s.cardOwner ? ' (' + s.cardOwner + ')' : ''}: ${s.cardNumber}`);
       if (inv.tdsIn || inv.tdsOut) lines.push(`📊 تست سختی آب (TDS): قبل ${inv.tdsIn ? toFaDigits(inv.tdsIn) : '-'} ← بعد ${inv.tdsOut ? toFaDigits(inv.tdsOut) : '-'} ppm`);
@@ -2985,8 +3076,15 @@
       const inv = appState.invoices.find(i => i.id === invId);
       if (!inv) return;
       const s = appState.settings;
+      const dep = Number(inv.deposit) || 0;
       const est = inv.grandTotal > 0 ? formatMoney(inv.grandTotal) : (inv.custodyEstimate || 'طبق بررسی کارگاهی');
-      const msg = `با سلام و احترام ${inv.customerName} گرامی 🌿\nاز مجموعه ${s.brandName} پیام می‌دهیم.\nبررسی فنی «${inv.custodyItem || 'قطعه تحویلی'}» شما انجام شد.\n${inv.custodyFault ? 'علت ایراد: ' + inv.custodyFault + '\n' : ''}هزینه نهایی تعمیر، تست و نصب مجدد: ${est}\nدر صورت تأیید شما، تعمیر را آغاز کنیم تا پس از تست کامل، زمان نصب مجدد را هماهنگ نماییم.\n📞 ${s.brandPhone}`;
+      let depLine = '';
+      if (dep > 0) {
+        depLine = inv.grandTotal > 0
+          ? `بیعانه پرداخت‌شده: ${formatMoney(dep)}\nمانده پس از نصب و تست: ${formatMoney(Math.max(0, inv.grandTotal - dep))}\n`
+          : `بیعانه دریافت‌شده: ${formatMoney(dep)} (از مبلغ نهایی کسر می‌شود)\n`;
+      }
+      const msg = `با سلام و احترام ${inv.customerName} گرامی 🌿\nاز مجموعه ${s.brandName} پیام می‌دهیم.\nبررسی فنی «${inv.custodyItem || 'قطعه تحویلی'}» شما انجام شد.\n${inv.custodyFault ? 'علت ایراد: ' + inv.custodyFault + '\n' : ''}هزینه نهایی تعمیر، تست و نصب مجدد: ${est}\n${depLine}در صورت تأیید شما، تعمیر را آغاز کنیم تا پس از تست کامل، زمان نصب مجدد را هماهنگ نماییم.\n📞 ${s.brandPhone}`;
       const waPhone = normalizeIranPhoneForWA(inv.customerPhone);
       window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -3057,6 +3155,8 @@
             </div>
             <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px;">
               ${typeBadge} ${statusBadge} ${dueBadge}
+              ${(Number(inv.deposit) || 0) > 0 ? `<span class="badge badge-success">💵 بیعانه: ${formatMoney(inv.deposit)}</span>` : ''}
+              ${!isRepair && (Number(inv.deposit) || 0) > 0 && inv.payStatus !== 'پرداخت شده' ? `<span class="badge badge-warning">مانده: ${formatMoney(Math.max(0, (Number(inv.grandTotal) || 0) - (Number(inv.deposit) || 0)))}</span>` : ''}
               ${!isRepair ? `<span class="badge" style="background:#f1f5f9; color:#059669;">سود: ${formatMoney(inv.netProfit)}</span>` : ''}
             </div>
             <div style="font-size:12px; color:#334155; margin-bottom:10px;">${escapeHtml(itemsSummary)}</div>
@@ -3380,16 +3480,36 @@
     }
 
     function renderDashboard() {
-      let paidRev = 0, pendingRev = 0, netProfit = 0, activeRepairs = 0;
+      let paidRev = 0, pendingRev = 0, netProfit = 0, activeRepairs = 0, activeDeposits = 0;
       appState.invoices.forEach(inv => {
-        if (inv.status === 'repair') activeRepairs++;
-        else if (inv.payStatus === 'پرداخت شده') { paidRev += Number(inv.grandTotal) || 0; netProfit += Number(inv.netProfit) || 0; }
-        else pendingRev += Number(inv.grandTotal) || 0;
+        const total = Number(inv.grandTotal) || 0;
+        const dep = Math.max(0, Number(inv.deposit) || 0);
+        if (inv.status === 'repair') {
+          activeRepairs++;
+          activeDeposits += dep;
+        } else if (inv.payStatus === 'پرداخت شده') {
+          paidRev += total;
+          netProfit += Number(inv.netProfit) || 0;
+        } else {
+          const appliedDep = Math.min(total, dep);
+          const rem = Math.max(0, total - appliedDep);
+          paidRev += appliedDep;
+          pendingRev += rem;
+        }
       });
       document.getElementById('kpiPaidRevenue').textContent = formatMoney(paidRev);
       document.getElementById('kpiNetProfit').textContent = formatMoney(netProfit);
       document.getElementById('kpiPendingRevenue').textContent = formatMoney(pendingRev);
       document.getElementById('kpiActiveRepairs').textContent = toFaDigits(activeRepairs) + ' پرونده';
+      const actDepEl = document.getElementById('kpiActiveDeposits');
+      if (actDepEl) {
+        if (activeDeposits > 0) {
+          actDepEl.textContent = 'بیعانه دریافتی: ' + formatMoney(activeDeposits);
+          actDepEl.style.display = 'block';
+        } else {
+          actDepEl.style.display = 'none';
+        }
+      }
       document.getElementById('dashboardQuickPrices').innerHTML = buildQuickPriceTableHtml();
       document.getElementById('setBrandName').value = appState.settings.brandName || '';
       document.getElementById('setBrandPhone').value = appState.settings.brandPhone || '';
@@ -3447,16 +3567,20 @@
 
     function exportInvoicesCSV() {
       if (!appState.invoices.length) { showToast('هنوز پرونده‌ای برای خروجی وجود ندارد'); return; }
-      const headers = ['شماره','بخش','وضعیت پرونده','تاریخ','نام مشتری','شماره تماس','محدوده','آدرس','مدل دستگاه','TDS قبل','TDS بعد','شرح اقلام و خدمات','جمع قطعات','جمع اجرت','جمع کارگاهی','هزینه کارگاهی','تخفیف','جمع کل','سود خالص واقعی','وضعیت پرداخت','نحوه پرداخت','سررسید بعدی'];
+      const headers = ['شماره','بخش','وضعیت پرونده','تاریخ و ساعت','نام مشتری','شماره تماس','محدوده','آدرس','مدل دستگاه','TDS قبل','TDS بعد','شرح اقلام و خدمات','جمع قطعات','جمع اجرت','جمع کارگاهی','هزینه کارگاهی','تخفیف','جمع کل','بیعانه','مانده قابل پرداخت','سود خالص واقعی','وضعیت پرداخت','نحوه پرداخت','سررسید بعدی'];
       const rows = appState.invoices.map(inv => {
         const desc = [...(inv.parts || []).map(p => `${p.name} x${p.qty}`), ...(inv.services || []).map(s => s.name), ...(inv.repairs || []).map(r => r.name)].join(' | ');
+        const dt = inv.timeStr ? `${inv.dateJalali} ${inv.timeStr}` : (inv.dateJalali || '');
+        const total = Number(inv.grandTotal) || 0;
+        const dep = Number(inv.deposit) || 0;
+        const rem = inv.payStatus === 'پرداخت شده' ? 0 : (total > 0 ? Math.max(0, total - dep) : 0);
         return [
           inv.number, inv.jobType === 'filter' ? 'سرویس فیلتر' : 'تعمیرات',
           inv.status === 'repair' ? 'در حال تعمیر' : 'فاکتور نهایی',
-          inv.dateJalali, inv.customerName, inv.customerPhone, inv.neighborhood, inv.address,
+          dt, inv.customerName, inv.customerPhone, inv.neighborhood, inv.address,
           inv.deviceModel, inv.tdsIn, inv.tdsOut, desc, inv.partsSell || 0, inv.servicesTotal || 0,
           inv.repairsSell || 0, inv.repairsCost || 0, inv.discount || 0,
-          inv.grandTotal || 0, inv.netProfit || 0, inv.payStatus, inv.payMethod, inv.nextDueJalali || ''
+          total, dep, rem, inv.netProfit || 0, inv.payStatus, inv.payMethod, inv.nextDueJalali || ''
         ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
       });
       const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
