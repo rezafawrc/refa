@@ -1,5 +1,5 @@
 // سرویس‌یار — Service Worker (آفلاین کامل + به‌روزرسانی خودکار)
-const CACHE_NAME = 'servisyar-pwa-v8';
+const CACHE_NAME = 'servisyar-pwa-v9';
 const FONT_CACHE = 'servisyar-fonts-v1';
 
 const CORE_ASSETS = [

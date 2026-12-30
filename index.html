@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ServisYar PWA Build 8.0 (Deposit / Advance Payment + Remaining Balance + Accurate Accounting) -->
+<!-- ServisYar PWA Build 9.0 (Full Dey 1405 Market Audit + Freight-Adjusted Landed Costs + Revised Labor) -->
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -1627,7 +1627,7 @@
   <script>
     // ==================== CORE DATA & SCHEMA (NON-DESTRUCTIVE MIGRATION) ====================
     const STORAGE_KEY = 'servisyar_final_app_v2';
-    const SCHEMA_VERSION = 5;
+    const SCHEMA_VERSION = 6;
 
     const DEFAULT_SETTINGS = {
       brandName: 'سرویس‌یار',
@@ -1650,7 +1650,7 @@
       { code: 'F-04', category: 'filter', name: 'فیلتر مرحله ۷ قلیایی (آلکالاین وارداتی)', qty: 0, buyPrice: 800000, sellPrice: 1050000 },
       { code: 'F-05', category: 'filter', name: 'فیلتر مرحله ۸ اکسیژن‌ساز / اینفرارد', qty: 0, buyPrice: 680000, sellPrice: 900000 },
       { code: 'F-06', category: 'filter', name: 'فیلتر بیرونی یخچال ساید بای ساید (اینلاین)', qty: 0, buyPrice: 480000, sellPrice: 680000 },
-      { code: 'F-07', category: 'filter', name: 'لامپ اشعه UV تصفیه آب خانگی (استاندارد)', qty: 0, buyPrice: 1450000, sellPrice: 1800000 },
+      { code: 'F-07', category: 'filter', name: 'لامپ اشعه UV تصفیه آب خانگی (۶ وات استاندارد)', qty: 0, buyPrice: 1500000, sellPrice: 1850000 },
 
       // Electrical, Pump, Tank & Main Parts
       { code: 'P-01', category: 'part', name: 'ترانس الکترونیکی 24V 1.8A', qty: 1, buyPrice: 1214769, sellPrice: 1450000 },
@@ -1658,17 +1658,17 @@
       { code: 'P-03', category: 'part', name: 'سوئیچ فشار پایین (رزوه‌ای)', qty: 1, buyPrice: 210532, sellPrice: 290000 },
       { code: 'P-04', category: 'part', name: 'سیم‌کشی کامل دستگاه', qty: 2, buyPrice: 177900, sellPrice: 250000 },
       { code: 'P-05', category: 'part', name: 'شیر برقی ۲۴ ولت', qty: 1, buyPrice: 566332, sellPrice: 750000 },
-      { code: 'P-06', category: 'part', name: 'کلگی / هد پمپ تصفیه آب (با دیافراگم)', qty: 0, buyPrice: 620000, sellPrice: 850000 },
-      { code: 'P-07', category: 'part', name: 'پمپ تصفیه آب ۲۴ ولت (ایرانی / اقتصادی)', qty: 0, buyPrice: 5500000, sellPrice: 6500000 },
-      { code: 'P-08', category: 'part', name: 'پمپ تصفیه آب ۲۴ ولت تایوانی اصل (تایوان پمپ / هدمکس)', qty: 0, buyPrice: 7600000, sellPrice: 9000000 },
-      { code: 'P-09', category: 'part', name: 'مخزن تصفیه آب ۴ گالن ایرانی (تانک مکس)', qty: 0, buyPrice: 4400000, sellPrice: 5200000 },
-      { code: 'P-10', category: 'part', name: 'مخزن تصفیه آب ۴ گالن وارداتی (تانک لایف)', qty: 0, buyPrice: 6800000, sellPrice: 8000000 },
+      { code: 'P-06', category: 'part', name: 'کلگی / هد پمپ تصفیه آب (با دیافراگم)', qty: 0, buyPrice: 1200000, sellPrice: 1450000 },
+      { code: 'P-07', category: 'part', name: 'پمپ تصفیه آب ۲۴ ولت (ایرانی روتور سنگین / اقتصادی)', qty: 0, buyPrice: 5500000, sellPrice: 6500000 },
+      { code: 'P-08', category: 'part', name: 'پمپ تصفیه آب ۲۴ ولت تایوانی اصل (تایوان پمپ / هدمکس)', qty: 0, buyPrice: 10300000, sellPrice: 12000000 },
+      { code: 'P-09', category: 'part', name: 'مخزن تصفیه آب ۴ گالن ایرانی (تانک مکس)', qty: 0, buyPrice: 3950000, sellPrice: 4750000 },
+      { code: 'P-10', category: 'part', name: 'مخزن تصفیه آب ۴ گالن وارداتی (تانک لایف)', qty: 0, buyPrice: 7200000, sellPrice: 8500000 },
       { code: 'P-11', category: 'part', name: 'آداپتور / ترانس سیمی ۲۴ ولت سنگین (سیم‌پیچ مس)', qty: 0, buyPrice: 1350000, sellPrice: 1700000 },
       { code: 'P-12', category: 'part', name: 'شیر چهارراهی اتوماتیک (مکانیکی قطع پساب)', qty: 0, buyPrice: 300000, sellPrice: 420000 },
       { code: 'P-13', category: 'part', name: 'گیج فشار روغنی بزرگ (درجه فشارسنج ۱۵۰ PSI)', qty: 0, buyPrice: 620000, sellPrice: 850000 },
       { code: 'P-14', category: 'part', name: 'فشارشکن اتوماتیک ورودی تصفیه آب', qty: 0, buyPrice: 400000, sellPrice: 550000 },
-      { code: 'P-15', category: 'part', name: 'پایه / شاسی فلزی دستگاه تصفیه آب (ضدزنگ)', qty: 0, buyPrice: 1750000, sellPrice: 2150000 },
-      { code: 'P-16', category: 'part', name: 'پک دیافراگم و بلبرینگ تعمیر کلگی پمپ', qty: 0, buyPrice: 350000, sellPrice: 500000 },
+      { code: 'P-15', category: 'part', name: 'پایه / شاسی فلزی دستگاه تصفیه آب (گیج بزرگ، رنگ کوره‌ای)', qty: 0, buyPrice: 1800000, sellPrice: 2200000 },
+      { code: 'P-16', category: 'part', name: 'پک بلبرینگ و ذغال تعمیر موتور پمپ', qty: 0, buyPrice: 500000, sellPrice: 680000 },
 
       // Accessories, Housings & Valves
       { code: 'A-01', category: 'acc', name: 'تبدیل اتصال رزوه به فیتینگ 1/4', qty: 5, buyPrice: 14000, sellPrice: 27000 },
@@ -1695,42 +1695,42 @@
 
     const DEFAULT_SERVICES = [
       // Filter Service
-      { code: 'S-01', category: 'service', name: 'اجرت تعویض فیلترهای مراحل ۱ تا ۳', price: 550000, desc: 'شامل شست‌وشوی هوزینگ‌ها، تنظیم باد و تست TDS' },
-      { code: 'S-02', category: 'service', name: 'اجرت سرویس کامل فیلترهای ۱ تا ۶', price: 750000, desc: 'تعویض کامل پیش‌تصفیه، پست‌کربن و مینرال در محل' },
-      { code: 'S-03', category: 'service', name: 'اجرت تعویض فیلتر ممبران (مرحله ۴) و تست TDS', price: 500000, desc: 'همراه با بررسی فلو و تست سختی آب' },
-      { code: 'S-04', category: 'service', name: 'هواگیری و تنظیم باد مخزن', price: 400000, desc: 'سرویس در محل' },
-      { code: 'S-21', category: 'service', name: 'تعویض فیلتر بیرونی یخچال ساید و هواگیری', price: 350000, desc: 'تعویض فیلتر پشت ساید، شست‌وشوی کربن و تست آب و یخ‌ساز' },
+      { code: 'S-01', category: 'service', name: 'اجرت تعویض فیلترهای مراحل ۱ تا ۳', price: 600000, desc: 'شامل شست‌وشوی هوزینگ‌ها، تنظیم باد و تست TDS' },
+      { code: 'S-02', category: 'service', name: 'اجرت سرویس کامل فیلترهای ۱ تا ۶', price: 850000, desc: 'تعویض کامل پیش‌تصفیه، پست‌کربن و مینرال در محل' },
+      { code: 'S-03', category: 'service', name: 'اجرت تعویض فیلتر ممبران (مرحله ۴) و تست TDS', price: 600000, desc: 'همراه با بررسی فلو و تست سختی آب' },
+      { code: 'S-04', category: 'service', name: 'هواگیری و تنظیم باد مخزن', price: 450000, desc: 'سرویس در محل' },
+      { code: 'S-21', category: 'service', name: 'تعویض فیلتر بیرونی یخچال ساید و هواگیری', price: 450000, desc: 'تعویض فیلتر پشت ساید، شست‌وشوی کربن و تست آب و یخ‌ساز' },
 
       // Common Market Repairs
-      { code: 'S-05', category: 'repair', name: 'اجرت تعویض قطعات برقی اصلی (ترانس، شیر برقی، سوئیچ)', price: 600000, desc: 'عیب‌یابی و نصب قطعه برقی در محل' },
-      { code: 'S-08', category: 'repair', name: 'رفع نشتی یا عیب برقی یک‌مرحله‌ای (اجرت پایه)', price: 550000, desc: 'بدون احتساب قطعات مصرفی' },
-      { code: 'S-11', category: 'repair', name: 'عیب‌یابی تخصصی، بازکردن و نصب مجدد پمپ (۲ مراجعه)', price: 800000, desc: 'عیب‌یابی سیستم برقی، رفع آب‌خوردگی، بازکردن، انتقال و نصب مجدد' },
-      { code: 'S-12', category: 'repair', name: 'اجرت سرویس و تعمیر کارگاهی پمپ (خشک‌کردن و تست فشار)', price: 600000, desc: 'دستمزد تعمیر کارگاهی پمپ (جدای از قطعات تعویضی یا سیم‌پیچی)' },
-      { code: 'S-13', category: 'repair', name: 'اجرت تعویض کلگی (هد) پمپ و تست فشار', price: 450000, desc: 'تعویض کلگی، هواگیری و تست آب‌بندی و فشار پمپ' },
-      { code: 'S-14', category: 'repair', name: 'اجرت تعویض پمپ نو و تست کامل سیستم', price: 700000, desc: 'بازکردن پمپ معیوب، نصب پمپ جدید و تست فشار' },
-      { code: 'S-15', category: 'repair', name: 'اجرت تعویض مخزن، هوزینگ یا شیر برداشت', price: 550000, desc: 'بازکردن، آب‌بندی مجدد و تست نشتی در محل' },
-      { code: 'S-16', category: 'repair', name: 'مراجعه دوم جهت نصب و راه‌اندازی قطعه تعمیرشده', price: 300000, desc: 'در صورت محاسبه جداگانه رفت‌وبرگشت دوم' },
-      { code: 'S-17', category: 'repair', name: 'رفع ایراد یکسره کار کردن دستگاه و قطع نشدن پساب', price: 600000, desc: 'عیب‌یابی سوئیچ های‌پرشر، شیر برقی/چهارراهی، زانو سوپاپ‌دار و فلو' },
-      { code: 'S-18', category: 'repair', name: 'رفع صدا و لرزش غیرعادی پمپ و هواگیری سیستم', price: 500000, desc: 'بررسی لرزه‌گیرها، هواگیری مدار، تنظیم پایه و تست فشار' },
-      { code: 'S-24', category: 'repair', name: 'تعویض شیر چهارراهی، فشارشکن، گیج فشار یا شیر مخزن', price: 450000, desc: 'بازکردن قطعه معیوب، آب‌بندی، هواگیری و تست فشار' },
-      { code: 'S-25', category: 'repair', name: 'عیب‌یابی افت فشار یا طعم و بوی نامناسب آب (تست TDS و میکس)', price: 450000, desc: 'تست سختی آب، تنظیم شیر میکس، بررسی باد مخزن و گرفتگی مسیر' },
+      { code: 'S-05', category: 'repair', name: 'اجرت تعویض قطعات برقی اصلی (ترانس، شیر برقی، سوئیچ)', price: 800000, desc: 'عیب‌یابی و نصب قطعه برقی در محل' },
+      { code: 'S-08', category: 'repair', name: 'رفع نشتی یا عیب برقی یک‌مرحله‌ای (اجرت پایه)', price: 700000, desc: 'بدون احتساب قطعات مصرفی' },
+      { code: 'S-11', category: 'repair', name: 'عیب‌یابی تخصصی، بازکردن و نصب مجدد پمپ (۲ مراجعه)', price: 1200000, desc: 'عیب‌یابی سیستم برقی، رفع آب‌خوردگی، بازکردن، انتقال و نصب مجدد' },
+      { code: 'S-12', category: 'repair', name: 'اجرت بازسازی و تعمیر کارگاهی پمپ (بلبرینگ، ذغال، کلگی)', price: 1300000, desc: 'دستمزد بازسازی کارگاهی پمپ و تست فشار (جدای از قطعات تعویضی)' },
+      { code: 'S-13', category: 'repair', name: 'اجرت تعویض کلگی (هد) پمپ و تست فشار', price: 750000, desc: 'تعویض کلگی، هواگیری و تست آب‌بندی و فشار پمپ' },
+      { code: 'S-14', category: 'repair', name: 'اجرت تعویض پمپ نو و تست کامل سیستم', price: 1000000, desc: 'بازکردن پمپ معیوب، نصب پمپ جدید و تست فشار' },
+      { code: 'S-15', category: 'repair', name: 'اجرت تعویض مخزن، هوزینگ یا شیر برداشت', price: 750000, desc: 'بازکردن، آب‌بندی مجدد و تست نشتی در محل' },
+      { code: 'S-16', category: 'repair', name: 'مراجعه دوم جهت نصب و راه‌اندازی قطعه تعمیرشده', price: 450000, desc: 'در صورت محاسبه جداگانه رفت‌وبرگشت دوم' },
+      { code: 'S-17', category: 'repair', name: 'رفع ایراد یکسره کار کردن دستگاه و قطع نشدن پساب', price: 850000, desc: 'عیب‌یابی سوئیچ های‌پرشر، شیر برقی/چهارراهی، زانو سوپاپ‌دار و فلو' },
+      { code: 'S-18', category: 'repair', name: 'رفع صدا و لرزش غیرعادی پمپ و هواگیری سیستم', price: 650000, desc: 'بررسی لرزه‌گیرها، هواگیری مدار، تنظیم پایه و تست فشار' },
+      { code: 'S-24', category: 'repair', name: 'تعویض شیر چهارراهی، فشارشکن، گیج فشار یا شیر مخزن', price: 600000, desc: 'بازکردن قطعه معیوب، آب‌بندی، هواگیری و تست فشار' },
+      { code: 'S-25', category: 'repair', name: 'عیب‌یابی افت فشار یا طعم و بوی نامناسب آب (تست TDS و میکس)', price: 600000, desc: 'تست سختی آب، تنظیم شیر میکس، بررسی باد مخزن و گرفتگی مسیر' },
 
       // Install, Overhaul & Visit
-      { code: 'S-07', category: 'install', name: 'نصب کامل دستگاه جدید', price: 1000000, desc: 'نصب، راه‌اندازی، شست‌وشوی اولیه و تست کامل در محل' },
-      { code: 'S-09', category: 'install', name: 'جابه‌جایی کامل دستگاه (باز کردن و نصب مجدد)', price: 850000, desc: 'باز کردن اصولی و نصب مجدد در محل جدید' },
-      { code: 'S-19', category: 'install', name: 'شست‌وشو، رسوب‌زدایی و ضدعفونی کامل دستگاه و مخزن', price: 900000, desc: 'سرویس اساسی جهت رفع بو، طعم ماندگی و جلبک پس از خاموشی طولانی' },
-      { code: 'S-20', category: 'install', name: 'انشعاب‌گیری و اتصال تصفیه آب به یخچال ساید', price: 650000, desc: 'نصب سه‌راهی، شیلنگ‌کشی تا پشت یخچال و تست نشتی' },
-      { code: 'S-22', category: 'install', name: 'شیلنگ‌کشی مجدد و نوسازی کامل اتصالات دستگاه', price: 750000, desc: 'تعویض کامل شیلنگ‌های فرسوده و اتصالات جهت رفع نشتی‌ها' },
-      { code: 'S-23', category: 'install', name: 'تعویض پایه (شاسی) زنگ‌زده و بازسازی کامل دستگاه', price: 950000, desc: 'بازکردن کامل قطعات، مونتاژ روی شاسی جدید و تست کامل' },
-      { code: 'S-06', category: 'install', name: 'ایاب‌وذهاب و کارشناسی (در صورت انصراف)', price: 300000, desc: 'تعرفه کارشناسی در محل' },
-      { code: 'S-10', category: 'install', name: 'ایاب‌وذهاب و کارشناسی محدوده نزدیک', price: 200000, desc: 'ویژه محدوده الهیه و قاسم‌آباد' }
+      { code: 'S-07', category: 'install', name: 'نصب کامل دستگاه جدید', price: 1300000, desc: 'نصب، راه‌اندازی، شست‌وشوی اولیه و تست کامل در محل' },
+      { code: 'S-09', category: 'install', name: 'جابه‌جایی کامل دستگاه (باز کردن و نصب مجدد)', price: 1200000, desc: 'باز کردن اصولی و نصب مجدد در محل جدید' },
+      { code: 'S-19', category: 'install', name: 'شست‌وشو، رسوب‌زدایی و ضدعفونی کامل دستگاه و مخزن', price: 1200000, desc: 'سرویس اساسی جهت رفع بو، طعم ماندگی و جلبک پس از خاموشی طولانی' },
+      { code: 'S-20', category: 'install', name: 'انشعاب‌گیری و اتصال تصفیه آب به یخچال ساید', price: 850000, desc: 'نصب سه‌راهی، شیلنگ‌کشی تا پشت یخچال و تست نشتی' },
+      { code: 'S-22', category: 'install', name: 'شیلنگ‌کشی مجدد و نوسازی کامل اتصالات دستگاه', price: 1000000, desc: 'تعویض کامل شیلنگ‌های فرسوده و اتصالات جهت رفع نشتی‌ها' },
+      { code: 'S-23', category: 'install', name: 'تعویض پایه (شاسی) زنگ‌زده و بازسازی کامل دستگاه', price: 1400000, desc: 'بازکردن کامل قطعات، مونتاژ روی شاسی جدید و تست کامل' },
+      { code: 'S-06', category: 'install', name: 'ایاب‌وذهاب و کارشناسی (در صورت انصراف)', price: 400000, desc: 'تعرفه کارشناسی در محل' },
+      { code: 'S-10', category: 'install', name: 'ایاب‌وذهاب و کارشناسی محدوده نزدیک', price: 300000, desc: 'ویژه محدوده الهیه و قاسم‌آباد' }
     ];
 
     const FILTER_PRESETS = [
       { id: 'p13', name: 'سرویس ۳ فیلتر (۱ تا ۳)', sub: 'فیلتر ۱-۳ + شست‌وشو + TDS', parts: ['F-01'], services: ['S-01'], style: 'highlight' },
       { id: 'p16', name: 'سرویس کامل (۱ تا ۶)', sub: 'پیش‌تصفیه + پست‌کربن و مینرال', parts: ['F-01', 'F-02'], services: ['S-02'], style: 'highlight' },
       { id: 'pmem', name: 'تعویض ممبران تکی', sub: 'ممبران JW-Ro + تست TDS', parts: ['F-03'], services: ['S-03'], style: '' },
-      { id: 'pfull', name: 'کامل ۱ تا ۶ + ممبران', sub: 'اجرت ۵۰۰ تومنی ممبران رایگان', parts: ['F-01', 'F-02', 'F-03'], services: ['S-02'], style: '' },
+      { id: 'pfull', name: 'کامل ۱ تا ۶ + ممبران', sub: 'اجرت ۶۰۰ تومنی ممبران رایگان', parts: ['F-01', 'F-02', 'F-03'], services: ['S-02'], style: '' },
       { id: 'pside_flt', name: 'فیلتر یخچال ساید', sub: 'فیلتر بیرونی اینلاین + هواگیری', parts: ['F-06'], services: ['S-21'], style: '' },
       { id: 'palk', name: 'فیلتر قلیایی (مرحله ۷)', sub: 'فیلتر قلیایی + نصب و شست‌وشو', parts: ['F-04'], services: ['S-21'], style: '' }
     ];
@@ -1738,7 +1738,8 @@
     const REPAIR_PRESETS = [
       // Common Repairs
       { id: 'pcont', group: 'repair', name: 'یکسره کار کردن / پساب', sub: 'عیب‌یابی اتوماتیک قطع و پساب', parts: [], services: ['S-17'], style: 'repair-preset' },
-      { id: 'ppump_rep', group: 'repair', name: 'تعمیر پمپ آب‌خورده (۲ مراجعه)', sub: 'عیب‌یابی ۲ مرحله + کارگاهی', parts: [], services: ['S-11', 'S-12'], style: 'repair-preset' },
+      { id: 'ppump_full', group: 'repair', name: 'بازسازی کامل پمپ (با قطعات)', sub: 'کلگی + بلبرینگ/ذغال + ۲ مراجعه', parts: ['P-06', 'P-16'], services: ['S-11', 'S-12'], style: 'repair-preset' },
+      { id: 'ppump_rep', group: 'repair', name: 'اجرت بازسازی پمپ (بدون قطعه)', sub: 'عیب‌یابی ۲ مرحله + تعمیر کارگاهی', parts: [], services: ['S-11', 'S-12'], style: 'repair-preset' },
       { id: 'ppump_head', group: 'repair', name: 'تعویض کلگی (هد) پمپ', sub: 'کلگی با دیافراگم + اجرت', parts: ['P-06'], services: ['S-13'], style: 'repair-preset' },
       { id: 'pnoise', group: 'repair', name: 'رفع صدا و لرزش پمپ', sub: 'لرزه‌گیر، پایه و هواگیری', parts: [], services: ['S-18'], style: 'repair-preset' },
       { id: 'p4way', group: 'repair', name: 'تعویض شیر چهارراهی', sub: 'قطعه + اجرت (رفع پساب)', parts: ['P-12'], services: ['S-24'], style: 'repair-preset' },
@@ -1807,10 +1808,16 @@
           };
 
           if (state.schemaVersion < SCHEMA_VERSION) {
+            const auditedV6Codes = new Set(['P-06', 'P-16', 'P-08', 'P-07', 'P-09', 'P-10', 'P-15', 'F-07']);
             DEFAULT_INVENTORY.forEach(def => {
               const existing = state.inventory.find(i => i.code === def.code);
-              if (!existing) state.inventory.push(clone(def));
-              else if ((Number(existing.sellPrice) || 0) === 0 && def.sellPrice > 0) {
+              if (!existing) {
+                state.inventory.push(clone(def));
+              } else if ((Number(existing.sellPrice) || 0) === 0 && def.sellPrice > 0) {
+                existing.buyPrice = def.buyPrice;
+                existing.sellPrice = def.sellPrice;
+                existing.name = def.name;
+              } else if (state.schemaVersion < 6 && auditedV6Codes.has(def.code) && (Number(existing.qty) || 0) === 0) {
                 existing.buyPrice = def.buyPrice;
                 existing.sellPrice = def.sellPrice;
                 existing.name = def.name;
@@ -1818,8 +1825,16 @@
             });
             DEFAULT_SERVICES.forEach(def => {
               const existing = state.services.find(s => s.code === def.code);
-              if (!existing) state.services.push(clone(def));
-              else if (!existing.category) existing.category = def.category;
+              if (!existing) {
+                state.services.push(clone(def));
+              } else {
+                if (!existing.category) existing.category = def.category;
+                if (state.schemaVersion < 6) {
+                  existing.price = def.price;
+                  existing.name = def.name;
+                  existing.desc = def.desc;
+                }
+              }
             });
             state.schemaVersion = SCHEMA_VERSION;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -2327,7 +2342,7 @@
       }).filter(Boolean);
 
       const noteEl = document.getElementById('rTechNote');
-      if (presetId === 'ppump_rep' && !noteEl.value.trim()) {
+      if ((presetId === 'ppump_rep' || presetId === 'ppump_full') && !noteEl.value.trim()) {
         noteEl.value = 'عیب‌یابی تخصصی سیستم برقی و رفع عامل آب‌خوردگی، تعمیر کارگاهی پمپ، نصب و تست فشار مجدد انجام شد.';
       } else if (presetId === 'pcont' && !noteEl.value.trim()) {
         document.getElementById('rPumpStatus').value = 'پساب و اتوماتیک قطع تست شد';
@@ -3427,7 +3442,7 @@
             { title: 'سرویس ۳ فیلتر پیش‌تصفیه (۱ تا ۳)', note: 'فیلتر + شست‌وشو + TDS + اجرت', total: pVal('F-01') + sVal('S-01') },
             { title: 'سرویس کامل فیلترها (۱ تا ۶)', note: 'پیش‌تصفیه + پست‌کربن و مینرال', total: pVal('F-01') + pVal('F-02') + sVal('S-02') },
             { title: 'تعویض ممبران جوی‌واتر (تکی)', note: 'ممبران اصلی + اجرت + TDS', total: pVal('F-03') + sVal('S-03') },
-            { title: 'سرویس کامل ۱ تا ۶ + ممبران', note: 'اجرت ۵۰۰ تومنی ممبران رایگان', total: pVal('F-01') + pVal('F-02') + pVal('F-03') + sVal('S-02') },
+            { title: 'سرویس کامل ۱ تا ۶ + ممبران', note: 'اجرت ۶۰۰ تومنی ممبران رایگان', total: pVal('F-01') + pVal('F-02') + pVal('F-03') + sVal('S-02') },
             { title: 'فیلتر مرحله ۷ قلیایی (قطعه + نصب)', note: 'F-04 + S-21', total: pVal('F-04') + sVal('S-21') },
             { title: 'تعویض فیلتر بیرونی یخچال ساید', note: 'F-06 + S-21', total: pVal('F-06') + sVal('S-21') }
           ]
@@ -3440,7 +3455,8 @@
             { title: 'تعویض شیر برقی ۲۴ ولت (قطعه + اجرت)', note: 'P-05 + S-05', total: pVal('P-05') + sVal('S-05') },
             { title: 'تعویض ترانس الکترونیکی / سیمی', note: 'سیمی: ' + formatNumFa(pVal('P-11') + sVal('S-05')) + ' | الکترونیکی:', total: pVal('P-01') + sVal('S-05') },
             { title: 'تعویض سوئیچ فشار بالا یا پایین', note: 'P-02/03 + S-05', total: pVal('P-02') + sVal('S-05') },
-            { title: 'عیب‌یابی و تعمیر کارگاهی پمپ (۲ مراجعه)', note: 'S-11 + S-12 (جدای از سیم‌پیچی)', total: sVal('S-11') + sVal('S-12') },
+            { title: 'بازسازی کامل پمپ (کلگی + بلبرینگ/ذغال + نصب)', note: 'P-06 + P-16 + S-11 + S-12', total: pVal('P-06') + pVal('P-16') + sVal('S-11') + sVal('S-12') },
+            { title: 'اجرت بازسازی کارگاهی پمپ (۲ مراجعه، بدون قطعه)', note: 'S-11 + S-12', total: sVal('S-11') + sVal('S-12') },
             { title: 'تعویض کلگی / هد پمپ (قطعه + اجرت)', note: 'P-06 + S-13', total: pVal('P-06') + sVal('S-13') },
             { title: 'تعویض پمپ نو ایرانی / تایوانی اصل', note: 'ایرانی: ' + formatNumFa(pVal('P-07') + sVal('S-14')) + ' | تایوانی:', total: pVal('P-08') + sVal('S-14') },
             { title: 'رفع صدا و لرزش پمپ و هواگیری', note: 'S-18', total: sVal('S-18') },
@@ -3947,8 +3963,9 @@
     }
 
     function applyCloudStateLocally(cloudState, cloudUpdated) {
+      const cloudVer = Number(cloudState.schemaVersion) || 5;
       appState = {
-        schemaVersion: Math.max(SCHEMA_VERSION, Number(cloudState.schemaVersion) || SCHEMA_VERSION),
+        schemaVersion: Math.max(SCHEMA_VERSION, cloudVer),
         lastUpdated: Number(cloudUpdated) || Number(cloudState.lastUpdated) || Date.now(),
         deletedIds: Array.isArray(cloudState.deletedIds) ? cloudState.deletedIds : [],
         settings: Object.assign(clone(DEFAULT_SETTINGS), cloudState.settings || {}),
@@ -3957,6 +3974,21 @@
         invoices: Array.isArray(cloudState.invoices) ? cloudState.invoices : [],
         nextInvoiceNumber: Number(cloudState.nextInvoiceNumber) || 1001
       };
+      if (cloudVer < 6) {
+        const auditedV6Codes = new Set(['P-06', 'P-16', 'P-08', 'P-07', 'P-09', 'P-10', 'P-15', 'F-07']);
+        DEFAULT_INVENTORY.forEach(def => {
+          const ex = appState.inventory.find(i => i.code === def.code);
+          if (!ex) appState.inventory.push(clone(def));
+          else if (auditedV6Codes.has(def.code) && (Number(ex.qty) || 0) === 0) {
+            ex.buyPrice = def.buyPrice; ex.sellPrice = def.sellPrice; ex.name = def.name;
+          }
+        });
+        DEFAULT_SERVICES.forEach(def => {
+          const ex = appState.services.find(s => s.code === def.code);
+          if (!ex) appState.services.push(clone(def));
+          else { ex.price = def.price; ex.name = def.name; ex.desc = def.desc; }
+        });
+      }
       saveState(true);
       initUI();
       if (document.getElementById('tab-history').classList.contains('active')) renderHistory();
